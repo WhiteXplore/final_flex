@@ -158,7 +158,6 @@
                         v-model.number="year.numSections"
                         type="number"
                         min="0"
-                        max="10"
                         class="w-20 border border-gray-300 rounded-md px-3 py-1.5 text-center focus:ring-2 focus:ring-defaultGreen"
                         placeholder="0"
                         @input="updateSections(year)"

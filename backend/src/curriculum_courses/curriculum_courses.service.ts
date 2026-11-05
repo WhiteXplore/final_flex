@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, In } from 'typeorm';
+import { Repository, In, DataSource } from 'typeorm';
 import { CurriculumCourse } from './entities/curriculum_course.entity';
 import { CreateCurriculumCourseDto } from './dto/create-curriculum_course.dto';
 import { UpdateCurriculumCourseDto } from './dto/update-curriculum_course.dto';
@@ -10,6 +10,7 @@ export class CurriculumCoursesService {
   constructor(
     @InjectRepository(CurriculumCourse)
     private readonly curriculumCourseRepository: Repository<CurriculumCourse>,
+    private readonly dataSource: DataSource,
   ) {}
 
   async create(createCurriculumCourseDto: CreateCurriculumCourseDto) {
@@ -24,7 +25,9 @@ export class CurriculumCoursesService {
       return existing;
     }
 
-    const newLink = this.curriculumCourseRepository.create(createCurriculumCourseDto);
+    const newLink = this.curriculumCourseRepository.create(
+      createCurriculumCourseDto,
+    );
     return await this.curriculumCourseRepository.save(newLink);
   }
 
@@ -121,14 +124,24 @@ export class CurriculumCoursesService {
 
   findAll() {
     return this.curriculumCourseRepository.find({
-      relations: ['curriculum', 'curriculum.institute', 'curriculum.program', 'course'],
+      relations: [
+        'curriculum',
+        'curriculum.institute',
+        'curriculum.program',
+        'course',
+      ],
     });
   }
 
   findOne(id: number) {
     return this.curriculumCourseRepository.findOne({
       where: { curriculum_course_id: id },
-      relations: ['curriculum', 'curriculum.institute', 'curriculum.program', 'course'],
+      relations: [
+        'curriculum',
+        'curriculum.institute',
+        'curriculum.program',
+        'course',
+      ],
     });
   }
 

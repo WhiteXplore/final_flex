@@ -71,22 +71,22 @@
 
               <!-- COURSE -->
               <td class="px-4 py-3">
-                {{ item.course_code || "N/A" }}
+                {{ item.course_code || "None" }}
               </td>
 
               <!-- ROOM -->
               <td class="px-4 py-3">
-                {{ item.room_name || "N/A" }}
+                {{ item.room_name || "None" }}
               </td>
 
               <!-- DAY -->
               <td class="px-4 py-3">
-                {{ item.day || "N/A" }}
+                {{ item.day || "None" }}
               </td>
 
               <!-- TIME SLOT -->
               <td class="px-4 py-3">
-                {{ item.time_slot || "N/A" }}
+                {{ item.time_slot || "None" }}
               </td>
 
               <!-- FACULTY -->
@@ -148,12 +148,12 @@ export default {
             ? `${section.program?.program_code || ""} - ${
                 section.set_name || ""
               }`
-            : "N/A",
+            : "None",
 
           // FACULTY NAME
           faculty_name: faculty
             ? `${faculty.first_name || ""} ${faculty.last_name || ""}`
-            : "N/A",
+            : "None",
         };
       });
     },

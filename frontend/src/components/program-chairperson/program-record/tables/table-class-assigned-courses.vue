@@ -243,7 +243,7 @@
                     {{ cls.set_name }}
                   </td>
                   <td class="px-4 py-3">
-                    {{ cls.program?.program_name || "N/A" }}
+                    {{ cls.program?.program_name || "None" }}
                   </td>
                   <td class="text-center">
                     <span
@@ -253,13 +253,13 @@
                     </span>
                   </td>
                   <td class="px-4 py-3 text-center">
-                    {{ cls.schoolYear?.school_year_name || "N/A" }}
+                    {{ cls.schoolYear?.school_year_name || "None" }}
                   </td>
                   <td class="text-center">
                     <span
                       class="border border-green-600 text-green-800 text-xs px-2 py-1 rounded-full"
                     >
-                      {{ cls.colleges?.college_branch_name || "N/A" }}
+                      {{ cls.colleges?.college_branch_name || "None" }}
                     </span>
                   </td>
                   <td class="flex justify-center items-center gap-2">

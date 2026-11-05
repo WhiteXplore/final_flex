@@ -12,7 +12,7 @@
         <div
           class="flex items-center justify-between bg-defaultGreen text-white px-6 py-3 rounded-t-lg"
         >
-     <div class="per-page-container">
+          <div class="per-page-container">
             <icon name="edit" />
             <h3 class="text-lg font-bold">Edit Schedules</h3>
           </div>
@@ -60,7 +60,7 @@
                       >Join Scheduled:</span
                     >
 
-               <div class="per-page-container">
+                    <div class="per-page-container">
                       <span
                         class="font-semibold"
                         :class="isJoined ? 'text-green-600' : 'text-gray-400'"
@@ -764,7 +764,7 @@
           </ul>
         </div>
 
-        <p><strong>Room:</strong> {{ tooltipItem.room_name || "N/A" }}</p>
+        <p><strong>Room:</strong> {{ tooltipItem.room_name || "None" }}</p>
         <p><strong>Day:</strong> {{ tooltipItem.day }}</p>
         <p>
           <strong>Time:</strong>
@@ -1735,7 +1735,7 @@ export default {
         ...record,
         time_start: record.start_hour ?? 0,
         time_end: (record.start_hour ?? 0) + (record.duration ?? 0),
-        course_code: record.course_code || "N/A",
+        course_code: record.course_code || "None",
         faculty_name: record.faculty_name || "TBD",
         set_name: record.set_name || "TBD",
         room_name: record.room_name || "TBD",

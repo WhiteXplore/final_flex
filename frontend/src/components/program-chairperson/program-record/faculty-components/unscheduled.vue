@@ -216,7 +216,7 @@
               <div class="detail-card">
                 <p class="detail-label">Program</p>
                 <p class="detail-value">
-                  {{ selectedCourse.program_code || "N/A" }}
+                  {{ selectedCourse.program_code || "None" }}
                 </p>
               </div>
 
@@ -230,21 +230,21 @@
               <div class="detail-card">
                 <p class="detail-label">School Year</p>
                 <p class="detail-value">
-                  {{ selectedCourse.school_year || "N/A" }}
+                  {{ selectedCourse.school_year || "None" }}
                 </p>
               </div>
 
               <div class="detail-card">
                 <p class="detail-label">Hours</p>
                 <p class="detail-value">
-                  {{ selectedCourse.hours || "N/A" }}
+                  {{ selectedCourse.hours || "None" }}
                 </p>
               </div>
 
               <div class="detail-card">
                 <p class="detail-label">Mode</p>
                 <p class="detail-value">
-                  {{ selectedCourse.mode || "N/A" }}
+                  {{ selectedCourse.mode || "None" }}
                 </p>
               </div>
             </div>

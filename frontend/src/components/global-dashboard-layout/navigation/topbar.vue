@@ -357,15 +357,27 @@ export default {
     },
 
     handleClickOutside(event) {
-      const dropdown = this.$refs.profileDropdown;
-      const icon = this.$refs.profileIcon;
+      // School Year Dropdown
+      const schoolYearDropdown = this.$refs.schoolYearDropdownRef;
+
+      if (
+        this.isDropdownOpen &&
+        schoolYearDropdown &&
+        !schoolYearDropdown.contains(event.target)
+      ) {
+        this.isDropdownOpen = false;
+      }
+
+      // Profile Dropdown
+      const profileDropdown = this.$refs.profileDropdown;
+      const profileIcon = this.$refs.profileIcon;
 
       if (
         this.isOpenProfile &&
-        dropdown &&
-        !dropdown.contains(event.target) &&
-        icon &&
-        !icon.contains(event.target)
+        profileDropdown &&
+        !profileDropdown.contains(event.target) &&
+        profileIcon &&
+        !profileIcon.contains(event.target)
       ) {
         this.isOpenProfile = false;
       }

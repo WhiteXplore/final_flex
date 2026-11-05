@@ -1,14 +1,25 @@
 <template>
   <div class="modal-overlay">
     <div class="rounded-[16px] shadow-lg animate-slideUp">
-      <form @submit.prevent="submitExpertise" class="w-auto bg-white text-[13px] rounded-[16px] shadow-lg ">
+      <form
+        @submit.prevent="submitExpertise"
+        class="w-auto bg-white text-[13px] rounded-[16px] shadow-lg"
+      >
         <!-- HEADER -->
-        <div class="w-full px-4 py-3 bg-defaultGreen text-white rounded-t-[16px] flex justify-between items-center">
+        <div
+          class="w-full px-4 py-3 bg-defaultGreen text-white rounded-t-[16px] flex justify-between items-center"
+        >
           <h1 class="font-bold text-lg">
-            {{ mode === "cross" ? "Cross Assign Expertise" : "Assign Expertise" }}
+            {{
+              mode === "cross" ? "Cross Assign Expertise" : "Assign Expertise"
+            }}
           </h1>
 
-          <icon :name="'circle-close3'" @click="$emit('close')" class="cursor-pointer" />
+          <icon
+            :name="'circle-close3'"
+            @click="$emit('close')"
+            class="cursor-pointer"
+          />
         </div>
 
         <div class="p-4 w-[28vw] space-y-4">
@@ -19,7 +30,10 @@
             <!-- YEAR -->
             <div class="space-y-2">
               <label>Year Level:</label>
-              <select v-model="selectedYearLevel" class="w-full border px-3 py-2.5 rounded-md">
+              <select
+                v-model="selectedYearLevel"
+                class="w-full border px-3 py-2.5 rounded-md"
+              >
                 <option v-for="y in [1, 2, 3, 4]" :key="y" :value="y">
                   {{ getYearLevelName(y) }}
                 </option>
@@ -29,7 +43,10 @@
             <!-- SEM -->
             <div class="space-y-2">
               <label>Semester:</label>
-              <select v-model="selectedSemester" class="w-full border px-3 py-2.5 rounded-md">
+              <select
+                v-model="selectedSemester"
+                class="w-full border px-3 py-2.5 rounded-md"
+              >
                 <option v-for="s in [1, 2, 3]" :key="s" :value="s">
                   {{ getSemesterName(s) }}
                 </option>
@@ -40,39 +57,63 @@
             <div class="relative space-y-2">
               <label>Expertise</label>
 
-              <input v-model="searchQuery" @focus="dropdownOpen = true" placeholder="Search courses..."
-                class="w-full border px-3 py-2.5 rounded-md" />
-              <p v-if="
-                mode === 'assign' &&
-                normalizedCurriculumCourses.filter(
-                  (c) =>
-                    Number(c.institute_id) === currentUserInstituteId &&
-                    Number(c.program_id) === currentUserProgramId &&
-                    Number(c.course_semester) === Number(selectedSemester) &&
-                    Number(c.course_level) === Number(selectedYearLevel)
-                ).length === 0
-              " class="text-xs text-orange-600">
-                No matching courses for this semester/year. Showing fallback data.
+              <input
+                v-model="searchQuery"
+                @focus="dropdownOpen = true"
+                placeholder="Search courses..."
+                class="w-full border px-3 py-2.5 rounded-md"
+              />
+              <p
+                v-if="
+                  mode === 'assign' &&
+                  normalizedCurriculumCourses.filter(
+                    (c) =>
+                      Number(c.institute_id) === currentUserInstituteId &&
+                      Number(c.program_id) === currentUserProgramId &&
+                      Number(c.course_semester) === Number(selectedSemester) &&
+                      Number(c.course_level) === Number(selectedYearLevel),
+                  ).length === 0
+                "
+                class="text-xs text-orange-600"
+              >
+                No matching courses for this semester/year. Showing fallback
+                data.
               </p>
-              <ul v-if="dropdownOpen && filteredCourses.length" @mouseleave="dropdownOpen = false"
-                class="absolute z-50 w-full bg-white border rounded-md mt-1 max-h-40 overflow-auto">
-                <li v-for="course in filteredCourses" :key="course.course_id"
+              <ul
+                v-if="dropdownOpen && filteredCourses.length"
+                @mouseleave="dropdownOpen = false"
+                class="absolute z-50 w-full bg-white border rounded-md mt-1 max-h-40 overflow-auto"
+              >
+                <li
+                  v-for="course in filteredCourses"
+                  :key="course.course_id"
                   @click="!isAlreadySelected(course) && addCourse(course)"
-                  class="px-3 py-2 flex justify-between items-center cursor-pointer" :class="isAlreadySelected(course)
+                  class="px-3 py-2 flex justify-between items-center cursor-pointer"
+                  :class="
+                    isAlreadySelected(course)
                       ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                       : 'hover:bg-green-100'
-                    ">
-                  <span>{{ course.course_code }} - {{ course.course_title }}</span>
+                  "
+                >
+                  <span
+                    >{{ course.course_code }} - {{ course.course_title }}</span
+                  >
 
-                  <span v-if="isAlreadySelected(course)" class="text-[10px] bg-green-200 px-2 rounded">
+                  <span
+                    v-if="isAlreadySelected(course)"
+                    class="text-[10px] bg-green-200 px-2 rounded"
+                  >
                     Selected
                   </span>
                 </li>
               </ul>
 
               <div class="mt-3 space-y-1">
-                <div v-for="(item, i) in currentSemesterData.expertise" :key="`${item.course_id}-primary-${i}`"
-                  class="flex justify-between px-4 py-2 bg-defaultGreen text-white rounded">
+                <div
+                  v-for="(item, i) in currentSemesterData.expertise"
+                  :key="`${item.course_id}-primary-${i}`"
+                  class="flex justify-between px-4 py-2 bg-defaultGreen text-white rounded"
+                >
                   <span>{{ item.course_code }} — {{ item.course_title }}</span>
                   <button type="button" @click="removeCourse(i)">✕</button>
                 </div>
@@ -83,35 +124,60 @@
             <div class="relative space-y-2">
               <label>Other Expertise</label>
 
-              <input v-model="otherSearchQuery" @focus="otherDropdownOpen = true" placeholder="Search courses..."
-                class="w-full border px-3 py-2.5 rounded-md" />
+              <input
+                v-model="otherSearchQuery"
+                @focus="otherDropdownOpen = true"
+                placeholder="Search courses..."
+                class="w-full border px-3 py-2.5 rounded-md"
+              />
 
-              <ul v-if="otherDropdownOpen && filteredOtherCourses.length" @mouseleave="otherDropdownOpen = false"
-                class="absolute z-50 w-full bg-white border rounded-md mt-1 max-h-40 overflow-auto">
-                <li v-for="course in filteredOtherCourses" :key="course.course_id"
+              <ul
+                v-if="otherDropdownOpen && filteredOtherCourses.length"
+                @mouseleave="otherDropdownOpen = false"
+                class="absolute z-50 w-full bg-white border rounded-md mt-1 max-h-40 overflow-auto"
+              >
+                <li
+                  v-for="course in filteredOtherCourses"
+                  :key="course.course_id"
                   @click="!isAlreadySelected(course) && addOtherCourse(course)"
-                  class="px-3 py-2 flex justify-between items-center cursor-pointer" :class="isAlreadySelected(course)
+                  class="px-3 py-2 flex justify-between items-center cursor-pointer"
+                  :class="
+                    isAlreadySelected(course)
                       ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                       : 'hover:bg-green-100'
-                    ">
+                  "
+                >
                   <span>
-                    <span class="px-2 py-0.5 rounded-full bg-defaultGreen text-white">
-                      {{ course.program_code || getProgramCode(course.program_id) }}
+                    <span
+                      class="px-2 py-0.5 rounded-full bg-defaultGreen text-white"
+                    >
+                      {{
+                        course.program_code || getProgramCode(course.program_id)
+                      }}
                     </span>
                     {{ course.course_code }} - {{ course.course_title }}
                   </span>
 
-                  <span v-if="isAlreadySelected(course)" class="text-[10px] bg-green-200 px-2 rounded">
+                  <span
+                    v-if="isAlreadySelected(course)"
+                    class="text-[10px] bg-green-200 px-2 rounded"
+                  >
                     Selected
                   </span>
                 </li>
               </ul>
 
               <div class="mt-3 space-y-1">
-                <div v-for="(item, i) in currentSemesterData.other_expertise" :key="`${item.course_id}-other-${i}`"
-                  class="flex justify-between px-4 py-2 bg-defaultGreen text-white rounded">
+                <div
+                  v-for="(item, i) in currentSemesterData.other_expertise"
+                  :key="`${item.course_id}-other-${i}`"
+                  class="flex justify-between px-4 py-2 bg-defaultGreen text-white rounded"
+                >
                   <span>
-                    <span v-if="item.program_code" class="px-2 py-0.5 mr-2 rounded-full bg-white text-defaultGreen">
+                    <span
+                      v-if="item.program_code"
+                      class="px-2 py-0.5 mr-2 rounded-full bg-white text-defaultGreen"
+                    >
                       {{ item.program_code }}
                     </span>
                     {{ item.course_code }} — {{ item.course_title }}
@@ -129,25 +195,43 @@
             <div class="relative space-y-2">
               <label>Cross Expertise</label>
 
-              <input v-model="searchQuery" @focus="dropdownOpen = true" placeholder="Search all courses..."
-                class="w-full border px-3 py-2.5 rounded-md" />
+              <input
+                v-model="searchQuery"
+                @focus="dropdownOpen = true"
+                placeholder="Search all courses..."
+                class="w-full border px-3 py-2.5 rounded-md"
+              />
 
-              <ul v-if="dropdownOpen && filteredCourses.length" @mouseleave="dropdownOpen = false"
-                class="absolute z-50 w-full bg-white border rounded-md mt-1 max-h-40 overflow-auto">
-                <li v-for="course in filteredCourses" :key="course.course_id"
+              <ul
+                v-if="dropdownOpen && filteredCourses.length"
+                @mouseleave="dropdownOpen = false"
+                class="absolute z-50 w-full bg-white border rounded-md mt-1 max-h-40 overflow-auto"
+              >
+                <li
+                  v-for="course in filteredCourses"
+                  :key="course.course_id"
                   @click="!isAlreadySelected(course) && addCourse(course)"
-                  class="px-3 py-2 flex justify-between items-center cursor-pointer" :class="isAlreadySelected(course)
+                  class="px-3 py-2 flex justify-between items-center cursor-pointer"
+                  :class="
+                    isAlreadySelected(course)
                       ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                       : 'hover:bg-green-100'
-                    ">
+                  "
+                >
                   <span>
-                    <span v-if="course.program_code" class="px-2 py-0.5 rounded-full bg-defaultGreen text-white">
+                    <span
+                      v-if="course.program_code"
+                      class="px-2 py-0.5 rounded-full bg-defaultGreen text-white"
+                    >
                       {{ course.program_code }}
                     </span>
                     {{ course.course_code }} - {{ course.course_title }}
                   </span>
 
-                  <span v-if="isAlreadySelected(course)" class="text-[10px] bg-green-200 px-2 rounded">
+                  <span
+                    v-if="isAlreadySelected(course)"
+                    class="text-[10px] bg-green-200 px-2 rounded"
+                  >
                     Selected
                   </span>
                 </li>
@@ -156,10 +240,16 @@
 
             <!-- SELECTED CROSS -->
             <div class="space-y-1">
-              <div v-for="(item, i) in selectedCrossCourses" :key="`${item.course_id}-cross-${i}`"
-                class="flex justify-between px-4 py-2 bg-defaultGreen text-white rounded">
+              <div
+                v-for="(item, i) in selectedCrossCourses"
+                :key="`${item.course_id}-cross-${i}`"
+                class="flex justify-between px-4 py-2 bg-defaultGreen text-white rounded"
+              >
                 <span>
-                  <span v-if="item.program_code" class="px-2 py-0.5 mr-2 rounded-full bg-white text-defaultGreen">
+                  <span
+                    v-if="item.program_code"
+                    class="px-2 py-0.5 mr-2 rounded-full bg-white text-defaultGreen"
+                  >
                     {{ item.program_code }}
                   </span>
                   {{ item.course_code }} — {{ item.course_title }}
@@ -217,7 +307,11 @@ export default {
     };
   },
   computed: {
-    ...mapState(useFetchDataStore, ["courses", "programs", "curriculum_courses"]),
+    ...mapState(useFetchDataStore, [
+      "courses",
+      "programs",
+      "curriculum_courses",
+    ]),
 
     currentUserInstituteId() {
       return Number(this.userData?.institute?.institute_id || 0);
@@ -300,7 +394,7 @@ export default {
             Number(c.program_id) === Number(this.selectedProgramId);
 
           const notSelected = !this.selectedCrossCourses.some(
-            (e) => Number(e.course_id) === Number(c.course_id)
+            (e) => Number(e.course_id) === Number(c.course_id),
           );
 
           return matchSearch(c) && sameProgram && notSelected;
@@ -308,12 +402,14 @@ export default {
       }
 
       // ASSIGN MODE = use curriculum_courses
-      const sameProgramCourses = this.normalizedCurriculumCourses.filter((c) => {
-        return (
-          Number(c.institute_id) === this.currentUserInstituteId &&
-          Number(c.program_id) === this.currentUserProgramId
-        );
-      });
+      const sameProgramCourses = this.normalizedCurriculumCourses.filter(
+        (c) => {
+          return (
+            Number(c.institute_id) === this.currentUserInstituteId &&
+            Number(c.program_id) === this.currentUserProgramId
+          );
+        },
+      );
 
       const strictMatch = sameProgramCourses.filter((c) => {
         return (
@@ -327,7 +423,7 @@ export default {
 
       return source.filter((c) => {
         const notInOther = !this.currentSemesterData.other_expertise.some(
-          (e) => Number(e.course_id) === Number(c.course_id)
+          (e) => Number(e.course_id) === Number(c.course_id),
         );
 
         return matchSearch(c) && notInOther;
@@ -344,12 +440,14 @@ export default {
         (c.course_code || "").toLowerCase().includes(search) ||
         (c.course_title || "").toLowerCase().includes(search);
 
-      const otherProgramCourses = this.normalizedCurriculumCourses.filter((c) => {
-        return (
-          Number(c.institute_id) === this.currentUserInstituteId &&
-          Number(c.program_id) !== this.currentUserProgramId
-        );
-      });
+      const otherProgramCourses = this.normalizedCurriculumCourses.filter(
+        (c) => {
+          return (
+            Number(c.institute_id) === this.currentUserInstituteId &&
+            Number(c.program_id) !== this.currentUserProgramId
+          );
+        },
+      );
 
       const strictMatch = otherProgramCourses.filter((c) => {
         return (
@@ -362,7 +460,7 @@ export default {
 
       return source.filter((c) => {
         const notInPrimary = !this.currentSemesterData.expertise.some(
-          (e) => Number(e.course_id) === Number(c.course_id)
+          (e) => Number(e.course_id) === Number(c.course_id),
         );
 
         return matchSearch(c) && notInPrimary;
@@ -377,13 +475,13 @@ export default {
       "fetchCurriculumCourses",
     ]),
     getProgramCode(program_id) {
-      if (!program_id || !this.programs?.length) return "N/A";
+      if (!program_id || !this.programs?.length) return "None";
 
       const program = this.programs.find(
-        (p) => Number(p.program_id) === Number(program_id)
+        (p) => Number(p.program_id) === Number(program_id),
       );
 
-      return program?.program_code || "N/A";
+      return program?.program_code || "None";
     },
     getSemesterName(s) {
       return s === 1 ? "1st" : s === 2 ? "2nd" : "Summer";
@@ -399,17 +497,18 @@ export default {
 
       if (this.mode === "cross") {
         return (
-          this.selectedCrossCourses?.some((c) => Number(c.course_id) === Number(id)) ||
-          this.usedCourseIds?.includes(id)
+          this.selectedCrossCourses?.some(
+            (c) => Number(c.course_id) === Number(id),
+          ) || this.usedCourseIds?.includes(id)
         );
       }
 
       return (
         this.currentSemesterData?.expertise?.some(
-          (c) => Number(c.course_id) === Number(id)
+          (c) => Number(c.course_id) === Number(id),
         ) ||
         this.currentSemesterData?.other_expertise?.some(
-          (c) => Number(c.course_id) === Number(id)
+          (c) => Number(c.course_id) === Number(id),
         )
       );
     },
@@ -475,7 +574,7 @@ export default {
             `${process.env.VUE_APP_API_BASE_URL}/auth/update/${this.userData.id}`,
             {
               expertise: finalPayload,
-            }
+            },
           );
 
           toast.success("Cross expertise updated successfully!");
@@ -489,16 +588,18 @@ export default {
               status: "CROSS",
             }));
 
-          const assignPayload = Object.values(this.form.semesters).flatMap((s) => [
-            ...s.expertise.map((c) => ({
-              course_id: c.course_id,
-              status: "PRIMARY",
-            })),
-            ...s.other_expertise.map((c) => ({
-              course_id: c.course_id,
-              status: "OTHER",
-            })),
-          ]);
+          const assignPayload = Object.values(this.form.semesters).flatMap(
+            (s) => [
+              ...s.expertise.map((c) => ({
+                course_id: c.course_id,
+                status: "PRIMARY",
+              })),
+              ...s.other_expertise.map((c) => ({
+                course_id: c.course_id,
+                status: "OTHER",
+              })),
+            ],
+          );
 
           const finalPayload = [...assignPayload, ...cross];
 
@@ -506,7 +607,7 @@ export default {
             `${process.env.VUE_APP_API_BASE_URL}/auth/update/${this.userData.id}`,
             {
               expertise: finalPayload,
-            }
+            },
           );
 
           toast.success("Expertise updated successfully!");
@@ -521,7 +622,10 @@ export default {
     },
 
     loadExistingExpertise() {
-      if ((!this.courses || !this.courses.length) && !this.curriculum_courses?.length) {
+      if (
+        (!this.courses || !this.courses.length) &&
+        !this.curriculum_courses?.length
+      ) {
         return;
       }
 
@@ -539,18 +643,22 @@ export default {
       ];
 
       const mapCourse = (id) =>
-        allMappedCourses.find((c) => Number(c.course_id) === Number(id)) || null;
+        allMappedCourses.find((c) => Number(c.course_id) === Number(id)) ||
+        null;
 
       const normalizeFallbackCourse = (data) => ({
         course_id: data?.course_id,
         course_code: data?.course_code || data?.course?.course_code || "",
         course_title: data?.course_title || data?.course?.course_title || "",
         course_semester: Number(
-          data?.course_semester || data?.course?.course_semester || 1
+          data?.course_semester || data?.course?.course_semester || 1,
         ),
-        course_level: Number(data?.course_level || data?.course?.course_level || 1),
+        course_level: Number(
+          data?.course_level || data?.course?.course_level || 1,
+        ),
         program_id: data?.program_id || data?.course?.program_id || null,
-        program_code: data?.program_code || data?.course?.program?.program_code || "",
+        program_code:
+          data?.program_code || data?.course?.program?.program_code || "",
       });
 
       (this.userData.expertise || []).forEach((ex) => {
@@ -567,7 +675,7 @@ export default {
         if (status === "PRIMARY") {
           if (
             !this.form.semesters[sem].expertise.some(
-              (c) => Number(c.course_id) === Number(course.course_id)
+              (c) => Number(c.course_id) === Number(course.course_id),
             )
           ) {
             this.form.semesters[sem].expertise.push(course);
@@ -575,7 +683,7 @@ export default {
         } else if (status === "OTHER") {
           if (
             !this.form.semesters[sem].other_expertise.some(
-              (c) => Number(c.course_id) === Number(course.course_id)
+              (c) => Number(c.course_id) === Number(course.course_id),
             )
           ) {
             this.form.semesters[sem].other_expertise.push(course);
@@ -583,7 +691,7 @@ export default {
         } else if (status === "CROSS") {
           if (
             !this.selectedCrossCourses.some(
-              (c) => Number(c.course_id) === Number(course.course_id)
+              (c) => Number(c.course_id) === Number(course.course_id),
             )
           ) {
             this.selectedCrossCourses.push(course);

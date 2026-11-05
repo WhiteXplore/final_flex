@@ -88,73 +88,114 @@
             <router-link
               v-else-if="!item.children"
               :to="item.route"
-              class="flex items-center rounded-md transition-all duration-200"
+              class="flex items-center rounded-xl transition-all duration-300"
               :class="[
                 $route.path.startsWith(item.route)
-                  ? 'bg-white/95 text-defaultGreen shadow-lg'
-                  : 'text-white/90 hover:bg-white/10 hover:text-white',
+                  ? 'bg-white/5 backdrop-blur-xl border border-white/20 shadow-lg'
+                  : 'border border-transparent hover:bg-white/5 hover:backdrop-blur-xl hover:border-white/20',
 
                 isExpanded
-                  ? 'w-full justify-start gap-5 px-3 py-2'
-                  : 'w-9 h-9 mx-auto justify-center p-0',
+                  ? 'w-full justify-start gap-3 px-1.5 py-1.5'
+                  : 'w-10 h-10 mx-auto justify-center p-0',
               ]"
             >
-              <icon :name="item.icon" />
-              <span v-show="isExpanded">{{ item.name }}</span>
+              <!-- Icon Container -->
+              <div
+                class="flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-all duration-300"
+                :class="
+                  $route.path.startsWith(item.route)
+                    ? 'bg-white text-defaultGreen shadow-inner'
+                    : 'bg-white/10 text-white/90 group-hover:bg-white/20'
+                "
+              >
+                <icon :name="item.icon" />
+              </div>
+
+              <!-- Menu Label -->
+              <span
+                v-show="isExpanded"
+                class="text-sm text-white tracking-wide font-light"
+              >
+                {{ item.name }}
+              </span>
             </router-link>
 
             <!-- Dropdown -->
             <div v-else>
+              <!-- Dropdown Header -->
               <div
                 @click="toggleDropdown(item.name)"
-                class="flex items-center justify-between w-full p-2 cursor-pointer transition-all duration-200"
+                class="flex items-center justify-between w-full rounded-xl cursor-pointer transition-all duration-300"
                 :class="[
                   isDropdownOpen === item.name
-                    ? `bg-white text-gray-800 ${
-                        !isExpanded ? 'rounded-md' : 'rounded-t-md'
-                      }`
-                    : 'text-white/90 hover:bg-white/10 hover:text-white hover:rounded-md',
+                    ? 'bg-white/5 backdrop-blur-xl border border-white/20 shadow-lg rounded-b-none'
+                    : 'border border-transparent hover:bg-white/10',
+
+                  isExpanded
+                    ? 'px-2 py-2'
+                    : 'w-10 h-10 mx-auto justify-center p-0',
                 ]"
               >
                 <div
-                  :class="[
-                    !isExpanded
-                      ? 'justify-center w-full'
-                      : 'justify-start gap-5',
-                  ]"
                   class="flex items-center"
+                  :class="[
+                    isExpanded ? 'justify-start gap-3' : 'justify-center',
+                  ]"
                 >
-                  <icon :name="item.icon" />
-                  <span v-show="isExpanded">{{ item.name }}</span>
+                  <!-- Icon Container -->
+                  <div
+                    class="flex items-center justify-center w-9 h-9 rounded-lg shrink-0 transition-all duration-300"
+                    :class="
+                      isDropdownOpen === item.name
+                        ? 'bg-white text-defaultGreen shadow-inner'
+                        : 'bg-white/10 text-white/90'
+                    "
+                  >
+                    <icon :name="item.icon" />
+                  </div>
+
+                  <!-- Menu Label -->
+                  <span
+                    v-show="isExpanded"
+                    class="text-sm text-white tracking-wide font-light"
+                  >
+                    {{ item.name }}
+                  </span>
                 </div>
 
+                <!-- Dropdown Arrow -->
                 <icon
                   name="arrow-down"
                   v-show="isExpanded"
-                  class="transition-transform"
+                  class="text-white/80 transition-transform duration-300"
                   :class="{ 'rotate-180': isDropdownOpen === item.name }"
                 />
               </div>
 
+              <!-- Dropdown Children -->
               <transition name="slide">
                 <div
                   v-show="isDropdownOpen === item.name && isExpanded"
-                  class="max-h-[400px] overflow-y-auto"
+                  class="overflow-hidden bg-white/5 backdrop-blur-xl border-x border-b border-white/20 rounded-b-xl"
                 >
-                  <router-link
-                    v-for="(sub, index) in item.children"
-                    :key="sub.name"
-                    :to="sub.route"
-                    class="block w-full py-2 px-[50px] text-[13px] transition-all duration-200 text-left border border-white"
-                    :class="[
-                      $route.path.startsWith(sub.route)
-                        ? 'bg-defaultGreen text-white'
-                        : 'bg-white text-gray-800 hover:bg-gray-200',
-                      index === item.children.length - 1 ? 'rounded-b-md' : '',
-                    ]"
-                  >
-                    {{ sub.name }}
-                  </router-link>
+                  <div class="max-h-[400px] overflow-y-auto py-1">
+                    <router-link
+                      v-for="(sub, index) in item.children"
+                      :key="sub.name"
+                      :to="sub.route"
+                      class="flex items-center w-full py-2.5 pl-[54px] pr-3 text-[13px] transition-all duration-200 font-light"
+                      :class="[
+                        $route.path.startsWith(sub.route)
+                          ? 'bg-white/15 text-white border-l-[3px] border-white'
+                          : 'text-white/75 hover:bg-white/10 hover:text-white',
+                        index === item.children.length - 1
+                          ? 'rounded-b-lg'
+                          : '',
+                      ]"
+                    >
+                      {{ sub.name }}
+                    </router-link>
+                  </div>
                 </div>
               </transition>
             </div>
@@ -164,74 +205,118 @@
         <!-- BOTTOM MENU -->
         <div class="flex flex-col gap-2">
           <div v-for="item in bottomMenuItems" :key="item.name" class="w-full">
-            <!-- Router -->
+            <!-- Single Menu Item -->
             <router-link
               v-if="!item.children"
               :to="item.route"
-              class="flex items-center w-full gap-5 rounded-md transition-all duration-200"
+              class="flex items-center rounded-xl transition-all duration-300"
               :class="[
                 $route.path.startsWith(item.route)
-                  ? 'bg-white/95 text-defaultGreen shadow-lg p-2'
-                  : 'text-white/90 hover:bg-white/10 hover:text-white p-2',
-                !isExpanded ? 'justify-center h-8' : 'justify-start',
+                  ? 'bg-white/5 backdrop-blur-xl border border-white/20 shadow-lg'
+                  : 'border border-transparent hover:bg-white/10',
+
+                isExpanded
+                  ? 'w-full justify-start gap-3 px-1.5 py-1.5'
+                  : 'w-10 h-10 mx-auto justify-center p-0',
               ]"
             >
-              <icon :name="item.icon" />
-              <span v-show="isExpanded">{{ item.name }}</span>
+              <!-- Icon Container -->
+              <div
+                class="flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-all duration-300"
+                :class="
+                  $route.path.startsWith(item.route)
+                    ? 'bg-white text-defaultGreen shadow-inner'
+                    : 'bg-white/10 text-white/90'
+                "
+              >
+                <icon :name="item.icon" />
+              </div>
+
+              <!-- Menu Label -->
+              <span
+                v-show="isExpanded"
+                class="text-sm text-white tracking-wide font-light"
+              >
+                {{ item.name }}
+              </span>
             </router-link>
 
-            <!-- Dropdown -->
+            <!-- Dropdown Menu -->
             <div v-else>
+              <!-- Dropdown Header -->
+
+              <!-- Dropdown Header -->
               <div
                 @click="toggleDropdown(item.name)"
-                class="flex items-center justify-between w-full p-2 cursor-pointer transition-all duration-200"
+                class="flex items-center cursor-pointer transition-all duration-300"
                 :class="[
-                  isDropdownOpen === item.name
-                    ? `bg-white text-gray-800 ${
-                        !isExpanded ? 'rounded-md' : 'rounded-t-md'
-                      }`
-                    : 'text-white/90 hover:bg-white/10 hover:text-white hover:rounded-md',
+                  isExpanded
+                    ? 'w-full justify-between rounded-xl px-2 py-1.5'
+                    : 'w-10 h-10 mx-auto justify-center rounded-xl p-0',
+
+                  isDropdownOpen === item.name && isExpanded
+                    ? 'bg-white/5 backdrop-blur-xl border border-white/20 shadow-lg rounded-b-none'
+                    : 'border border-transparent hover:bg-white/10 hover:backdrop-blur-xl hover:border-white/20',
                 ]"
               >
                 <div
-                  :class="[
-                    !isExpanded
-                      ? 'justify-center w-full'
-                      : 'justify-start gap-5',
-                  ]"
-                  class="flex items-center"
+                  class="flex items-center min-w-0"
+                  :class="isExpanded ? 'justify-start gap-3' : 'justify-center'"
                 >
-                  <icon :name="item.icon" />
-                  <span v-show="isExpanded">{{ item.name }}</span>
+                  <!-- Icon Container -->
+                  <div
+                    class="flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-all duration-300"
+                    :class="
+                      isDropdownOpen === item.name
+                        ? 'bg-white text-defaultGreen shadow-inner'
+                        : 'bg-white/10 text-white/90'
+                    "
+                  >
+                    <icon :name="item.icon" />
+                  </div>
+
+                  <!-- Menu Label -->
+                  <span
+                    v-show="isExpanded"
+                    class="text-sm text-white tracking-wide whitespace-nowrap"
+                  >
+                    {{ item.name }}
+                  </span>
                 </div>
 
+                <!-- Dropdown Arrow -->
                 <icon
                   name="arrow-down"
                   v-show="isExpanded"
-                  class="transition-transform"
+                  class="text-white/80 transition-transform duration-300 shrink-0"
                   :class="{ 'rotate-180': isDropdownOpen === item.name }"
                 />
               </div>
 
-              <transition name="slide">
+              <!-- Dropdown Children -->
+              <transition name="dropdown">
                 <div
                   v-show="isDropdownOpen === item.name && isExpanded"
-                  class="max-h-[400px] overflow-y-auto"
+                  class="overflow-hidden bg-white/[0.04] border-x border-b border-white/20 rounded-b-xl"
                 >
-                  <router-link
-                    v-for="(sub, index) in item.children"
-                    :key="sub.name"
-                    :to="sub.route"
-                    class="block w-full py-2 px-[50px] text-[13px] transition-all duration-200 text-left border border-white"
-                    :class="[
-                      $route.path.startsWith(sub.route)
-                        ? 'bg-defaultGreen text-white'
-                        : 'bg-white text-gray-800 hover:bg-gray-200',
-                      index === item.children.length - 1 ? 'rounded-b-md' : '',
-                    ]"
-                  >
-                    {{ sub.name }}
-                  </router-link>
+                  <div class="max-h-[400px] overflow-y-auto py-1">
+                    <router-link
+                      v-for="(sub, index) in item.children"
+                      :key="sub.name"
+                      :to="sub.route"
+                      class="flex items-center w-full py-2.5 pl-[54px] pr-3 text-[13px] font-medium transition-colors duration-150"
+                      :class="[
+                        $route.path.startsWith(sub.route)
+                          ? 'bg-white/15 text-white border-l-[3px] border-white'
+                          : 'text-white/75 hover:bg-white/10 hover:text-white',
+                        index === item.children.length - 1
+                          ? 'rounded-b-lg'
+                          : '',
+                      ]"
+                    >
+                      {{ sub.name }}
+                    </router-link>
+                  </div>
                 </div>
               </transition>
             </div>
@@ -513,6 +598,66 @@ export default {
                 name: "Year & Section",
                 icon: "class-list",
                 route: "/program-chair-class-assigned-classes",
+              },
+            ],
+          },
+
+          {
+            title: "Load Management",
+            items: [
+              {
+                name: "Generated Load",
+                icon: "faculty-loading",
+                route: "/program-final-schedules",
+              },
+            ],
+          },
+          {
+            title: "Documents",
+            items: [
+              {
+                name: "Faculty Expertise Overview",
+                icon: "expertise",
+                route: "/faculty-expertise",
+              },
+            ],
+          },
+        ],
+        Coordinator: [
+          {
+            title: "Home",
+            items: [
+              {
+                name: "Dashboard",
+                icon: "dashboard",
+                route: "/progchair-dashboard",
+              },
+            ],
+          },
+          {
+            title: "Record Management",
+            items: [
+              {
+                name: "Setup",
+                icon: "set-up",
+                bottom: true,
+                children: [
+                  { name: "Courses", route: "/program-chair-courses" },
+                  {
+                    name: "Year & Section",
+                    route: "/program-chair-year-section",
+                  },
+                  // {
+                  //   name: "Assign Course",
+                  //   route: "/program-chair-assigned-courses",
+                  // },
+                ],
+              },
+
+              {
+                name: "Faculty List",
+                icon: "faculty-list",
+                route: "/program-chair-faculty-list",
               },
             ],
           },

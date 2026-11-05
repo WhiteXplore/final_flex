@@ -37,7 +37,7 @@
         >
           <!-- Header -->
           <div
-            class="flex justify-between items-center bg-defaultGreen text-white px-4 py-3 font-semibold text-sm rounded-t-xl"
+            class="flex justify-between items-center bg-defaultGreen text-white px-3 py-3 font-semibold text-sm rounded-t-xl"
           >
             <div class="flex flex-col">
               <div class="flex gap-2">
@@ -53,24 +53,18 @@
                   Overload
                 </span> -->
               </div>
-              <span class="text-sm text-green-100">
+              <span class="text-sm text-green-100 mt-1">
                 {{ records[0]?.faculty_program_code }}
               </span>
             </div>
             <div class="flex flex-col items-end">
-              <button
-                @click="openEditInstructorModal(instructor)"
-                class="border border-white hover:bg-white hover:text-defaultGreen text-white px-3 py-1 rounded-full text-xs transition"
-              >
-                Edit
-              </button>
               <div
                 v-if="facultyTotalUnits[instructor]"
                 class="flex items-center gap-2 mt-1"
               >
                 <!-- Set Load -->
                 <div
-                  class="rounded-full bg-white/10 px-4 py-1.5 backdrop-blur-sm flex items-center gap-2"
+                  class="rounded-lg bg-white/10 px-4 py-1.5 backdrop-blur-sm flex items-center gap-2"
                 >
                   <p class="text-[10px] uppercase tracking-wider text-white">
                     Set Load:
@@ -83,7 +77,7 @@
 
                 <!-- Total Units -->
                 <div
-                  class="rounded-full px-4 py-1.5 backdrop-blur-sm flex items-center gap-2"
+                  class="rounded-lg px-4 py-1.5 backdrop-blur-sm flex items-center gap-2"
                   :class="
                     Number(facultyTotalUnits[instructor].totalUnits) >
                     Number(facultyTotalUnits[instructor].unitLoad)
@@ -100,6 +94,12 @@
                   </p>
                 </div>
               </div>
+              <button
+                @click="openEditInstructorModal(instructor)"
+                class="border border-white hover:bg-white hover:text-defaultGreen text-white px-3 py-1 mt-2 rounded-full text-xs transition"
+              >
+                Edit
+              </button>
             </div>
           </div>
 
@@ -1147,7 +1147,7 @@ export default {
     canEditSchedule(schedule) {
       if (!schedule) return false;
 
-      // Preserve existing Program Chairperson permission
+      // Program Chairperson
       if (this.user.role === "Program Chairperson") {
         return (
           Number(schedule.class_program_id) === Number(this.user.program_id) &&
@@ -1156,7 +1156,7 @@ export default {
       }
 
       // Department Chairperson
-      if (this.user.role === "Department Chairperson") {
+      else if (this.user.role === "Department Chairperson") {
         const currentProgramId = Number(this.user.program_id);
 
         const currentDepartmentId = Number(
@@ -1165,21 +1165,47 @@ export default {
 
         const facultyProgramId = Number(schedule.faculty_program_id);
         const facultyDepartmentId = Number(schedule.faculty_department_id);
-
         const classProgramId = Number(schedule.class_program_id);
 
-        return (
-          Number.isFinite(currentProgramId) &&
+        // Must have a valid department matching the logged-in user
+        const sameDepartment =
           Number.isFinite(currentDepartmentId) &&
-          Number.isFinite(facultyProgramId) &&
-          Number.isFinite(facultyDepartmentId) &&
-          Number.isFinite(classProgramId) &&
+          currentDepartmentId > 0 &&
+          facultyDepartmentId === currentDepartmentId;
+
+        // Existing rule: can edit faculty from the same department
+        // when the class belongs to a different program
+        if (
+          sameDepartment &&
           facultyProgramId === currentProgramId &&
-          facultyDepartmentId === currentDepartmentId &&
           classProgramId !== currentProgramId
+        ) {
+          return true;
+        }
+
+        // NEW RULE: Allow editing when the class program
+        // is different from the faculty's home program
+        else if (sameDepartment && classProgramId !== facultyProgramId) {
+          return true;
+        }
+
+        // Otherwise, keep the schedule disabled
+        return false;
+      }
+
+      // Coordinator
+      else if (this.user.role === "Coordinator") {
+        const coordinatorBranchId = Number(this.user.college_branch_id);
+        const scheduleBranchId = Number(schedule.college_branch_id);
+
+        return (
+          Number.isFinite(coordinatorBranchId) &&
+          coordinatorBranchId > 0 &&
+          scheduleBranchId === coordinatorBranchId
         );
       }
 
+      // Other roles
       return true;
     },
 
@@ -1985,6 +2011,7 @@ export default {
       await store.fetchCourses();
       await store.fetchCollegeBranch();
       await store.fetchRawUsers();
+      await store.fetchFacultyBranch();
     },
 
     backToFacultyTable() {
@@ -2225,14 +2252,12 @@ export default {
             class_program_id: cls?.program_id || null,
             class_institute_id: cls?.program?.institute_id || null,
 
-            display_program_code:
-              cls?.program?.program_code || "Unknown Program",
+            display_program_code: cls?.program?.program_code || "No Program",
 
-            display_program_name:
-              cls?.program?.program_name || "Unknown Program",
+            display_program_name: cls?.program?.program_name || "No Program",
 
             display_institute_name:
-              cls?.program?.institute?.institute_name || "Unknown Institute",
+              cls?.program?.institute?.institute_name || "No Institute",
 
             display_institute_code:
               cls?.program?.institute?.institute_code || "",
@@ -2247,11 +2272,14 @@ export default {
             faculty_program_id: faculty?.program?.program_id || null,
             // Faculty Home Program
 
-            faculty_program_code:
-              faculty?.program?.program_code || "Unknown Program",
+            faculty_program_code: faculty?.program?.program_code
+              ? faculty?.department?.department_name
+                ? `${faculty.program.program_code} - ${faculty.department.department_name}`
+                : faculty.program.program_code
+              : faculty?.department?.department_name || "No Department",
 
             faculty_program_name:
-              faculty?.program?.program_name || "Unknown Program",
+              faculty?.program?.program_name || "No Program",
 
             faculty_institute_id: faculty?.institute?.institute_id || null,
 
@@ -2316,6 +2344,37 @@ export default {
                   Number(currentDepartmentId)
               );
             });
+          }
+        }
+        // ================================
+        // COORDINATOR
+        // Show schedules of faculty assigned
+        // to the coordinator's college branch
+        // ================================
+        else if (this.user.role === "Coordinator") {
+          const currentBranchId = Number(this.user.college_branch_id);
+          const store = useFetchDataStore();
+          const facultyBranchRecords = store.faculty_branch || [];
+
+          if (!Number.isFinite(currentBranchId) || currentBranchId <= 0) {
+            schedules = [];
+          } else {
+            // Get faculty user IDs assigned to the coordinator's branch
+            const facultyIdsInBranch = new Set(
+              facultyBranchRecords
+                .filter(
+                  (fb) =>
+                    Number(fb.collegeBranch?.college_branch_id) ===
+                    currentBranchId,
+                )
+                .map((fb) => Number(fb.user?.id))
+                .filter((id) => Number.isFinite(id)),
+            );
+
+            // Keep schedules belonging to those faculty members
+            schedules = schedules.filter((schedule) =>
+              facultyIdsInBranch.has(Number(schedule.faculty_id)),
+            );
           }
         }
 

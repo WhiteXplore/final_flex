@@ -41,9 +41,16 @@ export class FacultyBranchService {
   }
 
   // ✅ FIND ALL
+
+  // FIND ALL — include user's department
   async findAll() {
     return this.facultyBranchRepo.find({
-      relations: ['user', 'collegeBranch'],
+      relations: {
+        user: {
+          department: true,
+        },
+        collegeBranch: true,
+      },
     });
   }
 
@@ -51,7 +58,7 @@ export class FacultyBranchService {
   async findOne(id: number) {
     const facultyBranch = await this.facultyBranchRepo.findOne({
       where: { faculty_branch_id: id },
-      relations: ['user', 'collegeBranch'],
+      relations: ['user', 'collegeBranch', 'departments'],
     });
     if (!facultyBranch) throw new NotFoundException('FacultyBranch not found');
     return facultyBranch;
@@ -61,7 +68,7 @@ export class FacultyBranchService {
   async update(id: number, dto: UpdateFacultyBranchDto) {
     const facultyBranch = await this.facultyBranchRepo.findOne({
       where: { faculty_branch_id: id },
-      relations: ['user', 'collegeBranch'],
+      relations: ['user', 'collegeBranch', 'departments'],
     });
     if (!facultyBranch) throw new NotFoundException('FacultyBranch not found');
 

@@ -238,7 +238,7 @@
                 <th class="px-4 py-3 text-center font-normal w-[15%]">
                   Branch Coordinator
                 </th>
-                <th class="px-4 py-3 text-center font-normal w-[20%]">
+                <th class="px-4 py-3 text-center font-normal w-[15%]">
                   Preferred Time
                 </th>
                 <th class="px-4 py-3 text-center font-normal w-[16%]">
@@ -286,7 +286,7 @@
                         faculty.employment_type === 'Contract of Service',
 
                       'border border-orange-600 text-orange-800':
-                        faculty.employment_type === 'Part-Timer',
+                        faculty.employment_type === 'Part Time',
 
                       'text-gray-400 border-gray-300': !faculty.employment_type,
                     }"
@@ -494,14 +494,14 @@
               <div>
                 <p class="text-xs text-gray-500">Institute</p>
                 <p class="font-medium text-gray-900">
-                  {{ selectedFaculty?.institute?.institute_name || "N/A" }}
+                  {{ selectedFaculty?.institute?.institute_name || "None" }}
                 </p>
               </div>
 
               <div>
                 <p class="text-xs text-gray-500">Program</p>
                 <p class="font-medium text-gray-900">
-                  {{ selectedFaculty?.program?.program_name || "N/A" }}
+                  {{ selectedFaculty?.program?.program_name || "None" }}
                 </p>
               </div>
             </div>
@@ -836,7 +836,7 @@
             <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
               <!-- Faculty Avatar -->
               <div
-                class="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-green-50 text-2xl font-bold text-green-800 shadow-sm"
+                class="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-defaultGreen text-2xl font-bold text-white shadow-sm"
               >
                 <img
                   v-if="
@@ -899,7 +899,7 @@
 
           <!-- Faculty Details -->
           <div class="p-4 sm:p-5">
-            <div class="mb-4 flex items-center gap-2">
+            <!-- <div class="mb-4 flex items-center gap-2">
               <div
                 class="flex h-8 w-8 items-center justify-center rounded-lg bg-green-100 text-green-800"
               >
@@ -913,7 +913,7 @@
                   Academic assignment and employment details
                 </p>
               </div>
-            </div>
+            </div> -->
 
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2">
               <!-- Institute -->
@@ -924,7 +924,7 @@
                   <span class="text-xs font-medium">Institute</span>
                 </div>
                 <p class="text-sm font-semibold leading-relaxed text-gray-800">
-                  {{ selectedFaculty.institute?.institute_name || "N/A" }}
+                  {{ selectedFaculty.institute?.institute_name || "None" }}
                 </p>
               </div>
 
@@ -938,7 +938,7 @@
                 <p class="text-sm font-semibold leading-relaxed text-gray-800">
                   {{
                     (selectedFaculty.department?.department_id,
-                    selectedFaculty.department?.department_name || "N/A")
+                    selectedFaculty.department?.department_name || "None")
                   }}
                 </p>
               </div>
@@ -951,7 +951,7 @@
                   <span class="text-xs font-medium">Program</span>
                 </div>
                 <p class="text-sm font-semibold leading-relaxed text-gray-800">
-                  {{ selectedFaculty.program?.program_name || "N/A" }}
+                  {{ selectedFaculty.program?.program_name || "None" }}
                 </p>
               </div>
 
@@ -963,18 +963,22 @@
                   <span class="text-xs font-medium">Designation</span>
                 </div>
                 <p class="text-sm font-semibold leading-relaxed text-gray-800">
-                  {{ selectedFaculty.designation || "N/A" }}
+                  {{ selectedFaculty.designation || "None" }}
                 </p>
               </div>
             </div>
           </div>
         </div>
-
+        <div
+          class="text-lg font-bold text-gray-800 mt-6 mb-4 relative pl-3 before:content-[''] before:absolute before:left-0 before:top-1 before:bottom-1 before:w-1 before:bg-defaultGreen before:rounded-full"
+        >
+          Faculty Expertise
+        </div>
         <!-- Expertise Section -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <!-- Expertise -->
           <div
-            class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition"
+            class="bg-white border border-gray-200 rounded-2xl p-4 hover:shadow-md transition"
           >
             <div class="flex items-center gap-2 mb-5">
               <div
@@ -1036,7 +1040,7 @@
 
           <!-- Other Expertise -->
           <div
-            class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition"
+            class="bg-white border border-gray-200 rounded-2xl p-4 hover:shadow-md transition"
           >
             <div class="flex items-center gap-2 mb-5">
               <div
@@ -1102,7 +1106,7 @@
 
           <!-- Cross Expertise -->
           <div
-            class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition"
+            class="bg-white border border-gray-200 rounded-2xl p-4 hover:shadow-md transition"
           >
             <div class="flex items-center gap-2 mb-5">
               <div
@@ -1164,12 +1168,16 @@
             </p>
           </div>
         </div>
-
+        <div
+          class="text-lg font-semibold text-gray-800 mt-6 mb-4 relative pl-3 before:content-[''] before:absolute before:left-0 before:top-1 before:bottom-1 before:w-1 before:bg-defaultGreen before:rounded-full"
+        >
+          Preferred Time and Inter-branch Campuses
+        </div>
         <!-- Additional Info -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <!-- Preferred Time -->
           <div
-            class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition"
+            class="bg-white border border-gray-200 rounded-2xl p-4 hover:shadow-md transition"
           >
             <div class="flex items-center gap-2 mb-4">
               <div
@@ -1209,7 +1217,7 @@
 
           <!-- Inter-branch -->
           <div
-            class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-md transition"
+            class="bg-white border border-gray-200 rounded-2xl p-4 hover:shadow-md transition"
           >
             <div class="flex items-center gap-2 mb-4">
               <div
@@ -1465,17 +1473,60 @@ export default {
 
       // ==========================
       // DEPARTMENT CHAIRPERSON
+      // DISPLAY FACULTY IN SAME DEPARTMENT
       // ==========================
       else if (currentUser.role === "Department Chairperson") {
-        const departmentId =
-          currentUser.department?.department_id ?? currentUser.department_id;
+        // Use the authenticated user's department ID directly.
+        const currentDepartmentId = Number(
+          currentUser.department?.department_id ?? currentUser.department_id,
+        );
 
-        list = this.rawusers.filter(
-          (u) =>
-            u.role === "Faculty" &&
-            departmentId != null &&
-            Number(u.department?.department_id ?? u.department_id) ===
-              Number(departmentId),
+        list = (this.rawusers || []).filter((faculty) => {
+          const facultyDepartmentId = Number(
+            faculty.department?.department_id ?? faculty.department_id,
+          );
+
+          return (
+            faculty.role === "Faculty" &&
+            currentDepartmentId > 0 &&
+            facultyDepartmentId === currentDepartmentId
+          );
+        });
+
+        console.log("DEPARTMENT CHAIRPERSON FILTER:", {
+          authenticatedUserId: currentUser.sub ?? currentUser.id,
+          currentDepartmentId,
+          rawUserCount: this.rawusers?.length ?? 0,
+          matchingFaculty: list.map((faculty) => ({
+            id: faculty.id,
+            name: `${faculty.first_name} ${faculty.last_name}`,
+            departmentId:
+              faculty.department?.department_id ?? faculty.department_id,
+          })),
+        });
+      }
+      // ==========================
+      // COORDINATOR — SAME COLLEGE BRANCH
+      // ==========================
+      else if (currentUser.role === "Coordinator") {
+        const currentBranchId = currentUser.college_branch_id;
+
+        // Get faculty user IDs assigned to the coordinator's branch
+        const facultyIdsInBranch = new Set(
+          (this.faculty_branch || [])
+            .filter(
+              (fb) =>
+                Number(fb.collegeBranch?.college_branch_id) ===
+                Number(currentBranchId),
+            )
+            .map((fb) => Number(fb.user?.id))
+            .filter(Boolean),
+        );
+
+        list = (this.rawusers || []).filter(
+          (faculty) =>
+            faculty.role === "Faculty" &&
+            facultyIdsInBranch.has(Number(faculty.id)),
         );
       }
 
@@ -1569,7 +1620,7 @@ export default {
       const grouped = {};
 
       const formatYear = (year) => {
-        if (!year) return "N/A Year";
+        if (!year) return "None Year";
 
         const suffix =
           year == 1
@@ -1584,7 +1635,7 @@ export default {
       };
 
       const formatSem = (sem) => {
-        if (!sem) return "N/A Semester";
+        if (!sem) return "None Semester";
 
         const suffix =
           sem == 1 ? "1st" : sem == 2 ? "2nd" : sem == 3 ? "3rd" : `${sem}th`;
@@ -1652,13 +1703,33 @@ export default {
 
     async loadUsers() {
       const store = useFetchDataStore();
-      console.log("FACULTY DATA:", store.rawusers);
-      console.log("COLLEGE BRANCHES:", store.college_branch);
+
       await store.fetchRawUsers();
       await store.fetchFacultyBranch();
       await store.fetchPrograms();
       await store.fetchDepartments();
       await store.fetchCollegeBranch();
+
+      console.log("AUTHENTICATED USER:", this.user);
+      console.log("FACULTY DATA:", store.rawusers);
+
+      console.log(
+        "FACULTY WITH SAME BRANCH:",
+        (store.rawusers || []).filter((faculty) => {
+          const currentBranchId = this.user?.college_branch_id;
+
+          const facultyBranchId =
+            faculty.college_branch?.college_branch_id ??
+            faculty.college_branch_id;
+
+          return (
+            faculty.role === "Faculty" &&
+            currentBranchId != null &&
+            facultyBranchId != null &&
+            Number(facultyBranchId) === Number(currentBranchId)
+          );
+        }),
+      );
     },
 
     openAssignModal(user) {

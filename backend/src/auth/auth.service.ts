@@ -30,7 +30,7 @@ export class AuthService {
   async validateUser(email: string, password: string) {
     const user = await this.userRepository.findOne({
       where: { email },
-      relations: ['institute', 'program', 'department'], // ✅ load relations
+      relations: ['institute', 'program', 'department', 'college_branch'], // ✅ load relations
     });
 
     if (!user) {
@@ -57,6 +57,7 @@ export class AuthService {
       program_id: user.program?.program_id ?? null, // optional if you also want program_id
       designation: user.designation, // ✅ include designation
       department_id: user.department?.department_id ?? null, // ✅ include department_id
+      college_branch_id: user.college_branch?.college_branch_id ?? null, // ✅ include college_branch_id
     };
 
     const token = this.jwtService.sign(payload, { expiresIn: '1h' });
@@ -75,6 +76,7 @@ export class AuthService {
       program_id: user.program?.program_id ?? null,
       department_id: user.department?.department_id ?? null,
       designation: user.designation, // ✅ include designation
+      college_branch_id: user.college_branch?.college_branch_id ?? null, // ✅ include college_branch_id
     });
   }
 
@@ -106,6 +108,7 @@ export class AuthService {
         first_name: user.first_name,
         last_name: user.last_name,
         department_id: user.department?.department_id ?? null,
+        college_branch_id: user.college_branch?.college_branch_id ?? null,
       };
     } catch (error) {
       throw new UnauthorizedException('Invalid or expired token');

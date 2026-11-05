@@ -1239,10 +1239,7 @@ export default {
       );
     },
     setRecItemPage(rec, page) {
-      const clamped = Math.min(
-        Math.max(1, page),
-        this.recItemPageCount(rec),
-      );
+      const clamped = Math.min(Math.max(1, page), this.recItemPageCount(rec));
       this.recItemPage[rec.key] = clamped;
     },
     statusText(s) {

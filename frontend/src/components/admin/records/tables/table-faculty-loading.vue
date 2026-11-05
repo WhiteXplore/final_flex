@@ -483,7 +483,7 @@
           >
             <!-- TODO  Header -->
             <div
-              class="flex items-center justify-between rounded-t-xl bg-gradient-to-r from-defaultGreen to-[#0F6345] px-5 py-3 text-white"
+              class="flex items-center justify-between rounded-t-xl bg-gradient-to-r from-defaultGreen to-[#0F6345] px-3 py-3 text-white"
             >
               <!-- Faculty Name -->
               <h3 class="text-lg font-semibold tracking-wide">
@@ -497,7 +497,7 @@
               >
                 <!-- Set Load -->
                 <div
-                  class="rounded-full bg-white/10 px-4 py-1.5 backdrop-blur-sm flex items-center gap-2"
+                  class="rounded-lg bg-white/10 px-4 py-1.5 backdrop-blur-sm flex items-center gap-2"
                 >
                   <p class="text-[10px] uppercase tracking-wider text-white">
                     Set Load:
@@ -510,7 +510,7 @@
 
                 <!-- Total Units -->
                 <div
-                  class="rounded-full px-4 py-1.5 backdrop-blur-sm flex items-center gap-2"
+                  class="rounded-lg px-4 py-1.5 backdrop-blur-sm flex items-center gap-2"
                   :class="
                     Number(facultyTotalUnits[instructor].totalUnits) >
                     Number(facultyTotalUnits[instructor].unitLoad)

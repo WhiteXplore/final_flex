@@ -480,8 +480,12 @@ export default {
     isAdminRole() {
       return this.form.role === "Admin";
     },
+
     requiresDepartment() {
-      return this.form.role === "Faculty";
+      return (
+        this.form.role === "Faculty" ||
+        this.form.role === "Department Chairperson"
+      );
     },
 
     requiresCoorBranch() {
@@ -630,10 +634,10 @@ export default {
         return;
       }
 
-      if (role === "Department Chairperson" && !this.form.college_branch_id) {
-        toast.error("Please select a branch.");
-        return;
-      }
+      // if (role === "Department Chairperson" && !this.form.college_branch_id) {
+      //   toast.error("Please select a branch.");
+      //   return;
+      // }
 
       this.currentStep = 2;
     },

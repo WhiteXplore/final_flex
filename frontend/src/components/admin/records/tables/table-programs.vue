@@ -143,7 +143,7 @@
               >
                 <td class="px-4 py-2">{{ startIndex + index }}</td>
                 <td class="px-4 py-2">
-                  {{ prog.institute?.institute_name || "N/A" }}
+                  {{ prog.institute?.institute_name || "None" }}
                 </td>
                 <td class="px-4 py-2">{{ prog.program_code }}</td>
                 <td class="px-4 py-2">{{ prog.program_name }}</td>

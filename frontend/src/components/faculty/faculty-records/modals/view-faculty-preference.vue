@@ -85,7 +85,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-2">
                     <h4 class="truncate text-sm font-bold text-gray-900">
-                      {{ item.course?.course_code || "N/A" }}
+                      {{ item.course?.course_code || "None" }}
                     </h4>
                     <span
                       class="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-700"
@@ -138,7 +138,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-2">
                     <h4 class="truncate text-sm font-bold text-gray-900">
-                      {{ item.course?.course_code || "N/A" }}
+                      {{ item.course?.course_code || "None" }}
                     </h4>
                     <span
                       class="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold text-blue-700"
@@ -193,7 +193,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-2">
                     <h4 class="truncate text-sm font-bold text-gray-900">
-                      {{ item.course?.course_code || "N/A" }}
+                      {{ item.course?.course_code || "None" }}
                     </h4>
                     <span
                       class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700"
@@ -271,7 +271,7 @@ export default {
       if (sem === 1) return "1st Semester";
       if (sem === 2) return "2nd Semester";
       if (sem === 3) return "Summer";
-      return "N/A";
+      return "None";
     },
 
     filteredExpertiseBySemester(sem) {

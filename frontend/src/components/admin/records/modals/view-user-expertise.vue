@@ -45,41 +45,41 @@
             <div class="space-y-1">
               <p class="input-label">Institute</p>
               <p class="font-medium text-gray-900">
-                {{ userData.institute?.institute_name || "N/A" }}
+                {{ userData.institute?.institute_name || "None" }}
               </p>
             </div>
 
             <div class="space-y-1">
               <p class="input-label">Program</p>
               <p class="font-medium text-gray-900">
-                {{ userData.program?.program_name || "N/A" }}
+                {{ userData.program?.program_name || "None" }}
               </p>
             </div>
 
             <div class="space-y-1">
               <p class="input-label">Designation</p>
               <p class="font-medium text-gray-900">
-                {{ userData.designation || "N/A" }}
+                {{ userData.designation || "None" }}
               </p>
             </div>
 
             <div class="space-y-1">
               <p class="input-label">Employment Type</p>
               <p class="font-medium text-gray-900">
-                {{ userData.employment_type || "N/A" }}
+                {{ userData.employment_type || "None" }}
               </p>
             </div>
 
             <div class="space-y-1">
               <p class="input-label">Unit Load</p>
               <p class="font-medium text-gray-900">
-                {{ userData.unit_load ?? "N/A" }}
+                {{ userData.unit_load ?? "None" }}
               </p>
             </div>
             <div class="space-y-1">
               <p class="input-label">SP Mas Unit</p>
               <p class="font-medium text-gray-900">
-                {{ userData.sp_mas_unit ?? "N/A" }}
+                {{ userData.sp_mas_unit ?? "None" }}
               </p>
             </div>
 

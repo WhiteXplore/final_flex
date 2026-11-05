@@ -51,7 +51,7 @@
                   </span>
                   <div class="flex flex-col">
                     <span class="font-semibold text-sm">
-                      {{ item.course?.course_code || "N/A" }}
+                      {{ item.course?.course_code || "None" }}
                     </span>
                     <span class="text-xs text-gray-600">
                       {{ item.course?.course_title || "No Description" }}
@@ -91,7 +91,7 @@
                   </span>
                   <div class="flex flex-col">
                     <span class="font-semibold text-sm">
-                      {{ item.course?.course_code || "N/A" }}
+                      {{ item.course?.course_code || "None" }}
                     </span>
                     <span class="text-xs text-gray-600">
                       {{ item.course?.course_title || "No Description" }}
@@ -128,7 +128,7 @@ export default {
       if (sem === 1) return "1st Semester";
       if (sem === 2) return "2nd Semester";
       if (sem === 3) return "Summer";
-      return "N/A";
+      return "None";
     },
     filteredExpertiseBySemester(sem) {
       if (!this.user?.expertise) return [];

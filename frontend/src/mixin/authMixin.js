@@ -37,7 +37,11 @@ export default {
         if (role === "Admin") {
           this.$router.push("/admin-dashboard");
         } else if (
-          ["Program Chairperson", "Department Chairperson"].includes(role)
+          [
+            "Program Chairperson",
+            "Department Chairperson",
+            "Coordinator",
+          ].includes(role)
         ) {
           this.$router.push("/progchair-dashboard");
         } else if (role === "Faculty") {

@@ -97,6 +97,7 @@
               class="bg-defaultGreen text-white sticky top-0 z-10 tracking-wide"
             >
               <tr>
+                <th class="text-left w-[8%]">Course ID</th>
                 <th class="text-left w-[8%]">Course Code</th>
                 <th class="text-left">Course Title</th>
                 <th class="text-center">Semester</th>
@@ -115,6 +116,7 @@
                 :key="c.course_id"
                 class="hover:bg-green-50 border-t transition-all"
               >
+                <td>{{ c.course_id || "-" }}</td>
                 <td>{{ c.course_code || "-" }}</td>
                 <td>{{ c.course_title || "-" }}</td>
                 <td class="text-center">{{ c.course_semester || "-" }}</td>

@@ -258,12 +258,12 @@
 
             <p>
               <span class="font-semibold">Institute:</span>
-              {{ selectedFaculty?.institute?.institute_name || "N/A" }}
+              {{ selectedFaculty?.institute?.institute_name || "None" }}
             </p>
 
             <p>
               <span class="font-semibold">Program:</span>
-              {{ selectedFaculty?.program?.program_name || "N/A" }}
+              {{ selectedFaculty?.program?.program_name || "None" }}
             </p>
           </div>
 
@@ -490,13 +490,13 @@
           <p class="flex space-x-4">
             <span class="font-semibold text-gray-700">Institute:</span>
             <span class="text-gray-900">
-              {{ selectedFaculty.institute?.institute_name || "N/A" }}
+              {{ selectedFaculty.institute?.institute_name || "None" }}
             </span>
           </p>
           <p class="flex space-x-4">
             <span class="font-semibold text-gray-700">Program:</span>
             <span class="text-gray-900">
-              {{ selectedFaculty.program?.program_name || "N/A" }}
+              {{ selectedFaculty.program?.program_name || "None" }}
             </span>
           </p>
         </div>
@@ -811,7 +811,7 @@ export default {
       const grouped = {};
 
       const formatYear = (year) => {
-        if (!year) return "N/A Year";
+        if (!year) return "None Year";
 
         const suffix =
           year == 1
@@ -826,7 +826,7 @@ export default {
       };
 
       const formatSem = (sem) => {
-        if (!sem) return "N/A Semester";
+        if (!sem) return "None Semester";
 
         const suffix =
           sem == 1 ? "1st" : sem == 2 ? "2nd" : sem == 3 ? "3rd" : `${sem}th`;

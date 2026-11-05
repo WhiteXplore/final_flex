@@ -187,7 +187,11 @@ const routes = [
           ),
         meta: {
           requiresAuth: true,
-          roles: ["Program Chairperson", "Department Chairperson"],
+          roles: [
+            "Program Chairperson",
+            "Department Chairperson",
+            "Coordinator",
+          ],
         },
       },
       {
@@ -203,7 +207,11 @@ const routes = [
         component: () => import("@/components/admin/records/instructor.vue"),
         meta: {
           requiresAuth: true,
-          roles: ["Program Chairperson", "Department Chairperson"],
+          roles: [
+            "Program Chairperson",
+            "Department Chairperson",
+            "Coordinator",
+          ],
         },
       },
       {
@@ -294,7 +302,11 @@ const routes = [
           ),
         meta: {
           requiresAuth: true,
-          roles: ["Program Chairperson", "Department Chairperson"],
+          roles: [
+            "Program Chairperson",
+            "Department Chairperson",
+            "Coordinator",
+          ],
         },
       },
       {

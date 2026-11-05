@@ -4262,7 +4262,7 @@ export default {
         ...record,
         time_start: record.start_hour ?? 0,
         time_end: (record.start_hour ?? 0) + (record.duration ?? 0),
-        course_code: record.course_code || "N/A",
+        course_code: record.course_code || "None",
         faculty_name: record.faculty_name || "TBD",
         set_name: record.set_name || "TBD",
         room_name: record.room_name || "TBD",

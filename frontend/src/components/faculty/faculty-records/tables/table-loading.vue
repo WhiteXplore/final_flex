@@ -291,7 +291,7 @@
                 </p>
 
                 <p class="mt-1 text-sm font-semibold text-gray-700">
-                  {{ row.room_type || "N/A" }}
+                  {{ row.room_type || "None" }}
                 </p>
               </div>
 
@@ -520,12 +520,22 @@ export default {
     },
 
     filteredFacultyLoads() {
-      return (this.final_schedules || []).filter(
-        (item) =>
+      if (
+        !this.authenticatedEmployeeId ||
+        !this.selectedSchoolYear ||
+        !this.selectedSemester
+      ) {
+        return [];
+      }
+
+      return (this.final_schedules || []).filter((item) => {
+        return (
           Number(item.faculty_id) === Number(this.authenticatedEmployeeId) &&
-          item.school_year === this.selectedSchoolYear &&
-          Number(item.semester) === Number(this.selectedSemester),
-      );
+          String(item.school_year).trim() ===
+            String(this.selectedSchoolYear).trim() &&
+          Number(item.semester) === Number(this.selectedSemester)
+        );
+      });
     },
 
     tableRows() {
@@ -547,7 +557,7 @@ export default {
           lec: course.course_lec || 0,
           lab: course.course_lab || 0,
           units: (course.course_lec || 0) + (course.course_lab || 0),
-          room_type: item.room_type || "N/A",
+          room_type: item.room_type || "None",
           mode: item.mode || "Face-to-Face",
           day: item.day,
           time: `${start} - ${end}`,
@@ -803,27 +813,35 @@ export default {
 
   async mounted() {
     const store = useFetchDataStore();
-    await this.fetchUser();
-    await store.fetchCourses();
-    await store.fetchFinalSchedules();
-    await store.fetchCollegeBranch();
-    this.setCurrentDay();
 
+    // Register event listener first
     this.stopEventBus = eventBus.on((activeYear) => {
-      console.log("EventBus Data:", activeYear);
+      console.log("Active School Year Event:", activeYear);
 
       if (!activeYear) return;
 
       this.selectedSchoolYear = activeYear.school_year_name;
       this.selectedSemester = Number(activeYear.semester);
-
-      console.log(
-        "Active School Year:",
-        this.selectedSchoolYear,
-        "Semester:",
-        this.selectedSemester,
-      );
     });
+
+    await this.fetchUser();
+
+    await Promise.all([
+      store.fetchCourses(),
+      store.fetchFinalSchedules(),
+      store.fetchCollegeBranch(),
+    ]);
+
+    console.log("Faculty ID:", this.authenticatedEmployeeId);
+    console.log("School Year:", this.selectedSchoolYear);
+    console.log("Semester:", this.selectedSemester);
+    console.log("Final Schedules:", this.final_schedules);
+  },
+
+  beforeUnmount() {
+    if (this.stopEventBus) {
+      this.stopEventBus();
+    }
   },
 };
 </script>

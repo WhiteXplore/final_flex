@@ -73,10 +73,10 @@
                   {{ getFacultyFullName(fac) }}
                 </td>
                 <td class="px-4 py-3">
-                  {{ fac.institute?.institute_name || "N/A" }}
+                  {{ fac.institute?.institute_name || "None" }}
                 </td>
                 <td class="px-4 py-3">
-                  {{ fac.program?.program_name || "N/A" }}
+                  {{ fac.program?.program_name || "None" }}
                 </td>
                 <td class="px-4 py-3">
                   <span
@@ -95,7 +95,7 @@
                       :key="exp.id"
                       class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-md"
                     >
-                      {{ exp.course?.course_code || "N/A" }}
+                      {{ exp.course?.course_code || "None" }}
                     </span>
                     <span
                       v-if="fac.expertise.length > 3"
@@ -230,10 +230,10 @@
                         : 'bg-orange-100 text-orange-800'
                     "
                   >
-                    {{ room.room_type || "N/A" }}
+                    {{ room.room_type || "None" }}
                   </span>
                 </td>
-                <td class="px-4 py-3">{{ room.room_building || "N/A" }}</td>
+                <td class="px-4 py-3">{{ room.room_building || "None" }}</td>
                 <td class="px-4 py-3 text-center">
                   <span
                     class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full"
@@ -312,7 +312,7 @@
                   {{ cls.set_name }}
                 </td>
                 <td class="px-4 py-3">
-                  {{ cls.program?.program_name || "N/A" }}
+                  {{ cls.program?.program_name || "None" }}
                 </td>
                 <td class="px-4 py-3 text-center">
                   <span
@@ -322,7 +322,7 @@
                   </span>
                 </td>
                 <td class="px-4 py-3">
-                  {{ cls.schoolYear?.school_year_name || "N/A" }}
+                  {{ cls.schoolYear?.school_year_name || "None" }}
                 </td>
                 <td class="px-4 py-3">
                   <button

@@ -350,7 +350,7 @@ export default {
     getSemesterLabel(semester) {
       if (semester === 1) return "1st Semester";
       if (semester === 2) return "2nd Semester";
-      return "N/A";
+      return "None";
     },
   },
   async mounted() {

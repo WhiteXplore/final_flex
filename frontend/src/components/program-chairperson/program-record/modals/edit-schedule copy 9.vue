@@ -1521,13 +1521,12 @@ export default {
 
       return grid;
     },
+
     canEditSchedule() {
       return (item) => {
-        // ✅ Newly added rows always editable
         if (item.isNew) return true;
 
-        // ✅ Program Chairperson
-        // ONLY own program editable
+        // Program Chairperson: preserve existing permission
         if (this.user.role === "Program Chairperson") {
           return (
             Number(item.institute_id) === Number(this.user.institute_id) &&
@@ -1535,18 +1534,56 @@ export default {
           );
         }
 
-        // ✅ Department Chairperson
-        // EVERYTHING editable EXCEPT own exact program
+        // Department Chairperson
         if (this.user.role === "Department Chairperson") {
-          return !(
-            Number(item.institute_id) === Number(this.user.institute_id) &&
-            Number(item.program_id) === Number(this.user.program_id)
+          const currentProgramId = Number(this.user.program_id);
+
+          const currentDepartmentId = Number(
+            this.user.department?.department_id ?? this.user.department_id,
+          );
+
+          // Get the faculty assigned to this schedule
+          const faculty = (this.rawusers || []).find(
+            (user) =>
+              Number(user.user_id ?? user.id) ===
+              Number(item.faculty_id ?? item.user_id),
+          );
+
+          const facultyProgramId = Number(
+            faculty?.program_id ?? faculty?.program?.program_id,
+          );
+
+          const facultyDepartmentId = Number(
+            faculty?.department?.department_id ?? faculty?.department_id,
+          );
+
+          // Program where the subject/class is offered
+          const classProgramId = Number(
+            item.class_program_id ??
+              item.classInfo?.program?.program_id ??
+              item.program_id,
+          );
+
+          // Allow editing only if:
+          // 1. Faculty belongs to the chairperson's department
+          // 2. Faculty belongs to the chairperson's program
+          // 3. Subject/class is offered in another program
+          return (
+            Number.isFinite(currentProgramId) &&
+            Number.isFinite(currentDepartmentId) &&
+            Number.isFinite(facultyProgramId) &&
+            Number.isFinite(facultyDepartmentId) &&
+            Number.isFinite(classProgramId) &&
+            facultyProgramId === currentProgramId &&
+            facultyDepartmentId === currentDepartmentId &&
+            classProgramId !== currentProgramId
           );
         }
 
         return true;
       };
     },
+
     isDraggable(record) {
       // If Join is active and class size >= 30 → not draggable
       return !(this.isJoined && Number(record.class_size) >= 30);
@@ -4225,7 +4262,7 @@ export default {
         ...record,
         time_start: record.start_hour ?? 0,
         time_end: (record.start_hour ?? 0) + (record.duration ?? 0),
-        course_code: record.course_code || "N/A",
+        course_code: record.course_code || "None",
         faculty_name: record.faculty_name || "TBD",
         set_name: record.set_name || "TBD",
         room_name: record.room_name || "TBD",
@@ -4309,7 +4346,12 @@ export default {
       );
     },
     onDragStart(event, record) {
-      if (!record) return;
+      if (!record || !this.canEditSchedule(record)) {
+        event.preventDefault();
+        this.draggedRecord = null;
+        this.isDragging = false;
+        return;
+      }
 
       this.isDragging = true;
 
@@ -4352,7 +4394,10 @@ export default {
       this.conflictPreview = [];
     },
     async onDrop(event, targetInstructor, targetDay, targetStartHour) {
-      if (!this.draggedRecord) return;
+      if (!this.draggedRecord || !this.canEditSchedule(this.draggedRecord)) {
+        this.onDragEnd();
+        return;
+      }
 
       const group = this.draggedGroup?.length
         ? this.draggedGroup
