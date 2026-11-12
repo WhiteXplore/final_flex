@@ -514,4 +514,40 @@ GROUP BY i.institute_id, i.institute_name, i.institute_code;
 
     return await this.dataSource.query(rawQuery);
   }
+
+  async updateCourseOffering(
+    id: number,
+    payload: {
+      number_of_hours: number;
+      sequence_number: number;
+    },
+  ): Promise<Course> {
+    const course = await this.courseRepository.findOne({
+      where: { course_id: id },
+    });
+
+    if (!course) {
+      throw new NotFoundException(`Course with ID ${id} not found.`);
+    }
+
+    course.number_of_hours = Number(payload.number_of_hours);
+    course.sequence_number = Number(payload.sequence_number);
+
+    return this.courseRepository.save(course);
+  }
+
+  async clearCourseOffering(id: number): Promise<Course> {
+    const course = await this.courseRepository.findOne({
+      where: { course_id: id },
+    });
+
+    if (!course) {
+      throw new NotFoundException(`Course with ID ${id} not found.`);
+    }
+
+    course.number_of_hours = null;
+    course.sequence_number = null;
+
+    return this.courseRepository.save(course);
+  }
 }

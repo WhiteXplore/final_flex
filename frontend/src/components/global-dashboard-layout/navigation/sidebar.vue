@@ -104,7 +104,7 @@
                 class="flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-all duration-300"
                 :class="
                   $route.path.startsWith(item.route)
-                    ? 'bg-white text-defaultGreen shadow-inner'
+                    ? 'bg-white/80 backdrop-blur-xl border border-white/20 shadow-lg  shadow-inner text-defaultGreen'
                     : 'bg-white/10 text-white/90 group-hover:bg-white/20'
                 "
               >
@@ -128,7 +128,7 @@
                 class="flex items-center justify-between w-full rounded-xl cursor-pointer transition-all duration-300"
                 :class="[
                   isDropdownOpen === item.name
-                    ? 'bg-white/5 backdrop-blur-xl border border-white/20 shadow-lg rounded-b-none'
+                    ? 'bg-white/80 backdrop-blur-xl border border-white/20 shadow-lg  shadow-inner text-defaultGreen'
                     : 'border border-transparent hover:bg-white/10',
 
                   isExpanded
@@ -147,7 +147,7 @@
                     class="flex items-center justify-center w-9 h-9 rounded-lg shrink-0 transition-all duration-300"
                     :class="
                       isDropdownOpen === item.name
-                        ? 'bg-white text-defaultGreen shadow-inner'
+                        ? 'bg-white/5 backdrop-blur-xl border border-white/20 shadow-lg rounded-b-nonen shadow-inner'
                         : 'bg-white/10 text-white/90'
                     "
                   >
@@ -225,7 +225,7 @@
                 class="flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-all duration-300"
                 :class="
                   $route.path.startsWith(item.route)
-                    ? 'bg-white text-defaultGreen shadow-inner'
+                    ? 'bg-white/80 backdrop-blur-xl border border-white/20 shadow-lg  shadow-inner text-defaultGreen'
                     : 'bg-white/10 text-white/90'
                 "
               >
@@ -243,8 +243,6 @@
 
             <!-- Dropdown Menu -->
             <div v-else>
-              <!-- Dropdown Header -->
-
               <!-- Dropdown Header -->
               <div
                 @click="toggleDropdown(item.name)"
@@ -268,7 +266,7 @@
                     class="flex items-center justify-center w-8 h-8 rounded-lg shrink-0 transition-all duration-300"
                     :class="
                       isDropdownOpen === item.name
-                        ? 'bg-white text-defaultGreen shadow-inner'
+                        ? 'bg-white/80 backdrop-blur-xl border border-white/20 shadow-lg  shadow-inner text-defaultGreen'
                         : 'bg-white/10 text-white/90'
                     "
                   >
@@ -492,6 +490,10 @@ export default {
                   {
                     name: "Year & Section",
                     route: "/program-chair-year-section",
+                  },
+                  {
+                    name: "Course Scheduling Plan",
+                    route: "/program-chair-course-scheduling-plans",
                   },
                   // {
                   //   name: "Assign Course",

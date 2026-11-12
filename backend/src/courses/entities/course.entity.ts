@@ -35,6 +35,21 @@ export class Course {
   @Column({ type: 'varchar', length: 255, nullable: true })
   course_requisite: string;
 
+  @Column({
+    type: 'decimal',
+    precision: 10,
+    scale: 2,
+    nullable: true,
+  })
+  number_of_hours: number | null;
+
+  @Column({
+    type: 'int',
+    nullable: true,
+    default: null,
+  })
+  sequence_number: number | null;
+
   // 🔹 Relationships
   @OneToMany(() => AssignClass, (assignClass) => assignClass.course)
   assignClasses: AssignClass[];

@@ -132,12 +132,17 @@ export class UserController {
           row['Instructor'] ||
           row['instructor_name'] ||
           '',
+
         course_code:
           row['Course Code'] ||
           row['course_code'] ||
           row['Course'] ||
           row['Code'] ||
           '',
+
+        course_title:
+          row['Course Title'] || row['course_title'] || row['Title'] || '',
+
         course_semester: row['Course Semester'] || row['course_semester'] || '',
       }));
 

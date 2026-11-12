@@ -439,6 +439,8 @@ export default {
     ...mapState(useFetchDataStore, [
       "rawusers",
       "curriculum_courses",
+      "classes_course",
+      "faculty_expertise_course",
       "school_years",
     ]),
     filteredInstructors() {
@@ -660,86 +662,100 @@ export default {
       // =====================================================
       // 🔹 NOT SELECTED EXPERTISE
       // =====================================================
+      // =====================================================
+      // NOT SELECTED EXPERTISE
+      // SOURCE 1: classes_course
+      // SOURCE 2: faculty_expertise_course
+      // =====================================================
       if (this.activeTab === "Not Selected Expertise") {
         expanded = [];
 
-        // =====================================================
-        // ALL COURSE CODES ALREADY SELECTED BY FACULTY
-        // =====================================================
-        const selectedCourseCodes = new Set();
+        // Current logged-in user's program
+        const currentProgramId = Number(this.user?.program_id);
 
-        (this.rawusers || [])
-          .filter((faculty) => faculty.role === "Faculty")
-          .forEach((faculty) => {
-            (faculty.expertise || []).forEach((expertise) => {
-              const courseCode = expertise.course?.course_code;
-
-              if (courseCode) {
-                selectedCourseCodes.add(courseCode.trim().toUpperCase());
-              }
-            });
-          });
+        if (!currentProgramId) return [];
 
         // =====================================================
-        // CURRENT PROGRAM CURRICULUM
+        // 1. GET COURSES UNDER CURRENT USER'S PROGRAM
+        // SOURCE: classes_course
         // =====================================================
-        const availableCurriculumCourses = curriculumCourses
-          .filter(
-            (cc) =>
-              Number(cc.curriculum?.program?.program_id) ===
-                Number(this.user.program_id) &&
-              Number(cc.curriculum?.institute?.institute_id) ===
-                Number(this.user.institute_id),
-          )
-          .filter(
-            (cc, index, self) =>
-              index ===
-              self.findIndex(
-                (x) =>
-                  Number(x.course?.course_id) === Number(cc.course?.course_id),
-              ),
-          );
+        const programCourses = (this.classes_course || []).filter(
+          (course) =>
+            Number(course.program_id) === currentProgramId &&
+            (!activeSemester ||
+              Number(course.course_semester) === activeSemester),
+        );
 
         // =====================================================
-        // ONLY SHOW COURSES NOT SELECTED ANYWHERE
+        // 2. DISTINCT COURSES FROM classes_course
+        // REMOVE DUPLICATES USING course_id
         // =====================================================
-        availableCurriculumCourses.forEach((cc) => {
-          const courseId = Number(cc.course?.course_id);
+        // 1. Get distinct courses from classes_course
+        const uniqueCourses = new Map();
 
-          const courseCode = cc.course?.course_code?.trim().toUpperCase();
+        programCourses.forEach((course) => {
+          const courseId = Number(course.course_id);
 
-          if (!courseId || !courseCode) return;
+          if (!courseId) return;
 
-          // ===================================================
-          // SAME COURSE CODE IS ALREADY SELECTED
-          // BY ANOTHER FACULTY / PROGRAM / INSTITUTE
-          // ===================================================
-          if (selectedCourseCodes.has(courseCode)) {
-            return;
+          if (!uniqueCourses.has(courseId)) {
+            uniqueCourses.set(courseId, course);
           }
+        });
 
-          // ===================================================
-          // COURSE HAS NOT BEEN SELECTED ANYWHERE
-          // ===================================================
+        // 2. Get course IDs from faculty_expertise_course
+        const expertiseCourseIds = new Set(
+          (this.faculty_expertise_course || [])
+            .map((item) => Number(item.course_id ?? item.course?.course_id))
+            .filter(Boolean),
+        );
+
+        // 3. Display ONLY courses not found in faculty_expertise_course
+        uniqueCourses.forEach((course, courseId) => {
+          if (expertiseCourseIds.has(courseId)) return;
+
           expanded.push({
-            curriculum_course_id: cc.curriculum_course_id,
+            ...course,
             course_id: courseId,
-            course_code: cc.course.course_code,
-            course_title: cc.course.course_title,
-            course_level: cc.course.course_level,
-            course_lec: cc.course.course_lec,
-            course_lab: cc.course.course_lab,
-            curriculum: cc.curriculum,
-            program: cc.curriculum.program,
-            institute: cc.curriculum.institute,
-            course_semester: cc.course.course_semester,
+            course_code: course.course_code,
+            course_title: course.course_title,
+            course_level: course.course_level,
+            course_lec: course.course_lec,
+            course_lab: course.course_lab,
+            course_semester: course.course_semester,
+
+            program: {
+              program_id: course.program_id,
+              program_code: course.program_code,
+              program_name: course.program_name,
+            },
+
+            curriculum: {
+              program: {
+                program_id: course.program_id,
+                program_code: course.program_code,
+                program_name: course.program_name,
+              },
+            },
+
             type: "Not Selected Expertise",
           });
         });
+
+        // DEBUGGING
+        console.log("========== NOT SELECTED EXPERTISE ==========");
+        console.log("Program ID:", currentProgramId);
+        console.log("Active Semester:", activeSemester);
+        console.log("Classes Course Records:", programCourses.length);
+        console.log("Distinct Classes Courses:", uniqueCourses.size);
+        console.log("Faculty Expertise Courses:", expertiseCourseIds.size);
+        console.log("Not Selected Courses:", expanded.length);
+        console.table(expanded);
       }
-      // ===============================
+
+      // =====================================================
       // GENERAL SEARCH
-      // ===============================
+      // =====================================================
       if (query) {
         expanded = expanded.filter((item) => {
           const searchable = [
@@ -783,7 +799,6 @@ export default {
 
       return expanded;
     },
-
     paginatedUsers() {
       const start = (this.currentPage - 1) * this.itemsPerPage;
       return this.filteredUsers.slice(start, start + this.itemsPerPage);
@@ -825,6 +840,10 @@ export default {
   },
 
   methods: {
+    async loadClassesCourse() {
+      const store = useFetchDataStore();
+      await store.fetchClassesCourse();
+    },
     async loadActiveSchoolYear() {
       const store = useFetchDataStore();
 
@@ -914,23 +933,24 @@ export default {
   async mounted() {
     await this.fetchUser();
 
-    // Load the latest active school year from the database
     await this.loadActiveSchoolYear();
 
-    // Initial load
-    await this.loadRawUsers();
-    await this.loadCurriculumCourses();
+    await Promise.all([
+      this.loadRawUsers(),
+      this.loadCurriculumCourses(),
+      this.loadClassesCourse(),
+    ]);
 
-    // Listen for school year changes
     this.stopEventBus = eventBus.on(async (newYear) => {
       console.log("EventBus Data:", newYear);
 
-      // Always resolve the latest active school year from the database
       await this.loadActiveSchoolYear();
 
-      // Refresh data
-      await this.loadRawUsers();
-      await this.loadCurriculumCourses();
+      await Promise.all([
+        this.loadRawUsers(),
+        this.loadCurriculumCourses(),
+        this.loadClassesCourse(),
+      ]);
     });
   },
   beforeUnmount() {

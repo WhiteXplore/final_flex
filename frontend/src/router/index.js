@@ -333,6 +333,14 @@ const routes = [
           roles: ["Program Chairperson", "Department Chairperson"],
         },
       },
+      {
+        path: "/program-chair-course-scheduling-plans",
+        name: "program-chair-course-scheduling-plans",
+        component: () =>
+          import("@/components/admin/records/course-scheduling-plan.vue"),
+        meta: { requiresAuth: true, roles: ["Program Chairperson"] },
+        children: [],
+      },
     ],
   },
   // Faculty View

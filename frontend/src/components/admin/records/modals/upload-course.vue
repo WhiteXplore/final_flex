@@ -1,7 +1,7 @@
 <template>
   <div class="modal-overlay">
     <div class="modal-wrapper">
-      <div class="modal-container">
+      <div class="modal-container max-w-[40vw]">
         <!-- Header -->
         <div class="modal-header gap-10">
           <div class="flex items-center gap-3">
@@ -128,6 +128,7 @@ export default {
       uploading: false,
       parsedData: null,
       duplicateCourseCodes: [],
+      possibleDuplicateCourses: [],
     };
   },
 
@@ -293,12 +294,13 @@ export default {
 
       this.uploading = true;
       this.duplicateCourseCodes = [];
+      this.possibleDuplicateCourses = [];
 
       try {
         const fetchDataStore = useFetchDataStore();
 
         // =========================================
-        // FETCH LATEST COURSES
+        // FETCH EXISTING COURSES
         // =========================================
 
         await fetchDataStore.fetchCourses();
@@ -309,15 +311,13 @@ export default {
         // NORMALIZATION
         // =========================================
 
-        // Ignore spaces and special characters in course codes.
         const normalizeCode = (value) =>
           String(value || "")
             .normalize("NFKC")
             .trim()
-            .replace(/\s+/g, " ")
+            .replace(/\s+/g, "")
             .toUpperCase();
 
-        // Normalize titles without specifying particular words.
         const normalizeTitle = (value) =>
           String(value || "")
             .normalize("NFD")
@@ -326,48 +326,71 @@ export default {
             .replace(/[^A-Z0-9]/g, "");
 
         // =========================================
-        // LEVENSHTEIN SIMILARITY
+        // TITLE SIMILARITY
+        // LEVENSHTEIN DISTANCE
         // =========================================
 
-        const calculateTitleSimilarity = (title1, title2) => {
-          const a = normalizeTitle(title1);
-          const b = normalizeTitle(title2);
+        const getTitleSimilarity = (valueA, valueB) => {
+          const a = normalizeTitle(valueA);
+          const b = normalizeTitle(valueB);
 
           if (!a || !b) return 0;
-
           if (a === b) return 1;
 
-          const maxLength = Math.max(a.length, b.length);
-
-          // Optimized Levenshtein distance calculation.
-          let previousRow = Array.from(
-            { length: b.length + 1 },
-            (_, index) => index,
+          const matrix = Array.from({ length: b.length + 1 }, () =>
+            Array(a.length + 1).fill(0),
           );
 
-          for (let i = 1; i <= a.length; i++) {
-            const currentRow = [i];
-
-            for (let j = 1; j <= b.length; j++) {
-              const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-
-              currentRow[j] = Math.min(
-                currentRow[j - 1] + 1,
-                previousRow[j] + 1,
-                previousRow[j - 1] + cost,
-              );
-            }
-
-            previousRow = currentRow;
+          for (let i = 0; i <= a.length; i++) {
+            matrix[0][i] = i;
           }
 
-          const distance = previousRow[b.length];
+          for (let j = 0; j <= b.length; j++) {
+            matrix[j][0] = j;
+          }
 
-          return 1 - distance / maxLength;
+          for (let j = 1; j <= b.length; j++) {
+            for (let i = 1; i <= a.length; i++) {
+              const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+
+              matrix[j][i] = Math.min(
+                matrix[j][i - 1] + 1,
+                matrix[j - 1][i] + 1,
+                matrix[j - 1][i - 1] + cost,
+              );
+            }
+          }
+
+          const distance = matrix[b.length][a.length];
+
+          return 1 - distance / Math.max(a.length, b.length);
         };
 
         // =========================================
-        // VALIDATE COURSE
+        // COURSE IDENTITY
+        // =========================================
+
+        const isSameCourse = (uploaded, existing) => {
+          const sameCode =
+            normalizeCode(uploaded.course_code) ===
+            normalizeCode(existing.course_code);
+
+          const sameTitle =
+            normalizeTitle(uploaded.course_title) ===
+            normalizeTitle(existing.course_title);
+
+          const sameLevel =
+            Number(uploaded.course_level) === Number(existing.course_level);
+
+          const sameSemester =
+            Number(uploaded.course_semester) ===
+            Number(existing.course_semester);
+
+          return sameCode && sameTitle && sameLevel && sameSemester;
+        };
+
+        // =========================================
+        // VALIDATION
         // =========================================
 
         const isValidCourse = (row) => {
@@ -385,59 +408,126 @@ export default {
             Number.isInteger(semester) &&
             semester > 0 &&
             Number.isInteger(level) &&
-            level > 0
+            level > 0 &&
+            Number.isFinite(Number(row.course_lec)) &&
+            Number.isFinite(Number(row.course_lab))
           );
         };
-
-        // =========================================
-        // COURSE MATCHING
-        // =========================================
-
-        const SIMILARITY_THRESHOLD = 0.8;
-
-        const isDuplicateCourse = (uploaded, existing) => {
-          const sameCode =
-            normalizeCode(uploaded.course_code) ===
-            normalizeCode(existing.course_code);
-
-          const sameLevel =
-            Number(uploaded.course_level) === Number(existing.course_level);
-
-          const sameSemester =
-            Number(uploaded.course_semester) ===
-            Number(existing.course_semester);
-
-          if (!sameCode || !sameLevel || !sameSemester) {
-            return false;
-          }
-
-          const similarity = calculateTitleSimilarity(
-            uploaded.course_title,
-            existing.course_title,
-          );
-
-          return similarity >= SIMILARITY_THRESHOLD;
-        };
-
-        // =========================================
-        // IDENTIFY INVALID RECORDS
-        // =========================================
 
         const validParsedData = this.parsedData.filter(isValidCourse);
 
         const invalidCount = this.parsedData.length - validParsedData.length;
 
         // =========================================
-        // CHECK DATABASE DUPLICATES
+        // EXACT DATABASE MATCHES
         // =========================================
 
         const duplicateInDatabase = validParsedData.filter((row) =>
-          existingCourses.some((course) => isDuplicateCourse(row, course)),
+          existingCourses.some((course) => isSameCourse(row, course)),
         );
 
         this.duplicateCourseCodes = [
           ...new Set(duplicateInDatabase.map((row) => row.course_code)),
         ];
+
+        // =========================================
+        // AUTOMATIC FUZZY COURSE MATCHING
+        // =========================================
+
+        // Stores uploaded row -> existing course record.
+        // Minor spelling differences will reuse the existing ID.
+
+        const fuzzyCourseMatches = new Map();
+        const possibleDuplicates = [];
+
+        validParsedData.forEach((row) => {
+          // Exact match takes priority.
+          const exactMatch = existingCourses.find((course) =>
+            isSameCourse(row, course),
+          );
+
+          if (exactMatch) {
+            return;
+          }
+
+          // Only compare courses with the same code, level and semester.
+          const candidates = existingCourses
+            .filter((course) => {
+              const sameCode =
+                normalizeCode(row.course_code) ===
+                normalizeCode(course.course_code);
+
+              const sameLevel =
+                Number(row.course_level) === Number(course.course_level);
+
+              const sameSemester =
+                Number(row.course_semester) === Number(course.course_semester);
+
+              return sameCode && sameLevel && sameSemester;
+            })
+            .map((course) => ({
+              course,
+              similarity: getTitleSimilarity(
+                row.course_title,
+                course.course_title,
+              ),
+            }))
+            .filter(
+              (item) =>
+                normalizeTitle(row.course_title).length >= 12 &&
+                normalizeTitle(item.course.course_title).length >= 12 &&
+                item.similarity >= 0.92,
+            )
+            .sort((a, b) => b.similarity - a.similarity);
+
+          if (!candidates.length) return;
+
+          const bestMatch = candidates[0];
+          const secondMatch = candidates[1];
+
+          // If multiple candidates have nearly equal similarity,
+          // do not automatically select an uncertain match.
+          if (
+            secondMatch &&
+            bestMatch.similarity - secondMatch.similarity < 0.03
+          ) {
+            possibleDuplicates.push({
+              uploaded_code: row.course_code,
+              uploaded_title: row.course_title,
+              candidates: candidates.map((item) => ({
+                existing_id: item.course.course_id,
+                existing_title: item.course.course_title,
+                similarity: Math.round(item.similarity * 100),
+              })),
+            });
+
+            return;
+          }
+
+          // Automatically reuse the best existing course.
+          fuzzyCourseMatches.set(row, bestMatch.course);
+
+          console.log("Fuzzy course match:", {
+            uploaded: row.course_title,
+            existing: bestMatch.course.course_title,
+            existing_id: bestMatch.course.course_id,
+            similarity: Math.round(bestMatch.similarity * 100) + "%",
+          });
+        });
+
+        this.possibleDuplicateCourses = possibleDuplicates;
+
+        // =========================================
+        // STOP ONLY AMBIGUOUS MATCHES
+        // =========================================
+
+        if (possibleDuplicates.length > 0) {
+          toast.warning(
+            "Some courses have multiple possible matches. Please verify them before uploading.",
+          );
+
+          return;
+        }
 
         // =========================================
         // CHECK DUPLICATES WITHIN EXCEL
@@ -446,21 +536,21 @@ export default {
         const addedInThisBatch = [];
         const uploadDuplicateCodes = new Set();
 
-        // =========================================
-        // FILTER NEW COURSES
-        // =========================================
-
         const filteredParsedData = validParsedData.filter((row) => {
-          // Check existing database records.
+          // Exact existing course.
           const existsInDatabase = existingCourses.some((course) =>
-            isDuplicateCourse(row, course),
+            isSameCourse(row, course),
           );
 
           if (existsInDatabase) return false;
 
-          // Check duplicates within current Excel upload.
+          // Minor spelling difference with a confirmed best match.
+          // Reuse existing course ID; do not insert another course.
+          if (fuzzyCourseMatches.has(row)) return false;
+
+          // Check duplicate within Excel.
           const existsInUpload = addedInThisBatch.some((course) =>
-            isDuplicateCourse(row, course),
+            isSameCourse(row, course),
           );
 
           if (existsInUpload) {
@@ -475,9 +565,9 @@ export default {
 
         console.log("Existing courses:", existingCourses.length);
         console.log("Valid uploaded courses:", validParsedData.length);
-        console.log("Duplicate database courses:", duplicateInDatabase);
+        console.log("Exact database duplicates:", duplicateInDatabase);
         console.log("New courses to save:", filteredParsedData);
-        console.log("Invalid courses skipped:", invalidCount);
+        console.log("Invalid courses:", invalidCount);
 
         // =========================================
         // INSTITUTES
@@ -572,11 +662,11 @@ export default {
           course_semester: Number(row.course_semester),
           course_code: normalizeCode(row.course_code),
           course_title: row.course_title.trim(),
-          course_lec: row.course_lec,
-          course_lab: row.course_lab,
+          course_lec: Number(row.course_lec),
+          course_lab: Number(row.course_lab),
         }));
 
-        if (newCourses.length) {
+        if (newCourses.length > 0) {
           await axios.post(
             process.env.VUE_APP_API_BASE_URL + "/courses/add-courses",
             newCourses,
@@ -584,7 +674,7 @@ export default {
         }
 
         // =========================================
-        // REFRESH COURSES AFTER SAVING
+        // REFRESH COURSES
         // =========================================
 
         await fetchDataStore.fetchCourses();
@@ -595,19 +685,24 @@ export default {
         // MATCH COURSE IDS
         // =========================================
 
-        // Instead of an exact course key, find the actual
-        // existing or newly created course using the same
-        // duplicate matching conditions.
-
         const courseIdByRow = new Map();
 
         validParsedData.forEach((row) => {
-          const matchingCourse = allCourses.find((course) =>
-            isDuplicateCourse(row, course),
+          // 1. Exact match from existing or newly saved courses.
+          const exactMatch = allCourses.find((course) =>
+            isSameCourse(row, course),
           );
 
-          if (matchingCourse) {
-            courseIdByRow.set(row, matchingCourse.course_id);
+          if (exactMatch) {
+            courseIdByRow.set(row, exactMatch.course_id);
+            return;
+          }
+
+          // 2. Reuse existing ID for minor spelling differences.
+          const fuzzyMatch = fuzzyCourseMatches.get(row);
+
+          if (fuzzyMatch) {
+            courseIdByRow.set(row, fuzzyMatch.course_id);
           }
         });
 
@@ -622,12 +717,13 @@ export default {
           const curriculumKey = `${row.institute_code}-${row.program_code}-${row.curriculum_start_year}-${row.curriculum_end_year}`;
 
           const curriculum_id = curriculumMap.get(curriculumKey);
-
           const course_id = courseIdByRow.get(row);
 
           if (!curriculum_id || !course_id) return;
 
-          const linkKey = `${curriculum_id}-${course_id}`;
+          // Include level and semester to avoid dropping
+          // separate curriculum placements.
+          const linkKey = `${curriculum_id}-${course_id}-${row.course_level}-${row.course_semester}`;
 
           if (seenLinks.has(linkKey)) return;
 
@@ -645,7 +741,7 @@ export default {
         // SAVE CURRICULUM LINKS
         // =========================================
 
-        if (curriculumCourseLinks.length) {
+        if (curriculumCourseLinks.length > 0) {
           await axios.post(
             process.env.VUE_APP_API_BASE_URL +
               "/curriculum-courses/submit-curriculum-courses",
@@ -660,17 +756,17 @@ export default {
         // TOAST NOTIFICATIONS
         // =========================================
 
-        if (newCourses.length === 0 && invalidCount > 0) {
+        if (invalidCount > 0 && newCourses.length === 0) {
           toast.warning(
-            "No valid new courses found. Invalid and duplicate entries were skipped.",
+            "No new courses uploaded. Invalid entries were skipped.",
           );
         } else if (newCourses.length === 0) {
-          toast.warning(
-            "All uploaded courses already exist. Duplicate courses were skipped and curriculum links were processed.",
+          toast.success(
+            "All courses already exist. Existing course IDs were reused and curriculum links were processed.",
           );
         } else {
           toast.success(
-            `${newCourses.length} new courses uploaded successfully. ${this.duplicateCourseCodes.length} existing duplicates and ${invalidCount} invalid entries skipped.`,
+            `${newCourses.length} new courses uploaded successfully. ${duplicateInDatabase.length} existing matches reused and ${invalidCount} invalid entries skipped.`,
           );
         }
 
@@ -680,16 +776,14 @@ export default {
           ]);
         }
 
-        console.log(
-          "Curriculum links processed:",
-          curriculumCourseLinks.length,
-        );
+        console.log("New courses:", newCourses);
+        console.log("Curriculum links:", curriculumCourseLinks);
+        console.log("Matched course IDs:", courseIdByRow);
 
         this.$emit("refresh");
         this.$emit("close");
       } catch (error) {
         console.error("Upload failed:", error);
-
         console.error("Server response:", error.response?.data);
 
         toast.error(error.response?.data?.message || "Upload failed.");

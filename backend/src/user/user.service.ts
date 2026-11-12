@@ -492,127 +492,253 @@ export class UserService {
   async importExpertise(
     importData: ImportExpertiseDto[],
   ): Promise<ImportResult> {
-    const results: ImportResult = { success: 0, failed: 0, errors: [] };
+    const results: ImportResult = {
+      success: 0,
+      failed: 0,
+      errors: [],
+    };
 
-    const users = await this.userRepository.find({ relations: ['program'] });
+    const users = await this.userRepository.find({
+      relations: ['program'],
+    });
+
     const courses = await this.courseRepository.find();
+
     const existingExpertise = await this.userExpertiseRepository.find({
       relations: ['user', 'course'],
     });
 
-    // -----------------------------
-    // FAST LOOKUP MAPS
-    // -----------------------------
+    // ----------------------------------
+    // NORMALIZATION FUNCTIONS
+    // ----------------------------------
 
-    const userMap = new Map<string, User_Accounts>();
-    const courseMap = new Map<string, Course>();
-    const existingMap = new Set<string>();
-
-    users.forEach((u) => {
-      const key = `${u.first_name.toLowerCase()} ${u.last_name.toLowerCase()}`;
-      userMap.set(key, u);
-    });
-
-    courses.forEach((c) => {
-      const key = `${c.course_code.replace(/\s+/g, '').toUpperCase()}-${Number(c.course_semester)}`;
-      courseMap.set(key, c);
-    });
-    existingExpertise.forEach((e) => {
-      const key = `${e.user.id}-${e.course.course_id}`;
-      existingMap.add(key);
-    });
-
-    const allPrograms = await this.programRepository.find();
-    const programInstituteMap = new Map<number, number>();
-    allPrograms.forEach((p) =>
-      programInstituteMap.set(p.program_id, p.institute_id),
-    );
-
-    const courseProgramRows: { course_id: number; program_id: number }[] =
-      await this.courseRepository.manager.query(`
-        SELECT DISTINCT cc.course_id, cu.program_id
-        FROM curriculum_courses cc
-        JOIN curricula cu ON cu.curriculum_id = cc.curriculum_id
-      `);
-
-    const courseProgramMap = new Map<number, Set<number>>();
-    courseProgramRows.forEach(({ course_id, program_id }) => {
-      if (!courseProgramMap.has(course_id)) {
-        courseProgramMap.set(course_id, new Set());
-      }
-      courseProgramMap.get(course_id)!.add(program_id);
-    });
-
-    const expertiseToInsert: UserExpertise[] = [];
-
-    // -----------------------------
-    // PROCESS EXCEL DATA
-    // -----------------------------
-
-    for (let i = 0; i < importData.length; i++) {
-      const row = importData[i];
-
-      // if (!row.instructor_name || !row.course_code) {
-      //   results.failed++;
-      //   results.errors.push({
-      //     row: i + 2,
-      //     error: 'Missing instructor or course',
-      //   });
-      //   continue;
-      // }
-
-      const instructor = row.instructor_name
+    const normalizeName = (value: unknown): string =>
+      String(value ?? '')
+        .normalize('NFKC')
         .trim()
         .replace(/\s+/g, ' ')
         .toLowerCase();
+
+    const normalizeCode = (value: unknown): string =>
+      String(value ?? '')
+        .normalize('NFKC')
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, '');
+
+    const normalizeTitle = (value: unknown): string =>
+      String(value ?? '')
+        .normalize('NFKC')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, '');
+
+    // ----------------------------------
+    // LOOKUP MAPS
+    // ----------------------------------
+
+    const userMap = new Map<string, User_Accounts>();
+
+    const courseMap = new Map<string, Course[]>();
+
+    const existingMap = new Set<string>();
+    const existingIdentityMap = new Set<string>();
+
+    users.forEach((user) => {
+      const key = normalizeName(`${user.first_name} ${user.last_name}`);
+
+      userMap.set(key, user);
+    });
+
+    // IMPORTANT:
+    // Course identity now uses:
+    // course_code + course_title + course_semester
+
+    courses.forEach((course) => {
+      const code = normalizeCode(course.course_code);
+      const title = normalizeTitle(course.course_title);
+      const semester = Number(course.course_semester);
+
+      const key = `${code}|${title}|${semester}`;
+
+      const matches = courseMap.get(key) ?? [];
+
+      matches.push(course);
+
+      courseMap.set(key, matches);
+    });
+
+    existingExpertise.forEach((expertise) => {
+      const key = `${expertise.user.id}-${expertise.course.course_id}`;
+      existingMap.add(key);
+
+      // Identify expertise regardless of duplicate course_id
+      const identityKey = [
+        expertise.user.id,
+        normalizeCode(expertise.course.course_code),
+        normalizeTitle(expertise.course.course_title),
+        Number(expertise.course.course_semester),
+      ].join('|');
+
+      existingIdentityMap.add(identityKey);
+    });
+
+    // ----------------------------------
+    // PROGRAM CLASSIFICATION MAPS
+    // ----------------------------------
+
+    const allPrograms = await this.programRepository.find();
+
+    const programInstituteMap = new Map<number, number>();
+
+    allPrograms.forEach((program) => {
+      programInstituteMap.set(program.program_id, program.institute_id);
+    });
+
+    const courseProgramRows: {
+      course_id: number;
+      program_id: number;
+    }[] = await this.courseRepository.manager.query(`
+    SELECT DISTINCT cc.course_id, cu.program_id
+    FROM curriculum_courses cc
+    JOIN curricula cu
+      ON cu.curriculum_id = cc.curriculum_id
+  `);
+
+    const courseProgramMap = new Map<number, Set<number>>();
+
+    courseProgramRows.forEach(({ course_id, program_id }) => {
+      if (!courseProgramMap.has(course_id)) {
+        courseProgramMap.set(course_id, new Set<number>());
+      }
+
+      courseProgramMap.get(course_id)!.add(program_id);
+    });
+
+    // ----------------------------------
+    // PROCESS EXCEL DATA
+    // ----------------------------------
+
+    const expertiseToInsert: UserExpertise[] = [];
+
+    for (let i = 0; i < importData.length; i++) {
+      const row = importData[i];
+      const rowNumber = i + 2;
+
+      // 1. VALIDATE REQUIRED FIELDS
+
+      if (
+        !row.instructor_name?.trim() ||
+        !row.course_code?.trim() ||
+        !row.course_title?.trim() ||
+        row.course_semester === null ||
+        row.course_semester === undefined ||
+        String(row.course_semester).trim() === ''
+      ) {
+        results.failed++;
+
+        results.errors.push({
+          row: rowNumber,
+          error:
+            'Missing required fields: Instructor Name, Course Code, Course Title, or Course Semester.',
+          data: row,
+        });
+
+        continue;
+      }
+
+      // 2. FIND INSTRUCTOR
+
+      const instructor = normalizeName(row.instructor_name);
 
       const [last = '', first = ''] = instructor
         .split(',')
         .map((item) => item.trim());
 
-      const userKey = `${first} ${last}`;
+      const userKey = normalizeName(`${first} ${last}`);
+
       const user = userMap.get(userKey);
+
       if (!user) {
         results.failed++;
+
         results.errors.push({
-          row: i + 2,
+          row: rowNumber,
           error: `Instructor not found: ${row.instructor_name}`,
+          data: row,
         });
+
         continue;
       }
 
-      const courseCode = row.course_code
-        .trim()
-        .replace(/\s+/g, '')
-        .toUpperCase();
+      // 3. NORMALIZE COURSE INFORMATION
+
+      const courseCode = normalizeCode(row.course_code);
+
+      const courseTitle = normalizeTitle(row.course_title);
 
       const courseSemester = Number(row.course_semester);
 
-      const courseKey = `${courseCode}-${courseSemester}`;
-
-      const course = courseMap.get(courseKey);
-
-      if (!course) {
+      if (
+        !courseCode ||
+        !courseTitle ||
+        !Number.isInteger(courseSemester) ||
+        courseSemester < 1
+      ) {
         results.failed++;
+
         results.errors.push({
-          row: i + 2,
-          error: `Course not found: ${courseCode} (Semester ${courseSemester})`,
+          row: rowNumber,
+          error: 'Invalid course code, title, or semester.',
+          data: row,
         });
+
         continue;
       }
 
+      // 4. FIND COURSE USING ALL THREE FIELDS
+
+      const courseKey = `${courseCode}|${courseTitle}|${courseSemester}`;
+
+      const matchingCourses = courseMap.get(courseKey) ?? [];
+
+      if (matchingCourses.length === 0) {
+        results.failed++;
+
+        results.errors.push({
+          row: rowNumber,
+          error: `Course not found: ${row.course_code} - ${row.course_title} (Semester ${courseSemester}).`,
+          data: row,
+        });
+
+        continue;
+      }
+
+      // TODO: Improve course matching in a future update
+      // to distinguish duplicate course records more accurately.
+      // For now, randomly select one matching course.
+
+      const course =
+        matchingCourses.length > 1
+          ? matchingCourses[Math.floor(Math.random() * matchingCourses.length)]
+          : matchingCourses[0];
+
+      // 5. DETERMINE EXPERTISE STATUS
+
       const userProgramId = user.program?.program_id;
       const userInstituteId = user.program?.institute_id;
+
       const coursePrograms =
         courseProgramMap.get(course.course_id) ?? new Set<number>();
 
       let status: 'PRIMARY' | 'OTHER' | 'CROSS';
+
       if (userProgramId && coursePrograms.has(userProgramId)) {
         status = 'PRIMARY';
       } else if (
         userInstituteId &&
         [...coursePrograms].some(
-          (pid) => programInstituteMap.get(pid) === userInstituteId,
+          (programId) => programInstituteMap.get(programId) === userInstituteId,
         )
       ) {
         status = 'OTHER';
@@ -620,16 +746,35 @@ export class UserService {
         status = 'CROSS';
       }
 
-      const key = `${user.id}-${course.course_id}`;
+      // 6. CHECK EXISTING EXPERTISE
 
-      if (existingMap.has(key)) {
+      // 6. CHECK EXISTING EXPERTISE
+
+      const expertiseKey = `${user.id}-${course.course_id}`;
+
+      const identityKey = [
+        user.id,
+        courseCode,
+        courseTitle,
+        courseSemester,
+      ].join('|');
+
+      if (
+        existingMap.has(expertiseKey) ||
+        existingIdentityMap.has(identityKey)
+      ) {
         results.failed++;
+
         results.errors.push({
-          row: i + 2,
-          error: `Duplicate expertise`,
+          row: rowNumber,
+          error: `Duplicate expertise: ${row.instructor_name} is already assigned to ${row.course_code} - ${row.course_title} (Semester ${courseSemester}).`,
+          data: row,
         });
+
         continue;
       }
+
+      // 7. PREPARE EXPERTISE
 
       const expertise = this.userExpertiseRepository.create({
         user,
@@ -638,16 +783,29 @@ export class UserService {
       });
 
       expertiseToInsert.push(expertise);
-      existingMap.add(key);
-      results.success++;
+
+      // Prevent duplicates within the same uploaded Excel file
+      existingMap.add(expertiseKey);
+      existingIdentityMap.add(identityKey);
     }
 
-    // -----------------------------
-    // BULK INSERT (FAST)
-    // -----------------------------
+    // ----------------------------------
+    // BULK INSERT
+    // ----------------------------------
 
     if (expertiseToInsert.length > 0) {
-      await this.userExpertiseRepository.save(expertiseToInsert);
+      try {
+        await this.userExpertiseRepository.save(expertiseToInsert);
+
+        results.success = expertiseToInsert.length;
+      } catch (error) {
+        results.failed += expertiseToInsert.length;
+
+        results.errors.push({
+          row: 0,
+          error: `Failed to save expertise records: ${error.message}`,
+        });
+      }
     }
 
     return results;

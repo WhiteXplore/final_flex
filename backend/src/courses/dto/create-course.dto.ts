@@ -3,13 +3,15 @@ import {
   IsOptional,
   IsString,
   MaxLength,
+  IsNumber,
 } from 'class-validator';
+import { Type } from 'class-transformer';
 
 export class CreateCourseDto {
-    @IsOptional()
+  @IsOptional()
   @IsInt()
   curriculum_id?: number;
-  
+
   @IsString()
   @MaxLength(100)
   course_code: string;
@@ -34,4 +36,11 @@ export class CreateCourseDto {
   @IsString()
   course_requisite?: string;
 
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  number_of_hours?: number;
+
+  @IsInt()
+  sequence_number: number;
 }

@@ -1580,6 +1580,19 @@ export default {
           );
         }
 
+        // Coordinator
+        if (this.user.role === "Coordinator") {
+          const coordinatorBranchId = Number(this.user.college_branch_id);
+          const scheduleBranchId = Number(item.college_branch_id);
+
+          return (
+            Number.isFinite(coordinatorBranchId) &&
+            coordinatorBranchId > 0 &&
+            Number.isFinite(scheduleBranchId) &&
+            scheduleBranchId === coordinatorBranchId
+          );
+        }
+
         return true;
       };
     },

@@ -11,6 +11,10 @@ export class ImportExpertiseDto {
   course_code: string;
 
   @IsNotEmpty()
+  @IsString()
+  course_title: string;
+
+  @IsNotEmpty()
   @Type(() => Number)
   @IsNumber()
   course_semester: number;
