@@ -151,7 +151,37 @@
               />
             </div>
           </div>
+          <!-- Field Course Configuration -->
+          <div
+            class="flex items-center justify-between gap-4 rounded-xl border border-gray-200 bg-gray-50 p-4"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100"
+              >
+                <icon name="location" class="text-green-700" />
+              </div>
 
+              <div>
+                <p class="text-sm font-semibold text-gray-800">Field Course</p>
+                <p class="text-xs text-gray-500">
+                  Enable if this course requires field-based activities.
+                </p>
+              </div>
+            </div>
+
+            <label class="relative inline-flex cursor-pointer items-center">
+              <input
+                v-model="form.is_field"
+                type="checkbox"
+                class="peer sr-only"
+              />
+
+              <div
+                class="h-6 w-11 rounded-full bg-gray-300 transition-colors peer-checked:bg-green-600 after:absolute after:left-[3px] after:top-[3px] after:h-[18px] after:w-[18px] after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5"
+              ></div>
+            </label>
+          </div>
           <!-- Requisites -->
           <div class="flex flex-col space-y-2 relative">
             <label class="input-label">Requisites :</label>
@@ -279,6 +309,7 @@ export default {
         course_lec: "",
         course_level: "",
         course_requisite: [],
+        is_field: false,
       },
       user: null,
       selectedCurriculumText: "",
@@ -592,6 +623,7 @@ export default {
         course_requisite: this.normalizeRequisites(
           this.courseData?.course_requisite,
         ),
+        is_field: Boolean(this.courseData?.is_field),
       };
 
       console.log("==================================");
@@ -647,6 +679,7 @@ export default {
           course_lec: Number(this.form.course_lec),
           course_level: Number(this.form.course_level),
           course_requisite: this.form.course_requisite.join(","),
+          is_field: Boolean(this.form.is_field),
         };
 
         console.log("COURSE PAYLOAD:", payload);

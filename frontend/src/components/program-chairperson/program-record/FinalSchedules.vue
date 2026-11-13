@@ -33,8 +33,9 @@
 
     <!-- Content Card -->
     <div class="bg-white shadow-sm mt-2">
-      <tableFinalGenerated v-if="activeTab === 'Scheduled'" />
-      <tableUnscheduledMeetings v-if="activeTab === 'Unscheduled Meetings'" />
+      <tableFinalGenerated v-if="activeTab === 'Undergraduate Scheduled'" />
+      <tableUnscheduledMeetings v-if="activeTab === 'Unscheduled Classes'" />
+      <tableGraduateScheduled v-if="activeTab === 'Graduate Scheduled'" />
       <tableScheduleByRoom v-if="activeTab === 'Scheduled by Rooms'" />
     </div>
   </div>
@@ -44,19 +45,22 @@
 import tableFinalGenerated from "./tables/table-final-generated.vue";
 import tableUnscheduledMeetings from "./tables/table-unscheduled-meetings.vue";
 import tableScheduleByRoom from "@/components/admin/records/tables/table-schedule-by-room.vue";
+import tableGraduateScheduled from "@/components/admin/records/tables/table-graduate-scheduled.vue";
 export default {
   name: "FacultyLoadingPage",
   components: {
     tableFinalGenerated,
     tableUnscheduledMeetings,
     tableScheduleByRoom,
+    tableGraduateScheduled,
   },
   data() {
     return {
-      activeTab: "Scheduled",
+      activeTab: "Undergraduate Scheduled",
       tabs: [
-        { label: "Scheduled", value: "Scheduled" },
-        { label: "Unscheduled Meetings", value: "Unscheduled Meetings" },
+        { label: "Undergraduate Scheduled", value: "Undergraduate Scheduled" },
+        { label: "Unscheduled Classes", value: "Unscheduled Classes" },
+        { label: "Graduate Scheduled", value: "Graduate Scheduled" },
         { label: "Scheduled by Rooms", value: "Scheduled by Rooms" },
       ],
     };

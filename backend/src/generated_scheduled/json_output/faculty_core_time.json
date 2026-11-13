@@ -1,0 +1,8365 @@
+{
+  "metadata": {
+    "generated_at": "2026-11-11T15:01:45.918604",
+    "total_faculty": 211,
+    "full_time_weekly_target": 40,
+    "faculty_with_multiple_branches_count": 28
+  },
+  "faculty_schedules": [
+    {
+      "faculty_id": 3203,
+      "faculty_name": "Abdul Jamara",
+      "employment_type": "Permanent",
+      "weekly_hours": 12,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "2:00 PM",
+          "time_out": "3:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3099,
+      "faculty_name": "Al Kristian Lou Presente",
+      "employment_type": "Permanent",
+      "weekly_hours": 24,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "6:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "6:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "6:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3115,
+      "faculty_name": "Alberto Jr. Sumaoy",
+      "employment_type": "Permanent",
+      "weekly_hours": 24,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3262,
+      "faculty_name": "Aldrheila Lonzaga",
+      "employment_type": "Temporary",
+      "weekly_hours": 42,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3071,
+      "faculty_name": "Aleya Zyra Obeda",
+      "employment_type": "Permanent",
+      "weekly_hours": 10,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "3:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3170,
+      "faculty_name": "Almer Kaye Aguadera",
+      "employment_type": "Permanent",
+      "weekly_hours": 35,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3192,
+      "faculty_name": "Alneza Bangasin",
+      "employment_type": "Permanent",
+      "weekly_hours": 26,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3072,
+      "faculty_name": "Ana Raissa Lagarto",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3204,
+      "faculty_name": "Anababes Catala",
+      "employment_type": "Permanent",
+      "weekly_hours": 10,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "3:00 PM",
+          "time_out": "5:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 6,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3241,
+      "faculty_name": "Analyn Casipe",
+      "employment_type": "Permanent",
+      "weekly_hours": 24.5,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3129,
+      "faculty_name": "Angie Lou Padoran",
+      "employment_type": "Permanent",
+      "weekly_hours": 15,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3214,
+      "faculty_name": "Ann Cherry Cereno",
+      "employment_type": "Permanent",
+      "weekly_hours": 28,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3313,
+      "faculty_name": "Anselmo Anobong",
+      "employment_type": "Permanent",
+      "weekly_hours": 6,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3097,
+      "faculty_name": "Anylin Sanchez",
+      "employment_type": "Permanent",
+      "weekly_hours": 22,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3130,
+      "faculty_name": "Apple Grace Guevarra",
+      "employment_type": "Temporary",
+      "weekly_hours": 15,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "6:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "6:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "1:00 PM",
+          "time_out": "6:00 PM",
+          "hours": 5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3098,
+      "faculty_name": "April Carbonilla",
+      "employment_type": "Permanent",
+      "weekly_hours": 6,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 2,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3116,
+      "faculty_name": "Arcelyn Llevado",
+      "employment_type": "Permanent",
+      "weekly_hours": 6,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3193,
+      "faculty_name": "Ariel Adobas",
+      "employment_type": "Permanent",
+      "weekly_hours": 32,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3242,
+      "faculty_name": "Ariel Gamao",
+      "employment_type": "Permanent",
+      "weekly_hours": 28.5,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "11:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "3:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 6.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3224,
+      "faculty_name": "Ariel Jr. Balio",
+      "employment_type": "Permanent",
+      "weekly_hours": 22,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3223,
+      "faculty_name": "Ariel Jumamil",
+      "employment_type": "Permanent",
+      "weekly_hours": 30,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3194,
+      "faculty_name": "Arnold Duping",
+      "employment_type": "Permanent",
+      "weekly_hours": 24,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "6:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "7:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3138,
+      "faculty_name": "Aunel Guillergan",
+      "employment_type": "Permanent",
+      "weekly_hours": 38,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3215,
+      "faculty_name": "Benjie Solarte",
+      "employment_type": "Permanent",
+      "weekly_hours": 28,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3294,
+      "faculty_name": "Bernandita Rodriguez",
+      "employment_type": "Permanent",
+      "weekly_hours": 22.5,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "11:30 AM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "2:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "3:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "2:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3157,
+      "faculty_name": "Bonita Cantere",
+      "employment_type": "Permanent",
+      "weekly_hours": 11,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3295,
+      "faculty_name": "Brian Albert",
+      "employment_type": "Permanent",
+      "weekly_hours": 21,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "3:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3117,
+      "faculty_name": "Bryan Macarayo",
+      "employment_type": "Permanent",
+      "weekly_hours": 26,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "6:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3216,
+      "faculty_name": "Bryan Paul Villarojo",
+      "employment_type": "Permanent",
+      "weekly_hours": 39,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "7:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "7:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "7:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3171,
+      "faculty_name": "Caressha Faye Bernaldez",
+      "employment_type": "Permanent",
+      "weekly_hours": 15,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3172,
+      "faculty_name": "Carl Daniel Ganal",
+      "employment_type": "Permanent",
+      "weekly_hours": 11,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3305,
+      "faculty_name": "Carl Joseph Castañeda",
+      "employment_type": "Permanent",
+      "weekly_hours": 27.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "2:00 PM",
+          "time_out": "4:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "9:00 PM",
+          "hours": 12.0,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "4:30 PM",
+          "hours": 7.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3230,
+      "faculty_name": "Carlo Niño Perez",
+      "employment_type": "Permanent",
+      "weekly_hours": 23.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "11:00 AM",
+          "time_out": "8:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "10:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "11:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 3.0,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "11:00 AM",
+          "time_out": "7:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3073,
+      "faculty_name": "Carylmae Balmores",
+      "employment_type": "Permanent",
+      "weekly_hours": 39,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3173,
+      "faculty_name": "Celeste Joy Ligutom",
+      "employment_type": "Permanent",
+      "weekly_hours": 21,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3314,
+      "faculty_name": "Charmaine Maroe Asna",
+      "employment_type": "Temporary",
+      "weekly_hours": 16.0,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "3:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 5.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "3:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 5.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3323,
+      "faculty_name": "Christian Dave Tipudan",
+      "employment_type": "Temporary",
+      "weekly_hours": 18.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "11:30 AM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "1:00 PM",
+          "time_out": "5:30 PM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "1:00 PM",
+          "time_out": "5:30 PM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "11:30 AM",
+          "hours": 4.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3318,
+      "faculty_name": "Christina Joy Lahaylahay",
+      "employment_type": "Permanent",
+      "weekly_hours": 27,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3347,
+      "faculty_name": "Christine Joy Alferez",
+      "employment_type": "Permanent",
+      "weekly_hours": 33,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "10:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "10:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3310,
+      "faculty_name": "Christine Mae Edullantes",
+      "employment_type": "Permanent",
+      "weekly_hours": 10.0,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "3:00 PM",
+          "time_out": "5:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "3:00 PM",
+          "time_out": "5:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3174,
+      "faculty_name": "Christy Lyne Relox",
+      "employment_type": "Permanent",
+      "weekly_hours": 10,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "4:00 PM",
+          "time_out": "6:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3195,
+      "faculty_name": "Claire Garcia",
+      "employment_type": "Permanent",
+      "weekly_hours": 33,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "6:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3217,
+      "faculty_name": "Criscire Palabrica",
+      "employment_type": "Permanent",
+      "weekly_hours": 31,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3243,
+      "faculty_name": "Cristopher Añana",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3205,
+      "faculty_name": "Cristover Vidal",
+      "employment_type": "Permanent",
+      "weekly_hours": 22,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "5:00 PM",
+          "time_out": "7:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3158,
+      "faculty_name": "Cristy Jane Cardinez",
+      "employment_type": "Permanent",
+      "weekly_hours": 27,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3335,
+      "faculty_name": "Cyril Tom Ranara",
+      "employment_type": "Permanent",
+      "weekly_hours": 10.0,
+      "schedule": [
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8.0,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3074,
+      "faculty_name": "Czarina Trixia Giangan",
+      "employment_type": "Permanent",
+      "weekly_hours": 15,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3119,
+      "faculty_name": "Daisy Gabule",
+      "employment_type": "Permanent",
+      "weekly_hours": 33,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "10:00 AM",
+          "time_out": "7:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3075,
+      "faculty_name": "Daryl Mark Jakosalem",
+      "employment_type": "Permanent",
+      "weekly_hours": 36,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3185,
+      "faculty_name": "Dave Filipinas",
+      "employment_type": "Permanent",
+      "weekly_hours": 33,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "11:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3156,
+      "faculty_name": "Edison Bernaldez",
+      "employment_type": "Permanent",
+      "weekly_hours": 9,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3319,
+      "faculty_name": "Edison Molina",
+      "employment_type": "Permanent",
+      "weekly_hours": 9,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 4,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3244,
+      "faculty_name": "Eduardo Catoc",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3149,
+      "faculty_name": "Elmer Randy Namoc",
+      "employment_type": "Permanent",
+      "weekly_hours": 28,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "3:00 PM",
+          "time_out": "4:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3206,
+      "faculty_name": "Emmanuel Abuzo",
+      "employment_type": "Permanent",
+      "weekly_hours": 38,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3186,
+      "faculty_name": "Erlyn Dag-Uman",
+      "employment_type": "Permanent",
+      "weekly_hours": 30,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3207,
+      "faculty_name": "Eugine Dodongan",
+      "employment_type": "Permanent",
+      "weekly_hours": 27,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3187,
+      "faculty_name": "Fhernand Bugais",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 2,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3263,
+      "faculty_name": "Flonie Mae Gumapac",
+      "employment_type": "Temporary",
+      "weekly_hours": 29,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "8:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3264,
+      "faculty_name": "Gertrude Grace Tampus",
+      "employment_type": "Temporary",
+      "weekly_hours": 25,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "10:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3339,
+      "faculty_name": "Girley Gumanao",
+      "employment_type": "Permanent",
+      "weekly_hours": 5.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "6:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "6:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3284,
+      "faculty_name": "Gladys Guzman",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 2,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3315,
+      "faculty_name": "Glecy March Cabasa",
+      "employment_type": "Permanent",
+      "weekly_hours": 26,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "9:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "2:00 PM",
+          "time_out": "9:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "10:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "1:00 PM",
+          "time_out": "9:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3078,
+      "faculty_name": "Glenne Lagura",
+      "employment_type": "Permanent",
+      "weekly_hours": 20,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "3:00 PM",
+          "time_out": "6:00 PM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3336,
+      "faculty_name": "Grace Guanzon",
+      "employment_type": "Permanent",
+      "weekly_hours": 18.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "4:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "11:30 AM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "11:30 AM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "4:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 4.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3162,
+      "faculty_name": "Gregg Jones Galgo",
+      "employment_type": "Permanent",
+      "weekly_hours": 42,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3245,
+      "faculty_name": "Hannah Mae Lolong",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3208,
+      "faculty_name": "Hannah Mae Pamilgan-Pitogo",
+      "employment_type": "Permanent",
+      "weekly_hours": 6,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3332,
+      "faculty_name": "Hazel Gameng",
+      "employment_type": "Permanent",
+      "weekly_hours": 5.0,
+      "schedule": [
+        {
+          "day": "Wednesday",
+          "time_in": "3:00 PM",
+          "time_out": "5:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "3:00 PM",
+          "time_out": "5:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3285,
+      "faculty_name": "Hazel Macalisang",
+      "employment_type": "Permanent",
+      "weekly_hours": 5.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3209,
+      "faculty_name": "Ian Joel Vertudes",
+      "employment_type": "Permanent",
+      "weekly_hours": 28,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3225,
+      "faculty_name": "Ian Somosot",
+      "employment_type": "Permanent",
+      "weekly_hours": 6,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3246,
+      "faculty_name": "Ian Val Delos Reyes",
+      "employment_type": "Permanent",
+      "weekly_hours": 5.0,
+      "schedule": [
+        {
+          "day": "Wednesday",
+          "time_in": "4:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "4:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3175,
+      "faculty_name": "Ivan Gallegos",
+      "employment_type": "Permanent",
+      "weekly_hours": 20,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "11:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3079,
+      "faculty_name": "Ivan Mariano Escaño",
+      "employment_type": "Permanent",
+      "weekly_hours": 40,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3122,
+      "faculty_name": "Ivy Mae Lumangtad",
+      "employment_type": "Permanent",
+      "weekly_hours": 34,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "8:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "8:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "6:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3163,
+      "faculty_name": "Jade Gomez",
+      "employment_type": "Permanent",
+      "weekly_hours": 26.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "6:30 PM",
+          "hours": 11.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "6:30 PM",
+          "hours": 11.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3247,
+      "faculty_name": "Jay Jr. Gulanes",
+      "employment_type": "Permanent",
+      "weekly_hours": 32.5,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "5:00 PM",
+          "time_out": "7:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "5:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "11:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "5:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "7:30 PM",
+          "hours": 10.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3287,
+      "faculty_name": "Jaymar Facun",
+      "employment_type": "Permanent",
+      "weekly_hours": 15,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "11:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "11:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "11:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3279,
+      "faculty_name": "Jayson Balbiran",
+      "employment_type": "Permanent",
+      "weekly_hours": 21.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "5:00 PM",
+          "time_out": "7:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "3:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 5.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "4:00 PM",
+          "time_out": "9:00 PM",
+          "hours": 5.0,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "3:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 5.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "5:00 PM",
+          "time_out": "7:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3210,
+      "faculty_name": "Jean Centina",
+      "employment_type": "Permanent",
+      "weekly_hours": 22,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "8:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "8:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3266,
+      "faculty_name": "Jeralyn Montaño",
+      "employment_type": "Temporary",
+      "weekly_hours": 37.5,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 PM",
+          "hours": 14.0,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3316,
+      "faculty_name": "Jerico Catipay",
+      "employment_type": "Temporary",
+      "weekly_hours": 15.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "4:00 PM",
+          "time_out": "9:00 PM",
+          "hours": 5.0,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "1:00 PM",
+          "time_out": "3:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "5:00 PM",
+          "time_out": "7:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "1:00 PM",
+          "time_out": "3:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "5:00 PM",
+          "time_out": "7:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3131,
+      "faculty_name": "Jerome Llevado",
+      "employment_type": "Permanent",
+      "weekly_hours": 18,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3248,
+      "faculty_name": "Jerson Viagedor",
+      "employment_type": "Permanent",
+      "weekly_hours": 30.0,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "8:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 7.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 7.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "8:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 7.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 7.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3164,
+      "faculty_name": "Jeruel Luminarias",
+      "employment_type": "Permanent",
+      "weekly_hours": 15,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3300,
+      "faculty_name": "Jesebel Besas",
+      "employment_type": "Permanent",
+      "weekly_hours": 15,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3104,
+      "faculty_name": "Jhun Rey Vistal",
+      "employment_type": "Permanent",
+      "weekly_hours": 15,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3286,
+      "faculty_name": "Jigo Avenido",
+      "employment_type": "Permanent",
+      "weekly_hours": 17,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "2:00 PM",
+          "time_out": "3:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3176,
+      "faculty_name": "Jineva Sucnaan",
+      "employment_type": "Permanent",
+      "weekly_hours": 39,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3306,
+      "faculty_name": "Joan Cristin Alipoyo",
+      "employment_type": "Permanent",
+      "weekly_hours": 2,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3155,
+      "faculty_name": "Joannah Beloy",
+      "employment_type": "Permanent",
+      "weekly_hours": 25,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3125,
+      "faculty_name": "Jocelyn Dayot",
+      "employment_type": "Permanent",
+      "weekly_hours": 19,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3249,
+      "faculty_name": "John Jefferson Dela Cruz",
+      "employment_type": "Permanent",
+      "weekly_hours": 32.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "8:30 PM",
+          "hours": 12.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "5:00 PM",
+          "time_out": "7:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7.0,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "5:00 PM",
+          "time_out": "7:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "1:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 7.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3232,
+      "faculty_name": "John Rae Duran",
+      "employment_type": "Permanent",
+      "weekly_hours": 6,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3080,
+      "faculty_name": "John Ralf Teman",
+      "employment_type": "Permanent",
+      "weekly_hours": 11,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3226,
+      "faculty_name": "Jonalyn Mamoso",
+      "employment_type": "Permanent",
+      "weekly_hours": 31,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3288,
+      "faculty_name": "Jonelyn Arcayna",
+      "employment_type": "Permanent",
+      "weekly_hours": 1.0,
+      "schedule": [
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 1.0,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3165,
+      "faculty_name": "Jonette Mahinay",
+      "employment_type": "Permanent",
+      "weekly_hours": 15,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3250,
+      "faculty_name": "Jonilyn Dabalos",
+      "employment_type": "Permanent",
+      "weekly_hours": 23.5,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "6:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 6.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "3:00 PM",
+          "time_out": "5:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 6.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "3:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 5.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3256,
+      "faculty_name": "Jorge Rustom Villanueva",
+      "employment_type": "Permanent",
+      "weekly_hours": 21.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "5:00 PM",
+          "time_out": "7:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "1:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 5.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "3:00 PM",
+          "time_out": "8:00 PM",
+          "hours": 5.0,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "1:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 5.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "5:00 PM",
+          "time_out": "7:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3132,
+      "faculty_name": "Joshua Adam Balbanida",
+      "employment_type": "Temporary",
+      "weekly_hours": 14,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3154,
+      "faculty_name": "Joshua Michael Ascaño",
+      "employment_type": "Permanent",
+      "weekly_hours": 26,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3167,
+      "faculty_name": "Josiedel Santamaria",
+      "employment_type": "Permanent",
+      "weekly_hours": 19,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "10:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3265,
+      "faculty_name": "Jovanne Alejandrino",
+      "employment_type": "Permanent",
+      "weekly_hours": 34.0,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "5:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "5:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3261,
+      "faculty_name": "Joveliza Trongcoso",
+      "employment_type": "Permanent",
+      "weekly_hours": 30.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "4:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 6.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 6.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "4:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3267,
+      "faculty_name": "Jovito Bolacoy",
+      "employment_type": "Permanent",
+      "weekly_hours": 5.0,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "3:00 PM",
+          "time_out": "5:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "3:00 PM",
+          "time_out": "5:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3233,
+      "faculty_name": "Jude Magdayao",
+      "employment_type": "Permanent",
+      "weekly_hours": 25,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "11:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "10:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3268,
+      "faculty_name": "Julie Anne Tadle",
+      "employment_type": "Temporary",
+      "weekly_hours": 25.5,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "3:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 6.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "10:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 6.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 7.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3348,
+      "faculty_name": "Junard Duterte",
+      "employment_type": "Permanent",
+      "weekly_hours": 29,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3081,
+      "faculty_name": "Junry Lanoy",
+      "employment_type": "Permanent",
+      "weekly_hours": 11,
+      "schedule": [
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 6,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3124,
+      "faculty_name": "Justine Dave De Guzman",
+      "employment_type": "Permanent",
+      "weekly_hours": 18,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 PM",
+          "time_out": "9:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "8:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3269,
+      "faculty_name": "Justine Paula Arriesgado",
+      "employment_type": "Temporary",
+      "weekly_hours": 28,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "1:00 PM",
+          "time_out": "3:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3082,
+      "faculty_name": "Kara Dupay",
+      "employment_type": "Permanent",
+      "weekly_hours": 28,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3196,
+      "faculty_name": "Karl Patrick Amper",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3251,
+      "faculty_name": "Keenly Pasion",
+      "employment_type": "Permanent",
+      "weekly_hours": 29.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "7:30 PM",
+          "hours": 11.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "3:00 PM",
+          "time_out": "5:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "11:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "3:00 PM",
+          "time_out": "5:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "7:30 PM",
+          "hours": 11.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3280,
+      "faculty_name": "Khristine Brylle Mancao",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3211,
+      "faculty_name": "Kim Dodongan",
+      "employment_type": "Permanent",
+      "weekly_hours": 43,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3133,
+      "faculty_name": "Kim Drajido",
+      "employment_type": "Temporary",
+      "weekly_hours": 16,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3106,
+      "faculty_name": "Kim Harvey Roca",
+      "employment_type": "Permanent",
+      "weekly_hours": 19,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3159,
+      "faculty_name": "Kim Ian Noel Escaño",
+      "employment_type": "Permanent",
+      "weekly_hours": 39,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3234,
+      "faculty_name": "Kimberly Ann Solano",
+      "employment_type": "Permanent",
+      "weekly_hours": 25,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "6:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3177,
+      "faculty_name": "Kimberly Sulla",
+      "employment_type": "Permanent",
+      "weekly_hours": 25,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3178,
+      "faculty_name": "Kirstein Mae Manigos",
+      "employment_type": "Permanent",
+      "weekly_hours": 35,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3270,
+      "faculty_name": "Kres-Ann Oclarit",
+      "employment_type": "Temporary",
+      "weekly_hours": 27.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "6:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "4:00 PM",
+          "time_out": "9:00 PM",
+          "hours": 5.0,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:30 PM",
+          "hours": 8.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "6:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3307,
+      "faculty_name": "Kristine Joy Gumanao",
+      "employment_type": "Permanent",
+      "weekly_hours": 21.0,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "8:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 4.0,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "8:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 4.0,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3271,
+      "faculty_name": "Lady Ben Roselle Igcasama",
+      "employment_type": "Temporary",
+      "weekly_hours": 22.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "6:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "5:30 PM",
+          "hours": 7.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "6:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "5:30 PM",
+          "hours": 7.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3296,
+      "faculty_name": "Lanie Gerodias-Albert",
+      "employment_type": "Permanent",
+      "weekly_hours": 5.0,
+      "schedule": [
+        {
+          "day": "Wednesday",
+          "time_in": "4:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "4:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3107,
+      "faculty_name": "Lea Legarda",
+      "employment_type": "Permanent",
+      "weekly_hours": 19,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3301,
+      "faculty_name": "Leizel Esprela",
+      "employment_type": "Permanent",
+      "weekly_hours": 13,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "2:00 PM",
+          "time_out": "3:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3197,
+      "faculty_name": "Leonida Piorac",
+      "employment_type": "Permanent",
+      "weekly_hours": 13,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "2:00 PM",
+          "time_out": "3:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3212,
+      "faculty_name": "Lib Romeo Mapansa",
+      "employment_type": "Permanent",
+      "weekly_hours": 28,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "1:00 PM",
+          "time_out": "3:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3083,
+      "faculty_name": "Libh Anthony Limama",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 2,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3297,
+      "faculty_name": "Lord Martino Mondigo",
+      "employment_type": "Permanent",
+      "weekly_hours": 18.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "4:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "3:00 PM",
+          "time_out": "7:30 PM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "3:00 PM",
+          "time_out": "7:30 PM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "4:00 PM",
+          "time_out": "8:30 PM",
+          "hours": 4.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3298,
+      "faculty_name": "Louie Bersano",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3179,
+      "faculty_name": "Luzelle Pearl Serrano",
+      "employment_type": "Permanent",
+      "weekly_hours": 42,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3235,
+      "faculty_name": "Ma. Kristine Patarata",
+      "employment_type": "Permanent",
+      "weekly_hours": 24,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3236,
+      "faculty_name": "Maiko Anicoy",
+      "employment_type": "Permanent",
+      "weekly_hours": 40,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3085,
+      "faculty_name": "Manuel Jarabe",
+      "employment_type": "Permanent",
+      "weekly_hours": 28,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3111,
+      "faculty_name": "Marc Dhariel Macabodbod",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3086,
+      "faculty_name": "Marcel Marie Dagohoy",
+      "employment_type": "Permanent",
+      "weekly_hours": 16,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "2:00 PM",
+          "time_out": "5:00 PM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "6:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3198,
+      "faculty_name": "Maria Luisa Umbrosa",
+      "employment_type": "Permanent",
+      "weekly_hours": 36,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "4:00 PM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3112,
+      "faculty_name": "Mark Anthony Librea",
+      "employment_type": "Permanent",
+      "weekly_hours": 17,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3272,
+      "faculty_name": "Mark Van Buladaco",
+      "employment_type": "Permanent",
+      "weekly_hours": 10.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "3:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "1:00 PM",
+          "time_out": "3:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3152,
+      "faculty_name": "Mary Ann Agudong",
+      "employment_type": "Permanent",
+      "weekly_hours": 22,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3096,
+      "faculty_name": "Mary Glor Cuda",
+      "employment_type": "Permanent",
+      "weekly_hours": 13,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3088,
+      "faculty_name": "Mary Joy Ilagan",
+      "employment_type": "Permanent",
+      "weekly_hours": 25,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "1:00 PM",
+          "time_out": "3:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3218,
+      "faculty_name": "Mary Joy Pesania",
+      "employment_type": "Permanent",
+      "weekly_hours": 18,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "6:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "7:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3237,
+      "faculty_name": "Mary Sheila Fuentes",
+      "employment_type": "Permanent",
+      "weekly_hours": 15,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3110,
+      "faculty_name": "Maybelyn Arcenio",
+      "employment_type": "Permanent",
+      "weekly_hours": 10,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 6,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3089,
+      "faculty_name": "Mayka Marie Dumagil",
+      "employment_type": "Permanent",
+      "weekly_hours": 29,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "11:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "11:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3289,
+      "faculty_name": "Melchris Balili",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3299,
+      "faculty_name": "Michael Andam",
+      "employment_type": "Permanent",
+      "weekly_hours": 27.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "2:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "2:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 4.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3189,
+      "faculty_name": "Michael Andrei Sameon",
+      "employment_type": "Permanent",
+      "weekly_hours": 41.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "11:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 PM",
+          "hours": 13.0,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3219,
+      "faculty_name": "Michael Esmalla",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3188,
+      "faculty_name": "Michael Gatchalian",
+      "employment_type": "Permanent",
+      "weekly_hours": 33,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3199,
+      "faculty_name": "Mico Benjo Novecio",
+      "employment_type": "Permanent",
+      "weekly_hours": 29,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "8:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3312,
+      "faculty_name": "Moses Joshua Albarico",
+      "employment_type": "Temporary",
+      "weekly_hours": 28.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "1:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 5.5,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "1:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 5.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3084,
+      "faculty_name": "Myrelle Joy Olita",
+      "employment_type": "Permanent",
+      "weekly_hours": 34,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3238,
+      "faculty_name": "Nancy Raiz",
+      "employment_type": "Permanent",
+      "weekly_hours": 11,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3180,
+      "faculty_name": "Napoleon Clave",
+      "employment_type": "Permanent",
+      "weekly_hours": 17,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3273,
+      "faculty_name": "Nelma Mae Loja",
+      "employment_type": "Permanent",
+      "weekly_hours": 5.0,
+      "schedule": [
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3153,
+      "faculty_name": "Nelson Alcover",
+      "employment_type": "Permanent",
+      "weekly_hours": 18,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3338,
+      "faculty_name": "Nickel Jean Lagare-Sastine",
+      "employment_type": "Permanent",
+      "weekly_hours": 8.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 4.0,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 4.0,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3200,
+      "faculty_name": "Niño Helorentino",
+      "employment_type": "Permanent",
+      "weekly_hours": 34,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3228,
+      "faculty_name": "Nolie Guadalquiver",
+      "employment_type": "Permanent",
+      "weekly_hours": 20,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3257,
+      "faculty_name": "Odessa Rondez",
+      "employment_type": "Permanent",
+      "weekly_hours": 24,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "4:00 PM",
+          "time_out": "5:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "4:00 PM",
+          "time_out": "6:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3274,
+      "faculty_name": "Philip John Paja",
+      "employment_type": "Temporary",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3190,
+      "faculty_name": "Phrencess Kc Jumamoy",
+      "employment_type": "Permanent",
+      "weekly_hours": 12,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "2:00 PM",
+          "time_out": "3:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3201,
+      "faculty_name": "Princess Driz",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "1:00 PM",
+          "time_out": "3:00 PM",
+          "hours": 2,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3252,
+      "faculty_name": "Queen Angelica Gado",
+      "employment_type": "Permanent",
+      "weekly_hours": 28,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3191,
+      "faculty_name": "Rachel Anne Ramos-Fonte",
+      "employment_type": "Permanent",
+      "weekly_hours": 8,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "1:00 PM",
+          "time_out": "3:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3276,
+      "faculty_name": "Rafael Iii Dela Peña",
+      "employment_type": "Permanent",
+      "weekly_hours": 26,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "3:00 PM",
+          "time_out": "5:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "11:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3090,
+      "faculty_name": "Ralm Kwen Orbeso",
+      "employment_type": "Permanent",
+      "weekly_hours": 31,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "7:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "7:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "7:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3127,
+      "faculty_name": "Ray Cherry Hill Gumapit",
+      "employment_type": "Permanent",
+      "weekly_hours": 35,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3150,
+      "faculty_name": "Razul Atowan",
+      "employment_type": "Permanent",
+      "weekly_hours": 14,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 6,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3254,
+      "faculty_name": "Reban Cliff Fajardo",
+      "employment_type": "Permanent",
+      "weekly_hours": 5.0,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3239,
+      "faculty_name": "Regine Mae Dayagro",
+      "employment_type": "Permanent",
+      "weekly_hours": 35,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "4:00 PM",
+          "time_out": "7:00 PM",
+          "hours": 3,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "6:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3220,
+      "faculty_name": "Renel Jugarap",
+      "employment_type": "Permanent",
+      "weekly_hours": 36,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 4,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3091,
+      "faculty_name": "Revrev Tio",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3240,
+      "faculty_name": "Rey John Rebucas",
+      "employment_type": "Permanent",
+      "weekly_hours": 27,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3181,
+      "faculty_name": "Reymart Mancao",
+      "employment_type": "Permanent",
+      "weekly_hours": 26,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3221,
+      "faculty_name": "Rizalyn Duran",
+      "employment_type": "Permanent",
+      "weekly_hours": 6,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "3:00 PM",
+          "time_out": "5:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "3:00 PM",
+          "time_out": "4:00 PM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3277,
+      "faculty_name": "Roanne Anunciado",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3229,
+      "faculty_name": "Roben Adjadan",
+      "employment_type": "Permanent",
+      "weekly_hours": 36,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3281,
+      "faculty_name": "Rod Ullyses Pagaling",
+      "employment_type": "Permanent",
+      "weekly_hours": 31,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3275,
+      "faculty_name": "Rodrigo Jr Sumuob",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3092,
+      "faculty_name": "Romalie Galleto",
+      "employment_type": "Permanent",
+      "weekly_hours": 35,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3292,
+      "faculty_name": "Romeo Pacqo",
+      "employment_type": "Permanent",
+      "weekly_hours": 21,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3330,
+      "faculty_name": "Ronald Decano",
+      "employment_type": "Permanent",
+      "weekly_hours": 12.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "5:00 PM",
+          "time_out": "9:00 PM",
+          "hours": 4.0,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "4:00 PM",
+          "time_out": "6:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "4:00 PM",
+          "time_out": "6:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3309,
+      "faculty_name": "Rosie Lynn Tejada",
+      "employment_type": "Permanent",
+      "weekly_hours": 13,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3293,
+      "faculty_name": "Rowel Bartolome",
+      "employment_type": "Permanent",
+      "weekly_hours": 5.0,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:30 AM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3151,
+      "faculty_name": "Rozel Mary Asna",
+      "employment_type": "Permanent",
+      "weekly_hours": 24,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3182,
+      "faculty_name": "Ryan Balolot",
+      "employment_type": "Permanent",
+      "weekly_hours": 6,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "2:00 PM",
+          "time_out": "4:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "3:00 PM",
+          "time_out": "5:00 PM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "2:00 PM",
+          "time_out": "4:00 PM",
+          "hours": 2,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3328,
+      "faculty_name": "Sabar Hasan",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3093,
+      "faculty_name": "Sadie Law-Ay",
+      "employment_type": "Permanent",
+      "weekly_hours": 6,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 4,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3213,
+      "faculty_name": "Sadji Abel",
+      "employment_type": "Permanent",
+      "weekly_hours": 28,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3183,
+      "faculty_name": "Saimehen Lloid Iluis",
+      "employment_type": "Permanent",
+      "weekly_hours": 3,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3202,
+      "faculty_name": "Samsel Rhys Pampilon-Sulotan",
+      "employment_type": "Permanent",
+      "weekly_hours": 27,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3222,
+      "faculty_name": "Samuel Plando",
+      "employment_type": "Permanent",
+      "weekly_hours": 15,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "2:00 PM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3184,
+      "faculty_name": "Sancho Macalisang",
+      "employment_type": "Permanent",
+      "weekly_hours": 38,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "6:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "11:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 6,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 8,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3317,
+      "faculty_name": "Shaira May Goriona",
+      "employment_type": "Temporary",
+      "weekly_hours": 30,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3128,
+      "faculty_name": "Sharmaine Cabugwason",
+      "employment_type": "Permanent",
+      "weekly_hours": 6,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "9:00 AM",
+          "hours": 2,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3169,
+      "faculty_name": "Sherwin Sarania",
+      "employment_type": "Permanent",
+      "weekly_hours": 30,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "8:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 9,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3231,
+      "faculty_name": "Sofia Huesca",
+      "employment_type": "Permanent",
+      "weekly_hours": 6,
+      "schedule": [
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 2,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "10:00 AM",
+          "time_out": "11:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "10:00 AM",
+          "time_out": "12:00 PM",
+          "hours": 2,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3278,
+      "faculty_name": "Stacey Nicole Marie Monta",
+      "employment_type": "Permanent",
+      "weekly_hours": 28.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "4:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "8:30 PM",
+          "hours": 11.5,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "8:30 PM",
+          "hours": 11.5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "4:00 PM",
+          "time_out": "6:30 PM",
+          "hours": 2.5,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3160,
+      "faculty_name": "Sunshine Enaguas",
+      "employment_type": "Permanent",
+      "weekly_hours": 11,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "1:00 PM",
+          "time_out": "6:00 PM",
+          "hours": 5,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "1:00 PM",
+          "time_out": "7:00 PM",
+          "hours": 6,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3166,
+      "faculty_name": "Syndell Palle",
+      "employment_type": "Permanent",
+      "weekly_hours": 16,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "7:00 AM",
+          "time_out": "3:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "7:00 AM",
+          "time_out": "8:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "7:00 AM",
+          "time_out": "2:00 PM",
+          "hours": 7,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3311,
+      "faculty_name": "Vhonevie Jane Adorio",
+      "employment_type": "Permanent",
+      "weekly_hours": 21.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 7.0,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 7.0,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "4:00 PM",
+          "hours": 7.0,
+          "has_classes": true
+        }
+      ]
+    },
+    {
+      "faculty_id": 3094,
+      "faculty_name": "Walter Horcerada",
+      "employment_type": "Permanent",
+      "weekly_hours": 28.0,
+      "schedule": [
+        {
+          "day": "Monday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Tuesday",
+          "time_in": "9:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 8,
+          "has_classes": true
+        },
+        {
+          "day": "Wednesday",
+          "time_in": "9:00 AM",
+          "time_out": "10:00 AM",
+          "hours": 1,
+          "has_classes": true
+        },
+        {
+          "day": "Thursday",
+          "time_in": "9:00 AM",
+          "time_out": "7:00 PM",
+          "hours": 10.0,
+          "has_classes": true
+        },
+        {
+          "day": "Friday",
+          "time_in": "9:00 AM",
+          "time_out": "5:00 PM",
+          "hours": 8.0,
+          "has_classes": true
+        }
+      ]
+    }
+  ],
+  "faculty_with_multiple_branches": {
+    "Carylmae Balmores": {
+      "Dapecol": {
+        "branch_id": 6,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "PE2NEW"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "PE2NEW"
+        ],
+        "total_meetings": 12
+      }
+    },
+    "Daryl Mark Jakosalem": {
+      "Dapecol": {
+        "branch_id": 6,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "SS121"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "SS121"
+        ],
+        "total_meetings": 12
+      }
+    },
+    "Mary Joy Ilagan": {
+      "Dapecol": {
+        "branch_id": 6,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "SS123"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "GEELECT3",
+          "SS123"
+        ],
+        "total_meetings": 11
+      }
+    },
+    "Jineva Sucnaan": {
+      "Dapecol": {
+        "branch_id": 6,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "NSTP2"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "NSTP2"
+        ],
+        "total_meetings": 16
+      }
+    },
+    "Mico Benjo Novecio": {
+      "Dapecol": {
+        "branch_id": 6,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "ENG111"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "ENG111",
+          "TTL2E"
+        ],
+        "total_meetings": 11
+      }
+    },
+    "Cristover Vidal": {
+      "Dapecol": {
+        "branch_id": 6,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "MATH111"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "MATH111",
+          "MATH322"
+        ],
+        "total_meetings": 12
+      }
+    },
+    "Aldrheila Lonzaga": {
+      "Dapecol": {
+        "branch_id": 6,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "IS322"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "IS322"
+        ],
+        "total_meetings": 13
+      }
+    },
+    "Flonie Mae Gumapac": {
+      "Dapecol": {
+        "branch_id": 6,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "IS323"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "GEELECT4"
+        ],
+        "total_meetings": 10
+      }
+    },
+    "Justine Paula Arriesgado": {
+      "Dapecol": {
+        "branch_id": 6,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "ISSPEC4"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "ISSPEC4"
+        ],
+        "total_meetings": 11
+      }
+    },
+    "Rafael Iii Dela Peña": {
+      "Dapecol": {
+        "branch_id": 6,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "ISSPEC5"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "ISSPEC5"
+        ],
+        "total_meetings": 12
+      }
+    },
+    "Daisy Gabule": {
+      "Dapecol": {
+        "branch_id": 6,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "ELEC222"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "ELEC222",
+          "ENTREP123"
+        ],
+        "total_meetings": 12
+      }
+    },
+    "Justine Dave De Guzman": {
+      "Dapecol": {
+        "branch_id": 6,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "ST221"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "ST221"
+        ],
+        "total_meetings": 5
+      }
+    },
+    "John Ralf Teman": {
+      "Samal": {
+        "branch_id": 5,
+        "days": [
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "NSTP2"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "NSTP2"
+        ],
+        "total_meetings": 4
+      }
+    },
+    "Rod Ullyses Pagaling": {
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "GEELECT1",
+          "STS121"
+        ],
+        "total_meetings": 8
+      },
+      "Samal": {
+        "branch_id": 5,
+        "days": [
+          "Monday",
+          "Friday"
+        ],
+        "courses": [
+          "STS121"
+        ],
+        "total_meetings": 2
+      }
+    },
+    "Jocelyn Dayot": {
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "ITSPEC1"
+        ],
+        "total_meetings": 7
+      },
+      "Samal": {
+        "branch_id": 5,
+        "days": [
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "ITSPEC1"
+        ],
+        "total_meetings": 2
+      }
+    },
+    "Jigo Avenido": {
+      "Talaingod": {
+        "branch_id": 4,
+        "days": [
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "NSTP2"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "NSTP2"
+        ],
+        "total_meetings": 4
+      }
+    },
+    "Carl Joseph Castañeda": {
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "BIO104",
+          "MBELEC1"
+        ],
+        "total_meetings": 10
+      },
+      "Samal": {
+        "branch_id": 5,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "BIO104"
+        ],
+        "total_meetings": 4
+      }
+    },
+    "Jerico Catipay": {
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "PHYSICS121"
+        ],
+        "total_meetings": 6
+      },
+      "Samal": {
+        "branch_id": 5,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "PHYSICS121"
+        ],
+        "total_meetings": 4
+      }
+    },
+    "Carlo Niño Perez": {
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "PE2NEW"
+        ],
+        "total_meetings": 12
+      },
+      "Samal": {
+        "branch_id": 5,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "PE2NEW"
+        ],
+        "total_meetings": 2
+      }
+    },
+    "Kim Dodongan": {
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "NSTP2"
+        ],
+        "total_meetings": 16
+      },
+      "Asuncion": {
+        "branch_id": 8,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "NSTP2"
+        ],
+        "total_meetings": 2
+      }
+    },
+    "Michael Andrei Sameon": {
+      "Samal": {
+        "branch_id": 5,
+        "days": [
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "PE4",
+          "PE4BSFAS"
+        ],
+        "total_meetings": 4
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "PE4",
+          "PE4BSFAS"
+        ],
+        "total_meetings": 13
+      }
+    },
+    "Caressha Faye Bernaldez": {
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "PE4"
+        ],
+        "total_meetings": 4
+      },
+      "Talaingod": {
+        "branch_id": 4,
+        "days": [
+          "Monday",
+          "Friday"
+        ],
+        "courses": [
+          "PE4"
+        ],
+        "total_meetings": 2
+      }
+    },
+    "Jorge Rustom Villanueva": {
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "IT221"
+        ],
+        "total_meetings": 12
+      },
+      "Samal": {
+        "branch_id": 5,
+        "days": [
+          "Wednesday"
+        ],
+        "courses": [
+          "IT221"
+        ],
+        "total_meetings": 2
+      }
+    },
+    "Walter Horcerada": {
+      "Samal": {
+        "branch_id": 5,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "SS123"
+        ],
+        "total_meetings": 3
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Tuesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "SS123"
+        ],
+        "total_meetings": 8
+      }
+    },
+    "Jude Magdayao": {
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "courses": [
+          "PE2NEW"
+        ],
+        "total_meetings": 10
+      },
+      "Asuncion": {
+        "branch_id": 8,
+        "days": [
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "NSTP2"
+        ],
+        "total_meetings": 2
+      }
+    },
+    "Jade Gomez": {
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "GEELECT2"
+        ],
+        "total_meetings": 9
+      },
+      "Samal": {
+        "branch_id": 5,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "GEELECT2"
+        ],
+        "total_meetings": 3
+      }
+    },
+    "Ronald Decano": {
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "MATH121"
+        ],
+        "total_meetings": 3
+      },
+      "Samal": {
+        "branch_id": 5,
+        "days": [
+          "Tuesday",
+          "Thursday"
+        ],
+        "courses": [
+          "MATH121"
+        ],
+        "total_meetings": 2
+      }
+    },
+    "Christy Lyne Relox": {
+      "Talaingod": {
+        "branch_id": 4,
+        "days": [
+          "Wednesday",
+          "Friday"
+        ],
+        "courses": [
+          "FIL2"
+        ],
+        "total_meetings": 2
+      },
+      "Main": {
+        "branch_id": 1,
+        "days": [
+          "Monday",
+          "Friday"
+        ],
+        "courses": [
+          "FIL2"
+        ],
+        "total_meetings": 2
+      }
+    }
+  }
+}

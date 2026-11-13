@@ -4,6 +4,7 @@ import {
   IsString,
   MaxLength,
   IsNumber,
+  IsBoolean,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 
@@ -43,4 +44,8 @@ export class CreateCourseDto {
 
   @IsInt()
   sequence_number: number;
+
+  @IsBoolean()
+  @IsOptional()
+  is_field?: boolean; // optional, default false
 }

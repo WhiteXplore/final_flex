@@ -28,6 +28,7 @@ export class CoursesService {
         course_lec,
         course_lab,
         course_requisite,
+        is_field,
       } = createCourseDto;
 
       const course = queryRunner.manager.create(Course, {
@@ -38,6 +39,7 @@ export class CoursesService {
         course_lec: Number(course_lec),
         course_lab: Number(course_lab),
         course_requisite,
+        is_field: Boolean(is_field),
       });
 
       const savedCourse = await queryRunner.manager.save(Course, course);
@@ -292,6 +294,7 @@ export class CoursesService {
             course_lec: Number(item.course_lec) || 0,
             course_lab: Number(item.course_lab) || 0,
             course_requisite: item.course_requisite || '',
+            is_field: Boolean(item.is_field),
           })),
         );
 
@@ -431,6 +434,7 @@ export class CoursesService {
         course_lec,
         course_lab,
         course_requisite,
+        is_field,
       } = updateCourseDto;
 
       const course = await queryRunner.manager.findOne(Course, {
@@ -448,6 +452,7 @@ export class CoursesService {
       course.course_lec = Number(course_lec);
       course.course_lab = Number(course_lab);
       course.course_requisite = course_requisite;
+      course.is_field = is_field;
 
       const savedCourse = await queryRunner.manager.save(Course, course);
 

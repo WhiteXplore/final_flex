@@ -32,6 +32,9 @@ export class Course {
   @Column({ type: 'int' })
   course_lab: number;
 
+  @Column({ default: false })
+  is_field: boolean;
+
   @Column({ type: 'varchar', length: 255, nullable: true })
   course_requisite: string;
 
