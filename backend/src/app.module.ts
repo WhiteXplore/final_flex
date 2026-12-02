@@ -23,6 +23,8 @@ import { BuildingsModule } from './buildings/buildings.module';
 import { BuildingAreasModule } from './building_areas/building_areas.module';
 import { CurriculumCoursesModule } from './curriculum_courses/curriculum_courses.module';
 import { DepartmentsModule } from './departments/departments.module';
+import { GenerationSettingsModule } from './generation_settings/generation_settings.module';
+import { FinalGeneratedSpecialScheduledModule } from './final_generated_special_scheduled/final_generated_special_scheduled.module';
 
 @Module({
   imports: [
@@ -65,6 +67,8 @@ import { DepartmentsModule } from './departments/departments.module';
     BuildingAreasModule,
     CurriculumCoursesModule,
     DepartmentsModule,
+    GenerationSettingsModule,
+    FinalGeneratedSpecialScheduledModule,
   ],
 })
 export class AppModule {}

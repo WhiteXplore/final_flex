@@ -18,8 +18,27 @@
 
     <!-- TODO  Scrollable Content -->
     <div class="flex-1 overflow-y-auto mt-2">
-      <!-- TODO  Faculty Cards -->
+      <!-- LOADING STATE: outside the faculty-card v-for -->
       <div
+        v-if="loading"
+        class="flex min-h-[400px] w-full flex-col items-center justify-center rounded-xl border border-gray-200 bg-white"
+      >
+        <div
+          class="h-12 w-12 animate-spin rounded-full border-4 border-gray-200 border-t-emerald-600"
+          role="status"
+          aria-label="Loading faculty schedules"
+        ></div>
+        <p class="mt-4 text-sm font-semibold text-gray-700">
+          Fetching faculty schedules...
+        </p>
+        <p class="mt-1 text-xs text-gray-400">
+          Please wait while the data is loading.
+        </p>
+      </div>
+
+      <!-- FACULTY CARDS -->
+      <div
+        v-else-if="Object.keys(paginatedFacultyCards).length > 0"
         :class="[
           'gap-2 grid h-auto',
           showCompareView
@@ -41,7 +60,7 @@
           >
             <div class="flex flex-col">
               <div class="flex gap-2">
-                <span class="text-lg font-bold">{{ instructor }}</span>
+                <span class="text-md font-bold">{{ instructor }}</span>
                 <!-- Status -->
                 <!-- <span
                   v-if="
@@ -53,7 +72,7 @@
                   Overload
                 </span> -->
               </div>
-              <span class="text-sm text-green-100 mt-1">
+              <span class="text-sm text-green-100 mt-3">
                 {{ records[0]?.faculty_program_code }}
               </span>
             </div>
@@ -62,11 +81,23 @@
                 v-if="facultyTotalUnits[instructor]"
                 class="flex items-center gap-2 mt-1"
               >
+                <div
+                  class="rounded-lg bg-white/10 px-4 py-1.5 backdrop-blur-sm flex items-center gap-2"
+                >
+                  <p class="text-[11px] uppercase tracking-wider text-white">
+                    Hours per Week:
+                  </p>
+
+                  <p class="text-[11px] font-semibold">
+                    {{ facultyTotalWorkHours[instructor] || 0 }}
+                    <span>Hours</span>
+                  </p>
+                </div>
                 <!-- Set Load -->
                 <div
                   class="rounded-lg bg-white/10 px-4 py-1.5 backdrop-blur-sm flex items-center gap-2"
                 >
-                  <p class="text-[10px] uppercase tracking-wider text-white">
+                  <p class="text-[11px] uppercase tracking-wider text-white">
                     Set Load:
                   </p>
                   <p class="text-xs font-semibold">
@@ -96,7 +127,7 @@
               </div>
               <button
                 @click="openEditInstructorModal(instructor)"
-                class="border border-white hover:bg-white hover:text-defaultGreen text-white px-3 py-1 mt-2 rounded-full text-xs transition"
+                class="border border-white hover:bg-white hover:text-defaultGreen text-white px-3 py-1 mt-2 rounded-lg text-xs transition"
               >
                 Edit
               </button>
@@ -104,17 +135,20 @@
           </div>
 
           <!-- Table wrapper -->
-          <div class="overflow-x-auto overflow-y-auto flex-1">
-            <table class="w-full text-left border-collapse text-[11px]">
+          <!-- Table wrapper -->
+          <div
+            class="relative overflow-x-auto overflow-y-auto flex-1 min-h-[300px]"
+          >
+            <table class="w-full text-left border-collapse">
               <thead class="bg-gray-200 sticky top-0 z-0">
                 <tr class="text-gray-700 bg-gray-200 border">
-                  <th class="py-3 w-2 text-center text-gray-700 bg-gray-100">
+                  <th class="py-3 w-2 text-center text-gray-700 bg-gray-50">
                     Time
                   </th>
                   <th
                     v-for="day in days"
                     :key="day"
-                    class="px-4 py-2 text-center w-2 text-gray-700 bg-gray-100"
+                    class="px-4 py-2 text-center w-2 text-gray-700 bg-gray-50"
                   >
                     {{ day }}
                   </th>
@@ -129,7 +163,11 @@
                 >
                   <!-- Time Column -->
                   <td
-                    class="py-4 border text-center whitespace-nowrap text-gray-700"
+                    class="border text-center whitespace-nowrap text-gray-700 p-0 text-[11px] leading-none"
+                    :style="{
+                      height: timeSlotHeight + 'px',
+                      boxSizing: 'border-box',
+                    }"
                   >
                     {{ formatTime(slot.start) }} - {{ formatTime(slot.end) }}
                   </td>
@@ -139,6 +177,7 @@
                     v-for="day in days"
                     :key="day"
                     class="relative border p-0 overflow-visible transition-colors"
+                    @click.self="clearScheduleSelection"
                     :class="{
                       'bg-green-100':
                         isJoined &&
@@ -147,13 +186,14 @@
                           (j) => j.day === day,
                         ),
                       'bg-red-100':
+                        isDragging &&
                         draggedRecord &&
                         getConflictsForDrag(
                           draggedRecord,
                           instructor,
                           day,
                           slot.start,
-                        ).length,
+                        ).length > 0,
                     }"
                     @dragover.prevent
                     @drop="
@@ -178,7 +218,7 @@
                         @mouseenter="
                           !isDragging && scheduleHoverStart($event, item)
                         "
-                        @dragend="isDragging = false"
+                        @dragend="clearDragState"
                         @mouseleave="scheduleHoverEnd"
                         :class="[
                           'absolute inset-x-1 border rounded-md text-[11px] p-1 shadow-sm overflow-hidden transition-all duration-200 whitespace-nowrap',
@@ -221,9 +261,11 @@
                             : '',
                         ]"
                         :style="{
+                          position: 'absolute',
                           top: getBlockTop(item, slot.start) + 'px',
                           height: getBlockHeight(item) + 'px',
                           width: 'calc(100% - 0.5rem)',
+                          boxSizing: 'border-box',
                           zIndex: 10,
                         }"
                       >
@@ -580,8 +622,27 @@
           </div>
         </div>
       </div>
+
+      <!-- EMPTY STATE: loading has finished but there are no matching cards -->
       <div
-        v-if="!showFacultyTable && totalCardPages > 1"
+        v-else
+        class="flex min-h-[300px] w-full flex-col items-center justify-center rounded-xl border border-gray-200 bg-white"
+      >
+        <div
+          class="flex h-14 w-14 items-center justify-center rounded-full bg-gray-100"
+        >
+          <span class="text-2xl" aria-hidden="true">📅</span>
+        </div>
+        <p class="mt-3 text-sm font-semibold text-gray-700">
+          No Faculty Schedules Found
+        </p>
+        <p class="mt-1 text-xs text-gray-400">
+          There are currently no schedules available.
+        </p>
+      </div>
+
+      <div
+        v-if="!loading && !showFacultyTable && totalCardPages > 1"
         class="flex justify-center items-center gap-2 mt-4 w-full"
       >
         <button
@@ -670,7 +731,7 @@ export default {
       groupedSchedule: {},
       filteredGroupedSchedule: {},
       finalSchedules: [],
-      loading: false,
+      loading: true,
       error: null,
       showFacultyTable: false,
       selectedInstructor: null,
@@ -687,9 +748,15 @@ export default {
         "Sunday",
       ],
 
-      timeSlots: Array.from({ length: 14 }, (_, i) => ({
-        start: 7 + i, // 7, 8, 9 ... 20
-        end: 8 + i, // 8, 9, 10 ... 21
+      // this is one hour slot, so we can generate 14 slots from 7am to 9pm
+      // timeSlots: Array.from({ length: 14 }, (_, i) => ({
+      //   start: 7 + i, // 7, 8, 9 ... 20
+      //   end: 8 + i, // 8, 9, 10 ... 21
+      // })),
+
+      timeSlots: Array.from({ length: 28 }, (_, i) => ({
+        start: 7 + i * 0.5,
+        end: 7 + (i + 1) * 0.5,
       })),
 
       progress: 0,
@@ -697,7 +764,7 @@ export default {
 
       currentPage: 1,
       itemsPerPage: 10,
-      timeSlotHeight: 60,
+      timeSlotHeight: 30,
       pageWindow: 3,
       schoolYears: [],
       swapSelection: [],
@@ -749,6 +816,21 @@ export default {
   },
 
   computed: {
+    facultyTotalWorkHours() {
+      const result = {};
+
+      Object.entries(this.filteredGroupedSchedule).forEach(
+        ([faculty, schedules]) => {
+          const totalHours = schedules.reduce((total, sched) => {
+            return total + Number(sched.duration || 0);
+          }, 0);
+
+          result[faculty] = Number(totalHours.toFixed(2));
+        },
+      );
+
+      return result;
+    },
     currentConflict() {
       return this.conflicts[this.currentConflictIndex] || {};
     },
@@ -992,7 +1074,10 @@ export default {
 
   watch: {
     activeSchoolYear: {
-      handler() {
+      handler(newValue, oldValue) {
+        // Skip initial watcher execution
+        if (!oldValue || !newValue) return;
+
         this.fetchFinalSchedules();
       },
       deep: true,
@@ -1009,25 +1094,33 @@ export default {
   },
 
   methods: {
-    handleScheduleClick() {
-      this.clickCount++;
+    clearDragState() {
+      this.isDragging = false;
+      this.draggedRecord = null;
+      this.dragRecords = [];
+      this.conflictPreview = [];
 
+      this.scheduleTooltipVisible = false;
+      this.tooltipItem = null;
+    },
+    handleScheduleClick(item) {
+      if (!item) return;
+
+      // Single click: highlight the entire related schedule group
+      this.handleGroupSelection(item);
+
+      // Reset click counter and timer
+      this.clickCount = 0;
       clearTimeout(this.clickTimer);
+    },
+    clearScheduleSelection() {
+      this.selectedDragGroup = [];
+      this.dragRecords = [];
+      this.draggedRecord = null;
+      this.dragGroupMode = false;
 
-      this.clickTimer = setTimeout(() => {
-        this.clickCount = 0;
-      }, 400);
-
-      if (this.clickCount === 3) {
-        this.selectedDragGroup = [];
-        this.dragRecords = [];
-        this.draggedRecord = null;
-        this.dragGroupMode = false;
-
-        this.clickCount = 0;
-
-        clearTimeout(this.clickTimer);
-      }
+      this.clickCount = 0;
+      clearTimeout(this.clickTimer);
     },
     isTemporaryGrouped(item) {
       const groupId = this.temporaryGroups[item.id];
@@ -1943,13 +2036,16 @@ export default {
           this.conflictRecords = conflicts;
           this.conflictModalVisible = true;
 
-          this.draggedRecord = null;
-          this.dragRecords = [];
+          this.clearDragState();
 
           toast.error("Schedule conflict detected.");
           return;
         }
       }
+
+      // Clear drag highlighting immediately after validation
+      // Do not wait for the API request.
+      this.clearDragState();
       const targetFaculty = this.finalSchedules.find(
         (s) => s.faculty_name === targetInstructor,
       );
@@ -1995,8 +2091,7 @@ export default {
         toast.error("Failed to move schedule.");
       }
       this.selectedDragGroup = [];
-      this.dragRecords = [];
-      this.draggedRecord = null;
+      this.clearDragState();
       const groupId = Date.now();
 
       recordsToMove.forEach((record) => {
@@ -2040,16 +2135,18 @@ export default {
     getBlockTop(item, slotStart) {
       if (!item || item.start_hour == null) return 0;
 
-      const start = this.normalizeHour(Number(item.start_hour));
-      return (start - slotStart) * this.timeSlotHeight;
-    },
+      const start = Number(item.start_hour);
 
+      // 30px per 30 minutes = 60px per hour
+      return (start - Number(slotStart)) * 2 * this.timeSlotHeight;
+    },
     getBlockHeight(item) {
       if (!item || !item.duration) return this.timeSlotHeight;
 
-      return Number(item.duration) * this.timeSlotHeight - 1;
+      // Each row represents 30 minutes.
+      // Therefore, 1 hour = 2 rows.
+      return Number(item.duration) * 2 * this.timeSlotHeight - 1;
     },
-
     filterSchedules() {
       let filtered = { ...this.groupedSchedule };
 
@@ -2413,26 +2510,37 @@ export default {
     },
   },
   async mounted() {
-    await this.fetchUser();
-    await this.fetchClassSections();
-    await this.loadFetchData();
-    await this.fetchSchoolYears();
-    await this.fetchCollegeBranch();
+    // Keep the loading state visible throughout page initialization.
+    this.loading = true;
+    await this.$nextTick();
 
-    // Get active school year first
-    this.activeSchoolYear = eventBus.data || null;
+    try {
+      await this.fetchUser();
+      await this.fetchClassSections();
+      await this.loadFetchData();
+      await this.fetchSchoolYears();
+      await this.fetchCollegeBranch();
 
-    // Then load schedules
-    await this.fetchFinalSchedules();
+      // Get active school year
+      this.activeSchoolYear = eventBus.data || null;
 
-    // Listen for changes
-    this.stopEventBus = eventBus.on(async (newYear) => {
-      console.log("NEW ACTIVE YEAR:", newYear);
-
-      this.activeSchoolYear = { ...newYear };
-
+      // Fetch schedules once. fetchFinalSchedules manages loading for this request.
       await this.fetchFinalSchedules();
-    });
+
+      // Listen for active school year changes
+      this.stopEventBus = eventBus.on(async (newYear) => {
+        console.log("NEW ACTIVE YEAR:", newYear);
+
+        this.activeSchoolYear = { ...newYear };
+
+        await this.fetchFinalSchedules();
+      });
+    } catch (error) {
+      console.error("Failed to initialize Faculty Schedule:", error);
+    } finally {
+      // Also hide loading if initialization fails before schedules are fetched.
+      this.loading = false;
+    }
   },
 };
 </script>

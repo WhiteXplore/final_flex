@@ -255,7 +255,15 @@ export class UserService {
       user.program = program;
       user.institute = program.institute;
     }
+    if (updateUserDto.max_overload_unit_load !== undefined) {
+      const overload = Number(updateUserDto.max_overload_unit_load);
 
+      if (!Number.isFinite(overload) || overload < 0) {
+        throw new BadRequestException('Invalid overload unit load');
+      }
+
+      user.max_overload_unit_load = Number(overload.toFixed(2));
+    }
     return await this.userRepository.save(user);
   }
 

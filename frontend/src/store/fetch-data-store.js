@@ -125,9 +125,32 @@ export const useFetchDataStore = defineStore("fetchData", {
     },
 
     async runScheduler() {
-      await axios.get(
-        process.env.VUE_APP_API_BASE_URL + "/generated-scheduled/load",
-      );
+      try {
+        const baseURL = process.env.VUE_APP_API_BASE_URL;
+
+        // Run GA Scheduler
+        const gaResponse = await axios.get(
+          `${baseURL}/generated-scheduled/load`,
+        );
+
+        console.log("GA Scheduler completed:", gaResponse.data);
+
+        // Run Special Scheduler
+        const specialResponse = await axios.get(
+          `${baseURL}/generated-scheduled/special-load`,
+        );
+
+        console.log("Special Scheduler completed:", specialResponse.data);
+
+        return {
+          success: true,
+          ga_scheduler: gaResponse.data,
+          special_scheduler: specialResponse.data,
+        };
+      } catch (error) {
+        console.error("Scheduler execution failed:", error);
+        throw error;
+      }
     },
 
     async fetchGeneratedScheduled() {

@@ -1,8 +1,12 @@
-import { IsString, IsNumber } from 'class-validator';
+import { IsString, IsNumber, IsOptional, IsInt } from 'class-validator';
 
 export class CreateUnscheduledMeetingDto {
   @IsNumber()
   class_id: number;
+
+  @IsOptional()
+  @IsInt()
+  college_branch_id?: number | null;
 
   @IsString()
   course_code: string;

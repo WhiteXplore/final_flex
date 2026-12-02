@@ -47,6 +47,11 @@ export class CreateUserDto {
   unit_load?: number;
 
   @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  max_overload_unit_load?: number;
+
+  @IsOptional()
   @IsArray()
   @IsString({ each: true })
   preferred_rest_day?: string[];
@@ -120,6 +125,11 @@ export class ImportUserDto {
   unit_load?: number;
 
   @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  max_overload_unit_load?: number;
+
+  @IsOptional()
   @IsString()
   employment_type?: string;
 
@@ -176,6 +186,11 @@ export class UpdateUserDto {
   @Type(() => Number)
   @IsNumber()
   unit_load?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  max_overload_unit_load?: number;
 
   @IsOptional()
   @Type(() => Number)

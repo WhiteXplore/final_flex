@@ -297,9 +297,9 @@
               <div class="max-h-[260px] overflow-y-auto p-1.5">
                 <button
                   v-for="room in filteredRoomOptions"
-                  :key="room.room_name"
+                  :key="room.id"
+                  @click="selectRoom(room)"
                   type="button"
-                  @click="selectRoom(room.room_name)"
                   class="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition hover:bg-green-50"
                   :class="searchQuery === room.room_name ? 'bg-green-50' : ''"
                 >
@@ -372,7 +372,7 @@
             <tbody>
               <tr
                 v-for="room in paginatedData"
-                :key="room.room_name || room.id"
+                :key="room.id"
                 class="border-t hover:bg-green-50"
               >
                 <td>
@@ -476,8 +476,7 @@ export default {
   data() {
     return {
       showRoomDropdown: false,
-      scheduleByRoom: {},
-      groupedSchedule: {},
+      finalSchedules: [],
       roomsFromAPI: [],
       activeView: "used",
       roomFilter: "Lecture",
@@ -489,108 +488,156 @@ export default {
   },
 
   computed: {
-    filteredRoomOptions() {
-      const query = this.searchQuery.toLowerCase().trim();
-
-      return this.tableData.filter((room) => {
-        const roomName = String(room.room_name || "").toLowerCase();
-        const roomType = String(room.room_type || "").toLowerCase();
-
-        return roomName.includes(query) || roomType.includes(query);
-      });
-    },
     usedRoomList() {
       const roomCounts = {};
 
-      Object.values(this.groupedSchedule).forEach((records) => {
-        records.forEach((r) => {
-          if (!roomCounts[r.room_name]) {
-            const room = this.roomsFromAPI.find(
-              (x) => x.room_name === r.room_name,
-            );
+      // Use finalSchedules if you have switched to fetchFinalSchedules().
+      (this.finalSchedules || []).forEach((record) => {
+        if (record.room_id == null) return;
 
-            roomCounts[r.room_name] = {
-              room_name: r.room_name,
-              room_type: room?.room_type || "-",
-              room_capacity: room?.room_capacity || 0,
-              building: room?.building || null,
-              institute: room?.institute || null,
-              count: 0,
-            };
-          }
+        const roomId = Number(record.room_id);
+        const room = (this.roomsFromAPI || []).find(
+          (r) => Number(r.id) === roomId,
+        );
 
-          roomCounts[r.room_name].count++;
-        });
+        if (!roomCounts[roomId]) {
+          roomCounts[roomId] = {
+            id: roomId,
+            room_name: record.room_name || room?.room_name || "-",
+            room_type: record.room_type || room?.room_type || "-",
+            room_capacity: record.room_capacity ?? room?.room_capacity ?? 0,
+            building: room?.building || null,
+            institute: room?.institute || null,
+            count: 0,
+          };
+        }
+
+        roomCounts[roomId].count++;
       });
 
-      return Object.values(roomCounts);
-    },
-
-    usedRooms() {
-      return this.usedRoomList.map((r) => r.room_name);
-    },
-
-    availableRooms() {
-      return this.roomsFromAPI.filter(
-        (r) => !this.usedRooms.includes(r.room_name),
+      return Object.values(roomCounts).sort(
+        (a, b) =>
+          String(a.room_name).localeCompare(String(b.room_name), undefined, {
+            sensitivity: "base",
+            numeric: true,
+          }) || Number(a.id) - Number(b.id),
       );
     },
 
+    usedRooms() {
+      return (this.usedRoomList || []).map((room) => Number(room.id));
+    },
+
+    availableRooms() {
+      const usedIds = new Set(this.usedRooms || []);
+
+      return (this.roomsFromAPI || [])
+        .filter((room) => {
+          if (!room || room.id == null) return false;
+
+          const isOnline =
+            String(room.room_type || "").toLowerCase() === "online" ||
+            String(room.room_name || "").toLowerCase() === "online";
+
+          return !isOnline && !usedIds.has(Number(room.id));
+        })
+        .sort(
+          (a, b) =>
+            String(a.room_name || "").localeCompare(
+              String(b.room_name || ""),
+              undefined,
+              { sensitivity: "base", numeric: true },
+            ) || Number(a.id) - Number(b.id),
+        );
+    },
+
     lectureRooms() {
-      return this.availableRooms.filter((r) => r.room_type === "Lecture");
+      return (this.availableRooms || []).filter(
+        (room) => room.room_type === "Lecture",
+      );
     },
 
     laboratoryRooms() {
-      return this.availableRooms.filter((r) => r.room_type === "Laboratory");
+      return (this.availableRooms || []).filter(
+        (room) => room.room_type === "Laboratory",
+      );
     },
 
     filteredAvailableRooms() {
-      if (this.roomFilter === "Lecture") return this.lectureRooms;
-      if (this.roomFilter === "Laboratory") return this.laboratoryRooms;
-      return this.availableRooms;
+      if (this.roomFilter === "Lecture") return this.lectureRooms || [];
+      if (this.roomFilter === "Laboratory") return this.laboratoryRooms || [];
+
+      return this.availableRooms || [];
     },
 
     tableData() {
       return this.activeView === "used"
-        ? this.usedRoomList
-        : this.filteredAvailableRooms;
+        ? this.usedRoomList || []
+        : this.filteredAvailableRooms || [];
+    },
+
+    filteredRoomOptions() {
+      const query = String(this.searchQuery || "")
+        .toLowerCase()
+        .trim();
+
+      return (this.tableData || []).filter((room) => {
+        const roomName = String(room.room_name || "").toLowerCase();
+        const roomType = String(room.room_type || "").toLowerCase();
+        const roomId = String(room.id || "");
+
+        return (
+          roomName.includes(query) ||
+          roomType.includes(query) ||
+          roomId.includes(query)
+        );
+      });
     },
 
     filteredData() {
-      if (!this.searchQuery) return this.tableData;
+      const rows = this.tableData || [];
 
-      const q = this.searchQuery.toLowerCase();
+      if (!this.searchQuery) return rows;
 
-      return this.tableData.filter((row) =>
-        Object.values(row).some((v) => String(v).toLowerCase().includes(q)),
+      const query = this.searchQuery.toLowerCase();
+
+      return rows.filter((row) =>
+        Object.values(row).some((value) =>
+          String(value ?? "")
+            .toLowerCase()
+            .includes(query),
+        ),
       );
     },
 
     paginatedData() {
+      const rows = this.filteredData || [];
       const start = (this.currentPage - 1) * this.itemsPerPage;
-      return this.filteredData.slice(start, start + this.itemsPerPage);
+
+      return rows.slice(start, start + this.itemsPerPage);
     },
 
     totalPages() {
-      return Math.ceil(this.filteredData.length / this.itemsPerPage) || 1;
+      return (
+        Math.ceil((this.filteredData || []).length / this.itemsPerPage) || 1
+      );
     },
 
     pageNumbers() {
       const total = this.totalPages;
 
-      if (total <= 3) return Array.from({ length: total }, (_, i) => i + 1);
+      if (total <= 3) {
+        return Array.from({ length: total }, (_, i) => i + 1);
+      }
 
-      let start = this.currentPage - 1;
-      let end = this.currentPage + 1;
-
-      if (start < 1) start = 1;
-      if (end > total) end = total;
+      let start = Math.max(1, this.currentPage - 1);
+      let end = Math.min(total, this.currentPage + 1);
 
       return Array.from({ length: end - start + 1 }, (_, i) => start + i);
     },
 
     startIndex() {
-      return this.filteredData.length === 0
+      return (this.filteredData || []).length === 0
         ? 0
         : (this.currentPage - 1) * this.itemsPerPage + 1;
     },
@@ -598,24 +645,26 @@ export default {
     endIndex() {
       return Math.min(
         this.currentPage * this.itemsPerPage,
-        this.filteredData.length,
+        (this.filteredData || []).length,
       );
     },
   },
-
   methods: {
-    selectRoom(roomName) {
-      this.searchQuery = roomName;
+    // SELECT ROOM FROM DROPDOWN
+    selectRoom(room) {
+      this.searchQuery = room.room_name;
       this.showRoomDropdown = false;
       this.changePage(1);
     },
 
+    // CLEAR SEARCH
     clearRoomSearch() {
       this.searchQuery = "";
       this.showRoomDropdown = false;
       this.changePage(1);
     },
 
+    // CLOSE DROPDOWN WHEN CLICKING OUTSIDE
     handleClickOutside(event) {
       const dropdown = this.$refs.roomDropdownRef;
 
@@ -623,6 +672,8 @@ export default {
         this.showRoomDropdown = false;
       }
     },
+
+    // TAB CLASS
     tabClass(active) {
       return [
         "px-4 py-2 rounded-lg text-sm",
@@ -630,80 +681,50 @@ export default {
       ];
     },
 
+    // CHANGE PAGE
     changePage(page) {
       if (page < 1) page = 1;
       if (page > this.totalPages) page = this.totalPages;
+
       this.currentPage = page;
     },
 
-    parseHour(timeStr) {
-      const [time, modifier] = timeStr.split(" ");
-      let [hours, minutes] = time.split(":").map(Number);
-
-      if (modifier === "PM" && hours !== 12) hours += 12;
-      if (modifier === "AM" && hours === 12) hours = 0;
-
-      return hours + minutes / 60;
-    },
-
-    transformRoomSchedule(roomData) {
-      const result = {};
-
-      Object.entries(roomData).forEach(([roomName, records]) => {
-        result[roomName] = records.map((r, index) => {
-          const parts = r.day_time.split(" ");
-
-          const day = parts[0];
-          const startTime = `${parts[1]} ${parts[2]}`;
-          const endTime = `${parts[4]} ${parts[5]}`;
-
-          const startHour = this.parseHour(startTime);
-          const endHour = this.parseHour(endTime);
-
-          return {
-            id: `room-${roomName}-${index}`,
-            faculty_name: r.faculty_name,
-            course_code: r.course_code,
-            program_code: r.program_code,
-            set_name: r.class_name,
-            room_name: roomName,
-            day: day,
-            start_hour: startHour,
-            duration: endHour - startHour,
-          };
-        });
-      });
-
-      return result;
-    },
-
+    // FETCH FINAL SCHEDULES
     async loadSchedules() {
       const store = useFetchDataStore();
-      const data = await store.fetchGeneratedScheduled();
-      const scheduleByRoom = data?.schedule_by_room;
-      // If wala unod ang json
-      if (!scheduleByRoom || Object.keys(scheduleByRoom).length === 0) {
-        this.scheduleByRoom = {};
-        this.groupedSchedule = {};
-        return;
-      }
-      this.scheduleByRoom = scheduleByRoom;
-      this.groupedSchedule = this.transformRoomSchedule(scheduleByRoom);
+
+      await store.fetchFinalSchedules();
+
+      this.finalSchedules = Array.isArray(store.final_schedules)
+        ? store.final_schedules
+        : [];
+
+      console.log("FINAL SCHEDULES:", this.finalSchedules);
     },
+
     async loadRooms() {
       const store = useFetchDataStore();
+
       await store.fetchRooms();
-      this.roomsFromAPI = store.rooms;
+
+      this.roomsFromAPI = Array.isArray(store.rooms) ? store.rooms : [];
+
+      console.log("ROOMS FROM API:", this.roomsFromAPI);
     },
   },
 
+  // INITIALIZE
   async mounted() {
     document.addEventListener("click", this.handleClickOutside);
 
-    await this.loadSchedules();
+    // Load room details first
     await this.loadRooms();
+
+    // Then fetch final schedules
+    await this.loadSchedules();
   },
 
+  // CLEANUP
   beforeUnmount() {
     document.removeEventListener("click", this.handleClickOutside);
   },

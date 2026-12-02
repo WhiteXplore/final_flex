@@ -6,7 +6,9 @@
       alt="Background"
       class="absolute inset-0 object-cover w-full h-full z-0 opacity-95"
     />
-    <div class="bg-gray-900 opacity-25 w-full min-h-screen z-10 absolute inset-0"></div>
+    <div
+      class="bg-gray-900 opacity-25 w-full min-h-screen z-10 absolute inset-0"
+    ></div>
 
     <!-- Form Container -->
     <div class="flex items-center justify-center min-h-screen relative z-20">
@@ -14,20 +16,27 @@
         class="w-auto h-auto rounded-xl shadow-lg flex overflow-hidden relative p-3 bg-opacity-90 backdrop-blur-2xl animate-slideUp"
       >
         <div class="flex justify-between gap-2 h-[45vh]">
-          <div class="z-10 w-[20vw] flex justify-center items-start text-white p-3">
+          <div
+            class="z-10 w-[20vw] flex justify-center items-start text-white p-3"
+          >
             <div class="flex flex-col justify-center items-center text-center">
               <img src="@/assets/img/dnsc_logo.png" alt="" class="w-20" />
-              <h1 class="font-medium text-[20px] mt-2">Davao del Norte State College</h1>
+              <h1 class="font-medium text-[20px] mt-2">
+                Davao del Norte State College
+              </h1>
               <p class="text-sm text-justify mt-3 font-normal">
-                Davao del Norte State College is a distinguished public institution of
-                higher learning located in New Visayas, Panabo City, Philippines. It
-                offers diverse academic programs in Information Technology, Agriculture,
-                Education, Tourism, and many more. The college is committed to academic
-                excellence, research, and community service through a dynamic curriculum
-                and dedicated faculty. By empowering students with knowledge, skills, and
-                values, it helps shape innovative leaders who contribute to national
-                development and global progres
-                <a href="https://dnsc.edu.ph/" class="text-left flex mt-5 font-semibold"
+                Davao del Norte State College is a distinguished public
+                institution of higher learning located in New Visayas, Panabo
+                City, Philippines. It offers diverse academic programs in
+                Information Technology, Agriculture, Education, Tourism, and
+                many more. The college is committed to academic excellence,
+                research, and community service through a dynamic curriculum and
+                dedicated faculty. By empowering students with knowledge,
+                skills, and values, it helps shape innovative leaders who
+                contribute to national development and global progres
+                <a
+                  href="https://dnsc.edu.ph/"
+                  class="text-left flex mt-5 font-semibold"
                   >Click here for more information!</a
                 >
               </p>
@@ -38,7 +47,9 @@
           >
             <!-- Title -->
             <div class="w-full space-y-1 mt-3">
-              <h2 class="text-xl font-semibold text-gray-800">Sign in to Your Account</h2>
+              <h2 class="text-xl font-semibold text-gray-800">
+                Sign in to Your Account
+              </h2>
               <p class="text-[13px] text-gray-600 tracking-wider">
                 Welcome back! Please enter your details
               </p>
@@ -48,7 +59,9 @@
             <form @submit.prevent="login" class="w-full space-y-4">
               <!-- Email Input -->
               <div>
-                <label class="block text-sm font-medium text-gray-700">Email</label>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Email</label
+                >
                 <input
                   v-model="email"
                   type="email"
@@ -59,7 +72,9 @@
 
               <!-- Password Input -->
               <div>
-                <label class="block text-sm font-medium text-gray-700">Password</label>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Password</label
+                >
                 <div class="relative">
                   <input
                     v-model="password"
@@ -143,7 +158,9 @@
         </div>
 
         <!-- CONTENT -->
-        <div class="flex flex-col lg:flex-row gap-6 items-center justify-center">
+        <div
+          class="flex flex-col lg:flex-row gap-6 items-center justify-center"
+        >
           <!-- CERTIFICATE -->
           <div class="w-full flex justify-center">
             <img

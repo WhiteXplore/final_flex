@@ -5,7 +5,9 @@
       class="mb-5 flex flex-col gap-4 rounded-2xl border border-white/80 bg-white/90 p-5 shadow-sm backdrop-blur md:flex-row md:items-center md:justify-between"
     >
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-defaultGreen">
+        <p
+          class="text-xs font-semibold uppercase tracking-[0.25em] text-defaultGreen"
+        >
           Curriculum Report
         </p>
         <h1 class="mt-1 text-2xl font-bold tracking-tight text-gray-900">
@@ -34,7 +36,9 @@
             </option>
           </select>
 
-          <div class="pointer-events-none absolute inset-y-0 right-4 flex items-center">
+          <div
+            class="pointer-events-none absolute inset-y-0 right-4 flex items-center"
+          >
             <svg
               class="h-4 w-4 text-defaultGreen"
               fill="none"
@@ -42,7 +46,11 @@
               stroke-width="2.4"
               viewBox="0 0 24 24"
             >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M19 9l-7 7-7-7"
+              />
             </svg>
           </div>
         </div>
@@ -109,7 +117,9 @@
         </div> -->
 
         <div class="px-6 py-5 text-center">
-          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-defaultGreen">
+          <p
+            class="text-xs font-semibold uppercase tracking-[0.25em] text-defaultGreen"
+          >
             Curriculum Checklist
           </p>
           <h2 class="mt-1 text-xl font-bold text-gray-900">
@@ -157,15 +167,21 @@
           <div class="overflow-x-auto">
             <table class="min-w-full table-fixed text-sm">
               <thead>
-                <tr class="bg-white text-xs uppercase tracking-wide text-gray-500">
+                <tr
+                  class="bg-white text-xs uppercase tracking-wide text-gray-500"
+                >
                   <th class="w-[10%] px-5 py-3 text-left font-bold">Code</th>
-                  <th class="w-[30%] px-5 py-3 text-left font-bold">Description</th>
+                  <th class="w-[30%] px-5 py-3 text-left font-bold">
+                    Description
+                  </th>
                   <th class="w-[9%] px-5 py-3 text-center font-bold">Sem</th>
                   <th class="w-[9%] px-5 py-3 text-center font-bold">Level</th>
                   <th class="w-[9%] px-5 py-3 text-center font-bold">Lec</th>
                   <th class="w-[9%] px-5 py-3 text-center font-bold">Lab</th>
                   <th class="w-[10%] px-5 py-3 text-center font-bold">Units</th>
-                  <th class="w-[14%] px-5 py-3 text-left font-bold">Requisite</th>
+                  <th class="w-[14%] px-5 py-3 text-left font-bold">
+                    Requisite
+                  </th>
                 </tr>
               </thead>
 
@@ -220,12 +236,15 @@
 
                 <!-- TOTAL -->
                 <tr class="bg-gray-50 font-bold text-gray-800">
-                  <td colspan="6" class="px-5 py-4 text-right">Total Credit Units</td>
+                  <td colspan="6" class="px-5 py-4 text-right">
+                    Total Credit Units
+                  </td>
                   <td class="px-5 py-4 text-center text-defaultGreen">
                     {{
                       group.courses.reduce(
-                        (sum, course) => sum + course.course_lec + course.course_lab,
-                        0
+                        (sum, course) =>
+                          sum + course.course_lec + course.course_lab,
+                        0,
                       )
                     }}
                   </td>
@@ -303,7 +322,7 @@ export default {
 
     currentInstituteName() {
       const program = this.programs.find(
-        (p) => String(p.institute_id) === String(this.instituteId)
+        (p) => String(p.institute_id) === String(this.instituteId),
       );
 
       if (program?.institute?.institute_name) {
@@ -311,7 +330,7 @@ export default {
       }
 
       const report = this.detailedReportCurriculum.find(
-        (item) => String(item.institute_id) === String(this.instituteId)
+        (item) => String(item.institute_id) === String(this.instituteId),
       );
 
       return report?.institute_name || "No institute name found";
@@ -321,7 +340,10 @@ export default {
       if (!this.instituteId) return [];
 
       return this.programs
-        .filter((program) => String(program.institute_id) === String(this.instituteId))
+        .filter(
+          (program) =>
+            String(program.institute_id) === String(this.instituteId),
+        )
         .map((program) => ({
           program_id: program.program_id,
           program_name: program.program_name,
@@ -333,7 +355,7 @@ export default {
       return this.programs.find(
         (program) =>
           String(program.program_id) === String(this.selectedProgram) &&
-          String(program.institute_id) === String(this.instituteId)
+          String(program.institute_id) === String(this.instituteId),
       );
     },
 
@@ -367,7 +389,8 @@ export default {
         curriculum: item.curriculum,
         course_id: item.course?.course_id,
         course_code: item.course?.course_code,
-        course_description: item.course?.course_title || item.course?.course_description,
+        course_description:
+          item.course?.course_title || item.course?.course_description,
         course_semester: item.course?.course_semester,
         course_level: item.course?.course_level,
         course_lec: Number(item.course?.course_lec || 0),

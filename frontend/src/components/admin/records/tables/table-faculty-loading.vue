@@ -68,14 +68,14 @@
     v-if="showConfirmSaved"
     class="fixed inset-0 flex items-center justify-center bg-black/30 z-50"
   >
-    <div class="bg-white rounded-2xl shadow-2xl p-6 w-96">
+    <div class="bg-white rounded-2xl shadow-2xl p-6 w-[25vw]">
       <!-- TODO  Header -->
       <div class="flex items-center justify-between border-b pb-3 mb-4">
         <!-- Left: Icon + Title -->
         <div class="per-page-container">
           <icon
             name="exclamation-circle"
-            class="w-7 h-7 p-1 rounded-full bg-green-200 text-green-900 flex items-center justify-center"
+            class="w-7 h-7 p-1 rounded-lg bg-green-200 text-green-900 flex items-center justify-center"
           />
           <h3 class="text-lg font-semibold text-gray-800 leading-none">
             Confirm Save
@@ -83,13 +83,65 @@
         </div>
       </div>
 
-      <!-- TODO  Message -->
-      <p class="text-gray-600 mb-6">
-        Are you sure you want to save this schedule?
-      </p>
+      <div class="space-y-5">
+        <p class="text-sm leading-relaxed text-gray-600">
+          Please review the academic period below before proceeding with saving
+          the generated schedule.
+        </p>
 
+        <!-- Academic Period Details -->
+
+        <div class="rounded-lg border border-gray-200 bg-white p-5">
+          <!-- Header -->
+          <div class="flex items-center gap-3 mb-5">
+            <div>
+              <p class="text-sm font-semibold text-gray-900">Academic Period</p>
+              <p class="text-xs text-gray-500">Schedule generation coverage</p>
+            </div>
+          </div>
+
+          <!-- Academic Details -->
+          <div
+            class="grid grid-cols-2 divide-x divide-gray-200 border-y border-gray-200"
+          >
+            <div class="py-4 pr-4">
+              <p
+                class="mb-2 text-xs font-medium uppercase tracking-wide text-gray-500"
+              >
+                School Year
+              </p>
+              <p class="text-lg font-semibold tracking-tight text-gray-900">
+                {{ activeSchoolYear?.school_year_name || "-" }}
+              </p>
+            </div>
+
+            <div class="py-4 pl-4">
+              <p
+                class="mb-2 text-xs font-medium uppercase tracking-wide text-gray-500"
+              >
+                Semester
+              </p>
+              <p class="text-lg font-semibold tracking-tight text-gray-900">
+                {{
+                  activeSchoolYear?.semester == 1
+                    ? "1st Semester"
+                    : activeSchoolYear?.semester == 2
+                    ? "2nd Semester"
+                    : activeSchoolYear?.semester || "-"
+                }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-xs text-gray-500 leading-relaxed">
+          By proceeding, you confirm that the generated schedule and its
+          unscheduled classes will be saved under the academic period specified
+          above.
+        </p>
+      </div>
       <!-- TODO  Buttons -->
-      <div class="flex justify-center gap-2 text-sm">
+      <div class="flex justify-center gap-2 text-sm mt-6">
         <button @click="showConfirmSaved = false" class="btn-cancel">
           Cancel
         </button>
@@ -425,7 +477,7 @@
         <!-- Actions -->
         <div class="per-page-container">
           <!-- Generate -->
-          <button @click="generateSchedule" class="btn-generate">
+          <button @click="openGenerateConfirmation" class="btn-generate">
             <div class="btn-generate-icon">
               <icon name="arrow-path" />
             </div>
@@ -439,7 +491,11 @@
             </div>
             <span class="btn-add-text">Save Schedule</span>
           </button> -->
-          <button @click="showConfirmSaved = true" class="btn-add">
+          <button
+            @click="openSaveConfirmation"
+            :disabled="savingSchedule"
+            class="btn-add disabled:opacity-70"
+          >
             <div class="btn-add-icon">
               <icon name="arrow-path" />
             </div>
@@ -486,7 +542,7 @@
               class="flex items-center justify-between rounded-t-xl bg-gradient-to-r from-defaultGreen to-[#0F6345] px-3 py-3 text-white"
             >
               <!-- Faculty Name -->
-              <h3 class="text-lg font-semibold tracking-wide">
+              <h3 class="text-sm font-semibold tracking-wide">
                 {{ instructor }}
               </h3>
 
@@ -495,11 +551,24 @@
                 v-if="facultyTotalUnits[instructor]"
                 class="flex items-center gap-3"
               >
+                <div
+                  class="rounded-lg bg-white/10 px-4 py-1.5 backdrop-blur-sm flex items-center gap-2"
+                >
+                  <p class="text-[11px] uppercase tracking-wider text-white">
+                    Hours per Week:
+                  </p>
+
+                  <p class="text-[11px] font-semibold">
+                    {{ facultyTotalWorkHours[instructor] || 0 }}
+                    <span>Hours</span>
+                  </p>
+                </div>
+
                 <!-- Set Load -->
                 <div
                   class="rounded-lg bg-white/10 px-4 py-1.5 backdrop-blur-sm flex items-center gap-2"
                 >
-                  <p class="text-[10px] uppercase tracking-wider text-white">
+                  <p class="text-[11px] uppercase tracking-wider text-white">
                     Set Load:
                   </p>
                   <p class="text-xs font-semibold">
@@ -544,17 +613,15 @@
             <div class="flex-1">
               <table class="w-full text-left border-collapse text-[11px]">
                 <!-- <thead class="sticky top-0 bg-gray-100 z-10"></thead> -->
-                <thead class="top-0 bg-gray-100 z-10">
-                  <tr class="text-gray-700 border border-gray-200">
-                    <th
-                      class="px-4 py-2 border border-gray-200 bg-gray-100 text-gray-700 w-24 text-center"
-                    >
+                <thead class="bg-gray-200 sticky top-0 z-0">
+                  <tr class="text-gray-700 bg-gray-200 border">
+                    <th class="py-3 w-2 text-center text-gray-700 bg-gray-50">
                       Time
                     </th>
                     <th
                       v-for="day in days"
                       :key="day"
-                      class="px-4 py-2 border border-gray-200 bg-gray-100 text-gray-700 text-center w-28"
+                      class="px-4 py-2 text-center w-2 text-gray-700 bg-gray-50"
                     >
                       {{ day }}
                     </th>
@@ -565,16 +632,26 @@
                     v-for="slot in timeSlots"
                     :key="slot.start + slot.end"
                     class="odd:bg-white even:bg-gray-50"
+                    :style="{ height: timeSlotHeight + 'px' }"
                   >
                     <td
-                      class="px-3 border border-gray-200 text-center text-gray-700 whitespace-nowrap"
+                      class="border text-center whitespace-nowrap text-gray-700 p-0 text-[11px] leading-none"
+                      :style="{
+                        height: timeSlotHeight + 'px',
+                        boxSizing: 'border-box',
+                      }"
                     >
                       {{ formatTime(slot.start) }} - {{ formatTime(slot.end) }}
                     </td>
                     <td
                       v-for="day in days"
                       :key="day"
-                      class="relative border border-gray-200 text-left align-top h-[60px] p-0"
+                      class="relative border border-gray-200 text-left align-top p-0"
+                      :style="{
+                        height: timeSlotHeight + 'px',
+                        minHeight: timeSlotHeight + 'px',
+                        boxSizing: 'border-box',
+                      }"
                     >
                       <template
                         v-for="item in getScheduleForCell(
@@ -602,10 +679,12 @@
                               : '',
                           ]"
                           :style="{
+                            position: 'absolute',
                             top: getBlockTop(item, slot.start) + 'px',
                             height: getBlockHeight(item) + 'px',
                             width: 'calc(100% - 0.5rem)',
-                            zIndex: 20,
+                            boxSizing: 'border-box',
+                            zIndex: 10,
                           }"
                         >
                           <!-- schedule_type BADGE -->
@@ -843,7 +922,7 @@
         <!-- Header -->
         <div class="flex items-center gap-3 px-6 py-5 border-b">
           <div
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-red-100"
+            class="flex h-7 w-7 items-center justify-center rounded-lg bg-red-100"
           >
             <icon name="exclamation-circle" class="w-5 h-5 text-red-700" />
           </div>
@@ -874,7 +953,7 @@
             </div>
           </div>
 
-          <p class="mt-5 text-sm text-gray-600 italic">
+          <p class="text-sm leading-relaxed text-gray-600 mt-4">
             Note: "Continuing will replace the existing generated schedule for
             this school year and semester".
           </p>
@@ -912,7 +991,114 @@
               Saving...
             </span>
 
-            <span v-else>Override & Save</span>
+            <span v-else>Override</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      v-if="showConfirmationGenerateSchedule"
+      class="fixed inset-0 flex items-center justify-center bg-black/30 z-50"
+    >
+      <div class="bg-white rounded-2xl shadow-2xl p-6 w-[25vw]">
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b pb-3 mb-4">
+          <div class="per-page-container">
+            <icon
+              name="exclamation-circle"
+              class="w-7 h-7 p-1 rounded-lg bg-green-200 text-green-900"
+            />
+
+            <h3 class="text-lg font-semibold text-gray-800">
+              Confirm Generation
+            </h3>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <p class="text-sm leading-relaxed text-gray-600">
+            Please review the academic period below before proceeding with
+            schedule generation.
+          </p>
+
+          <!-- Academic Period Details -->
+
+          <div class="rounded-lg border border-gray-200 bg-white p-5">
+            <!-- Header -->
+            <div class="flex items-center gap-3 mb-5">
+              <div>
+                <p class="text-sm font-semibold text-gray-900">
+                  Academic Period
+                </p>
+                <p class="text-xs text-gray-500">
+                  Schedule generation coverage
+                </p>
+              </div>
+            </div>
+
+            <!-- Academic Details -->
+            <div
+              class="grid grid-cols-2 divide-x divide-gray-200 border-y border-gray-200"
+            >
+              <div class="py-4 pr-4">
+                <p
+                  class="mb-2 text-xs font-medium uppercase tracking-wide text-gray-500"
+                >
+                  School Year
+                </p>
+                <p class="text-lg font-semibold tracking-tight text-gray-900">
+                  {{ activeSchoolYear?.school_year_name || "-" }}
+                </p>
+              </div>
+
+              <div class="py-4 pl-4">
+                <p
+                  class="mb-2 text-xs font-medium uppercase tracking-wide text-gray-500"
+                >
+                  Semester
+                </p>
+                <p class="text-lg font-semibold tracking-tight text-gray-900">
+                  {{
+                    activeSchoolYear?.semester == 1
+                      ? "1st Semester"
+                      : activeSchoolYear?.semester == 2
+                      ? "2nd Semester"
+                      : activeSchoolYear?.semester || "-"
+                  }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="flex items-start gap-2 pt-4">
+              <p class="text-xs leading-relaxed text-gray-500">
+                The schedule will be generated based on the academic period
+                specified above.
+              </p>
+            </div>
+          </div>
+
+          <p class="text-xs text-gray-500 leading-relaxed">
+            By proceeding, you confirm that the schedule will be generated for
+            the academic period specified above.
+          </p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex justify-center gap-2 text-sm mt-6">
+          <button
+            @click="showConfirmationGenerateSchedule = false"
+            class="btn-cancel"
+          >
+            Cancel
+          </button>
+
+          <button
+            @click="generateSchedule"
+            class="btn-save disabled:opacity-70 disabled:cursor-not-allowed"
+          >
+            Yes, Generate
           </button>
         </div>
       </div>
@@ -956,6 +1142,8 @@ export default {
       selectedInstituteId: "",
       selectedProgramId: "",
       showConfirmSaved: false,
+      showConfirmationGenerateSchedule: false,
+
       days: [
         "Monday",
         "Tuesday",
@@ -966,18 +1154,22 @@ export default {
         "Sunday",
       ],
 
-      timeSlots: Array.from({ length: 14 }, (_, i) => ({
-        start: 7 + i, // 7, 8, 9 ... 20
-        end: 8 + i, // 8, 9, 10 ... 21
+      // timeSlots: Array.from({ length: 14 }, (_, i) => ({
+      //   start: 7 + i, // 7, 8, 9 ... 20
+      //   end: 8 + i, // 8, 9, 10 ... 21
+      // })),
+      timeSlots: Array.from({ length: 28 }, (_, i) => ({
+        start: 7 + i * 0.5,
+        end: 7 + (i + 1) * 0.5,
       })),
 
+      timeSlotHeight: 30,
       progress: 0,
       progressInterval: null,
       showConflictModal: false,
       selectedConflict: {},
       currentPage: 1,
       itemsPerPage: 10,
-      timeSlotHeight: 60,
 
       schoolYears: [],
 
@@ -1043,6 +1235,23 @@ export default {
       const store = useFetchDataStore();
       return store.college_branch || [];
     },
+
+    facultyTotalWorkHours() {
+      const result = {};
+
+      Object.entries(this.filteredGroupedSchedule).forEach(
+        ([faculty, schedules]) => {
+          const totalHours = schedules.reduce((total, sched) => {
+            return total + Number(sched.duration || 0);
+          }, 0);
+
+          result[faculty] = Number(totalHours.toFixed(2));
+        },
+      );
+
+      return result;
+    },
+
     // Total units per faculty
     facultyTotalUnits() {
       const result = {};
@@ -1389,14 +1598,18 @@ export default {
     getBlockTop(item, slotStart) {
       if (!item || item.start_hour == null) return 0;
 
-      const start = this.normalizeHour(Number(item.start_hour));
-      return (start - slotStart) * this.timeSlotHeight;
+      const start = Number(item.start_hour);
+
+      // 30px per 30 minutes = 60px per hour
+      return (start - Number(slotStart)) * 2 * this.timeSlotHeight;
     },
 
     getBlockHeight(item) {
       if (!item || !item.duration) return this.timeSlotHeight;
 
-      return Number(item.duration) * this.timeSlotHeight - 1;
+      // Each row represents 30 minutes.
+      // Therefore, 1 hour = 2 rows.
+      return Number(item.duration) * 2 * this.timeSlotHeight - 1;
     },
 
     checkConflicts() {
@@ -1518,10 +1731,10 @@ export default {
           `${process.env.VUE_APP_API_BASE_URL}/generated-scheduled/load`,
         );
 
-        const data = res.data.data || {};
+        const data = this.extractSchedulePayload(res.data);
 
-        const allSchedules = data.scheduled_meetings || [];
-        this.unscheduledMeetings = data.unscheduled_meetings || []; // ✅ IMPORTANT
+        const allSchedules = data.scheduled_meetings;
+        this.unscheduledMeetings = data.unscheduled_meetings;
 
         this.schedule = allSchedules;
         this.groupedSchedule = this.groupByInstructor(this.schedule);
@@ -1555,34 +1768,188 @@ export default {
     //   }
     // },
 
-    groupByInstructor(schedules) {
-      return schedules.reduce((acc, s) => {
-        const instructor = s.faculty_name || "Unknown Faculty";
+    // Normalize the response returned by fetchGeneratedScheduled().
+    // Supports a direct JSON object, Axios response, and NestJS { data: ... } wrappers.
+    extractSchedulePayload(response) {
+      let payload = response;
+
+      for (let i = 0; i < 5; i += 1) {
+        if (!payload || typeof payload !== "object") break;
+
+        if (
+          Array.isArray(payload.scheduled_meetings) ||
+          Array.isArray(payload.unscheduled_meetings)
+        ) {
+          break;
+        }
+
+        if (payload.data && typeof payload.data === "object") {
+          payload = payload.data;
+          continue;
+        }
+
+        if (payload.result && typeof payload.result === "object") {
+          payload = payload.result;
+          continue;
+        }
+
+        if (payload.output && typeof payload.output === "object") {
+          payload = payload.output;
+          continue;
+        }
+
+        break;
+      }
+
+      // Some endpoints return the schedule array directly.
+      if (Array.isArray(payload)) {
+        return {
+          scheduled_meetings: payload,
+          unscheduled_meetings: [],
+        };
+      }
+
+      return {
+        scheduled_meetings: Array.isArray(payload?.scheduled_meetings)
+          ? payload.scheduled_meetings
+          : [],
+        unscheduled_meetings: Array.isArray(payload?.unscheduled_meetings)
+          ? payload.unscheduled_meetings
+          : [],
+      };
+    },
+
+    groupByInstructor(schedules = []) {
+      const rows = Array.isArray(schedules) ? schedules : [];
+
+      return rows.reduce((acc, schedule) => {
+        if (!schedule || typeof schedule !== "object") return acc;
+
+        const instructor =
+          schedule.faculty_name ||
+          schedule.instructor_name ||
+          "Unknown Faculty";
+
         if (!acc[instructor]) acc[instructor] = [];
-        acc[instructor].push(s);
+        acc[instructor].push(schedule);
+
         return acc;
       }, {});
     },
 
+    // async generateSchedule() {
+    //   const store = useFetchDataStore();
+
+    //   try {
+    //     this.loading = true;
+    //     this.progress = 0;
+
+    //     // simulate progress animation
+    //     this.progressInterval = setInterval(() => {
+    //       if (this.progress < 90) {
+    //         this.progress += Math.random() * 10;
+    //       }
+    //     }, 200);
+
+    //     // 1️⃣ Trigger scheduler (updates JSON)
+    //     await store.runScheduler();
+
+    //     // 2️⃣ Fetch generated schedule from JSON
+    //     const data = await store.fetchGeneratedScheduled();
+
+    //     this.schedule = data.scheduled_meetings || [];
+    //     this.unscheduledMeetings = data.unscheduled_meetings || [];
+
+    //     this.groupedSchedule = this.groupByInstructor(this.schedule);
+    //     this.filteredGroupedSchedule = this.groupedSchedule;
+
+    //     this.scheduleGenerated = true;
+    //     this.showFacultyTable = false;
+    //   } catch (err) {
+    //     console.error(err);
+    //     this.error = "Failed to generate schedule";
+    //   } finally {
+    //     this.loading = false;
+    //   }
+    // },
+
+    async openGenerateConfirmation() {
+      // Use the school year received from EventBus
+      if (!this.activeSchoolYear) {
+        await this.fetchSchoolYears();
+        this.activeSchoolYear = this.latestActiveSchoolYear;
+      }
+
+      if (!this.activeSchoolYear) {
+        toast.error("No active school year found.");
+        return;
+      }
+
+      this.showConfirmationGenerateSchedule = true;
+    },
     async generateSchedule() {
+      this.showConfirmationGenerateSchedule = false;
       const store = useFetchDataStore();
+
+      // Start measuring total generation time
+      const totalStart = performance.now();
+
+      console.log("========================================");
+      console.log("🚀 SCHEDULE GENERATION STARTED");
+      console.log("Started at:", new Date().toLocaleTimeString());
+      console.log("========================================");
 
       try {
         this.loading = true;
         this.progress = 0;
 
-        // simulate progress animation
         this.progressInterval = setInterval(() => {
           if (this.progress < 90) {
             this.progress += Math.random() * 10;
           }
         }, 200);
 
-        // 1️⃣ Trigger scheduler (updates JSON)
+        // 1. Measure Python scheduler execution
+        const schedulerStart = performance.now();
+
+        console.log("⚙️ Running Python scheduler...");
+
         await store.runScheduler();
 
-        // 2️⃣ Fetch generated schedule from JSON
-        const data = await store.fetchGeneratedScheduled();
+        const schedulerEnd = performance.now();
+        const schedulerTime = schedulerEnd - schedulerStart;
+
+        console.log(
+          `✅ Python Scheduler Response Time: ${(schedulerTime / 1000).toFixed(
+            2,
+          )} seconds`,
+        );
+
+        // 2. Measure fetching generated JSON
+        const fetchStart = performance.now();
+
+        console.log("📥 Fetching generated schedule...");
+
+        const rawData = await store.fetchGeneratedScheduled();
+        const data = this.extractSchedulePayload(rawData);
+
+        console.log("Generated JSON payload:", data);
+        console.log(
+          "Scheduled meetings count:",
+          data.scheduled_meetings.length,
+        );
+
+        const fetchEnd = performance.now();
+        const fetchTime = fetchEnd - fetchStart;
+
+        console.log(
+          `✅ Fetch Generated Schedule Response Time: ${(
+            fetchTime / 1000
+          ).toFixed(2)} seconds`,
+        );
+
+        // 3. Update frontend data
+        const renderStart = performance.now();
 
         this.schedule = data.scheduled_meetings || [];
         this.unscheduledMeetings = data.unscheduled_meetings || [];
@@ -1592,13 +1959,49 @@ export default {
 
         this.scheduleGenerated = true;
         this.showFacultyTable = false;
+
+        const renderEnd = performance.now();
+        const renderTime = renderEnd - renderStart;
+
+        // 4. Total execution time
+        const totalEnd = performance.now();
+        const totalTime = totalEnd - totalStart;
+
+        console.log("========================================");
+        console.log("📊 SCHEDULE GENERATION PERFORMANCE");
+        console.log("========================================");
+
+        console.table({
+          "Python Scheduler": {
+            milliseconds: schedulerTime.toFixed(2),
+            seconds: (schedulerTime / 1000).toFixed(2),
+          },
+          "Fetch Generated JSON": {
+            milliseconds: fetchTime.toFixed(2),
+            seconds: (fetchTime / 1000).toFixed(2),
+          },
+          "Frontend Processing": {
+            milliseconds: renderTime.toFixed(2),
+            seconds: (renderTime / 1000).toFixed(2),
+          },
+          "TOTAL GENERATION TIME": {
+            milliseconds: totalTime.toFixed(2),
+            seconds: (totalTime / 1000).toFixed(2),
+          },
+        });
+
+        console.log("Scheduled Classes:", this.schedule.length);
+        console.log("Unscheduled Classes:", this.unscheduledMeetings.length);
+        console.log("Completed at:", new Date().toLocaleTimeString());
+        console.log("========================================");
       } catch (err) {
-        console.error(err);
-        this.error = "Failed to generate schedule";
+        console.error("❌ Schedule generation failed:", err);
       } finally {
+        clearInterval(this.progressInterval);
         this.loading = false;
       }
     },
+
     async fetchSchoolYears() {
       try {
         const res = await axios.get(
@@ -1609,22 +2012,139 @@ export default {
         console.error("Failed to fetch school years:", err);
       }
     },
+    async openSaveConfirmation() {
+      try {
+        // Always fetch the latest school year
+        await this.fetchSchoolYears();
 
+        // Get the latest active academic period
+        const latestSchoolYear = this.latestActiveSchoolYear;
+
+        if (!latestSchoolYear) {
+          toast.error("No active school year found.");
+          return;
+        }
+
+        // Set the active academic period BEFORE opening modal
+        this.activeSchoolYear = { ...latestSchoolYear };
+
+        // Open confirmation modal
+        this.showConfirmSaved = true;
+      } catch (error) {
+        console.error("Failed to load academic period:", error);
+        toast.error("Unable to load the active school year.");
+      }
+    },
+    async saveFacultyOverloads() {
+      const schedules = this.schedule || [];
+      const users = this.rawusers || [];
+      const courses = this.coursesList || [];
+
+      const facultyTotals = {};
+
+      schedules.forEach((sched) => {
+        const facultyId = sched.faculty_id;
+        const facultyName = (sched.faculty_name || "").trim();
+
+        if (!facultyId && !facultyName) return;
+
+        const key = facultyId
+          ? `id-${facultyId}`
+          : `name-${facultyName.toLowerCase()}`;
+
+        if (!facultyTotals[key]) {
+          facultyTotals[key] = {
+            faculty_id: facultyId,
+            faculty_name: facultyName,
+            totalUnits: 0,
+            countedClasses: new Set(),
+          };
+        }
+
+        // Avoid counting the same class more than once
+        const classKey = `${sched.program_id}-${sched.class_id}-${sched.course_code}`;
+
+        if (facultyTotals[key].countedClasses.has(classKey)) return;
+
+        facultyTotals[key].countedClasses.add(classKey);
+
+        const course = courses.find((c) => c.course_code === sched.course_code);
+
+        if (!course) {
+          console.warn("Course not found:", sched.course_code);
+          return;
+        }
+
+        const lec = Number(course.course_lec || 0);
+        const lab = Number(course.course_lab || 0);
+
+        facultyTotals[key].totalUnits += lec + lab * 2.25;
+      });
+
+      const updates = [];
+
+      for (const faculty of Object.values(facultyTotals)) {
+        const user = faculty.faculty_id
+          ? users.find((u) => Number(u.id) === Number(faculty.faculty_id))
+          : users.find(
+              (u) =>
+                `${u.first_name} ${u.last_name}`.trim().toLowerCase() ===
+                faculty.faculty_name.toLowerCase(),
+            );
+
+        if (!user || user.role !== "Faculty") continue;
+
+        const totalUnits = Number(faculty.totalUnits.toFixed(2));
+        const setLoad = Number(user.unit_load || 0);
+
+        const overload = Math.max(0, Number((totalUnits - setLoad).toFixed(2)));
+
+        updates.push({
+          id: user.id,
+          faculty_name: faculty.faculty_name,
+          totalUnits,
+          unit_load: setLoad,
+          max_overload_unit_load: overload,
+        });
+      }
+
+      console.log("Faculty overload updates:", updates);
+
+      const results = await Promise.all(
+        updates.map((item) =>
+          axios.patch(
+            `${process.env.VUE_APP_API_BASE_URL}/users/${item.id}`,
+            {
+              max_overload_unit_load: item.max_overload_unit_load,
+            },
+            { withCredentials: true },
+          ),
+        ),
+      );
+
+      console.log("Faculty overload save results:", results);
+
+      return results;
+    },
     async saveScheduledConfirmed() {
       this.savingSchedule = true;
 
       try {
-        // Always fetch latest school years before saving
+        // Fetch the latest academic period
         await this.fetchSchoolYears();
 
         const latestSchoolYear = this.latestActiveSchoolYear;
+
         if (!latestSchoolYear) {
-          alert("❌ No active school year found. Cannot save schedule.");
+          toast.error("No active school year found.");
           return;
         }
 
+        // Update the existing variable used by the modal
+        this.activeSchoolYear = latestSchoolYear;
+
         // ----------------------------------------
-        // 1️⃣ SAVE SCHEDULED MEETINGS
+        // 1. SAVE SCHEDULED MEETINGS
         // ----------------------------------------
         const scheduledPayload = this.schedule.map((item) => ({
           class_id: item.class_id,
@@ -1662,21 +2182,20 @@ export default {
 
           if (response.data?.exists) {
             this.overrideInfo = response.data;
-
             this.showConfirmSaved = false;
             this.showOverrideModal = true;
-
             return;
           }
         }
 
         // ----------------------------------------
-        // 2️⃣ SAVE UNSCHEDULED MEETINGS
+        // 2. SAVE UNSCHEDULED MEETINGS
         // ----------------------------------------
         const unscheduledMeetings = this.unscheduledMeetings || [];
 
         const unscheduledPayload = unscheduledMeetings.map((item) => ({
           class_id: item.class_id,
+          college_branch_id: item.college_branch_id ?? null,
           course_code: item.course_code,
           course_id: item.course_id,
           class_size: item.class_size,
@@ -1697,23 +2216,22 @@ export default {
             { withCredentials: true },
           );
         }
-
+        // 3. UPDATE FACULTY OVERLOADS
+        await this.saveFacultyOverloads();
         toast.success(
           "✅ Schedule and unscheduled meetings saved successfully!",
         );
+
         this.showConfirmSaved = false;
       } catch (error) {
         console.error(error);
 
         const data = error?.response?.data;
 
-        // NestJS BadRequestException response
         if (data?.school_year && data?.semester) {
           toast.error(
             `Schedule for School Year ${data.school_year} Semester ${data.semester} is already generated.`,
-            {
-              autoClose: 5000,
-            },
+            { autoClose: 5000 },
           );
           return;
         }
@@ -1723,16 +2241,25 @@ export default {
         this.savingSchedule = false;
       }
     },
+
     async overrideSchedule() {
       this.overridingSchedule = true;
 
       try {
+        // ----------------------------------------
+        // 1. FETCH LATEST SCHOOL YEAR
+        // ----------------------------------------
         await this.fetchSchoolYears();
 
         const latestSchoolYear = this.latestActiveSchoolYear;
 
+        if (!latestSchoolYear) {
+          toast.error("No active school year found.");
+          return;
+        }
+
         // ----------------------------------------
-        // Scheduled meetings payload
+        // 2. PREPARE SCHEDULED MEETINGS
         // ----------------------------------------
         const scheduledPayload = this.schedule.map((item) => ({
           class_id: item.class_id,
@@ -1762,11 +2289,12 @@ export default {
         }));
 
         // ----------------------------------------
-        // Unscheduled meetings payload
+        // 3. PREPARE UNSCHEDULED MEETINGS
         // ----------------------------------------
         const unscheduledPayload = (this.unscheduledMeetings || []).map(
           (item) => ({
             class_id: item.class_id,
+            college_branch_id: item.college_branch_id ?? null,
             course_code: item.course_code,
             course_id: item.course_id,
             class_size: item.class_size,
@@ -1782,9 +2310,9 @@ export default {
         );
 
         // ----------------------------------------
-        // Override final schedules
+        // 4. OVERRIDE FINAL GENERATED SCHEDULES
         // ----------------------------------------
-        await axios.post(
+        const scheduleResponse = await axios.post(
           `${process.env.VUE_APP_API_BASE_URL}/final-generated-class-schedule/bulk`,
           {
             schedules: scheduledPayload,
@@ -1793,10 +2321,12 @@ export default {
           { withCredentials: true },
         );
 
+        console.log("Schedule override response:", scheduleResponse.data);
+
         // ----------------------------------------
-        // Override unscheduled meetings
+        // 5. OVERRIDE UNSCHEDULED MEETINGS
         // ----------------------------------------
-        await axios.post(
+        const unscheduledResponse = await axios.post(
           `${process.env.VUE_APP_API_BASE_URL}/unscheduled-meetings/add-unscheduled-meetings`,
           {
             meetings: unscheduledPayload,
@@ -1805,14 +2335,36 @@ export default {
           { withCredentials: true },
         );
 
+        console.log(
+          "Unscheduled meetings override response:",
+          unscheduledResponse.data,
+        );
+
+        // ----------------------------------------
+        // 6. UPDATE FACULTY MAX OVERLOAD
+        // ----------------------------------------
+        const overloadResults = await this.saveFacultyOverloads();
+
+        console.log("Faculty maximum overload save results:", overloadResults);
+
+        // ----------------------------------------
+        // 7. SUCCESS
+        // ----------------------------------------
         this.showOverrideModal = false;
+        this.showConfirmSaved = false;
 
         toast.success(
-          "Schedule and unscheduled meetings overridden successfully!",
+          "Schedule, unscheduled meetings, and faculty maximum overload successfully updated!",
         );
       } catch (error) {
-        console.error(error);
-        toast.error("Failed to override schedule.");
+        console.error("Override schedule error:", error);
+
+        const errorMessage =
+          error?.response?.data?.message ||
+          error?.message ||
+          "Failed to override schedule.";
+
+        toast.error(errorMessage);
       } finally {
         this.overridingSchedule = false;
       }
@@ -1932,17 +2484,26 @@ export default {
     await store.fetchCollegeBranch();
     await store.fetchCourses();
     await store.fetchRawUsers();
-    const data = await store.fetchGeneratedScheduled();
-    if (!data) {
+    try {
+      const rawData = await store.fetchGeneratedScheduled();
+      const data = this.extractSchedulePayload(rawData);
+
+      this.schedule = data.scheduled_meetings;
+      this.unscheduledMeetings = data.unscheduled_meetings;
+
+      console.log("Loaded generated JSON:", {
+        scheduled: this.schedule.length,
+        unscheduled: this.unscheduledMeetings.length,
+      });
+    } catch (error) {
+      console.error("Failed to load generated JSON:", error);
       this.schedule = [];
       this.unscheduledMeetings = [];
       this.groupedSchedule = {};
       this.filteredGroupedSchedule = {};
+      this.error = "Failed to load generated schedule JSON.";
       return;
     }
-
-    this.schedule = data.scheduled_meetings || [];
-    this.unscheduledMeetings = data.unscheduled_meetings || [];
 
     this.groupedSchedule = this.groupByInstructor(this.schedule);
     this.filteredGroupedSchedule = this.groupedSchedule;

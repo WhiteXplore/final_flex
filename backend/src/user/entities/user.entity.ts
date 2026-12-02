@@ -45,6 +45,14 @@ export class User_Accounts {
   })
   unit_load: number;
 
+  @Column({
+    type: 'decimal',
+    precision: 5,
+    scale: 2,
+    default: 0,
+  })
+  max_overload_unit_load: number;
+
   @Column('simple-array', { nullable: true })
   preferred_rest_day: string[];
 

@@ -483,20 +483,21 @@ export default {
           };
         });
     },
+
     filteredUsers() {
       let users = this.rawusers || [];
       const query = this.searchQuery.trim().toLowerCase();
 
-      // ===============================
-      // Filter Faculty
-      // ===============================
+      // ==========================================
+      // 1. FILTER FACULTY
+      // ==========================================
       users = users.filter(
         (u) => u.role === "Faculty" || u.role === "Program Chairperson",
       );
 
-      // ===============================
-      // Program Chairperson Filter
-      // ===============================
+      // ==========================================
+      // 2. PROGRAM CHAIRPERSON FILTER
+      // ==========================================
       if (this.user?.role === "Program Chairperson") {
         users = users.filter(
           (u) =>
@@ -511,6 +512,9 @@ export default {
 
       const activeSemester = Number(this.activeSchoolYear?.semester);
 
+      // ==========================================
+      // 3. GET CURRICULUM COURSES
+      // ==========================================
       const curriculumCourses = (this.curriculum_courses || []).filter((cc) => {
         if (!cc.curriculum || !cc.course) return false;
 
@@ -541,14 +545,17 @@ export default {
       const allowedCourseIds = new Set(
         curriculumCourses.map((cc) => Number(cc.course.course_id)),
       );
-      // ===============================
-      // PRIMARY
-      // ===============================
+
+      // ==========================================
+      // 4. PRIMARY EXPERTISE
+      // ==========================================
       if (this.activeTab === "Expertise") {
         users.forEach((faculty) => {
           (faculty.expertise || []).forEach((e) => {
             if (!e.course || e.status !== "PRIMARY") return;
+
             if (!allowedCourseIds.has(Number(e.course.course_id))) return;
+
             expanded.push({
               ...faculty,
               type: "PRIMARY",
@@ -564,9 +571,9 @@ export default {
         });
       }
 
-      // ===============================
-      // OTHER
-      // ===============================
+      // ==========================================
+      // 5. OTHER EXPERTISE
+      // ==========================================
       if (this.activeTab === "Other Expertise") {
         users.forEach((faculty) => {
           (faculty.expertise || []).forEach((e) => {
@@ -587,9 +594,9 @@ export default {
         });
       }
 
-      // ===============================
-      // CROSS
-      // ===============================
+      // ==========================================
+      // 6. CROSS EXPERTISE
+      // ==========================================
       if (this.activeTab === "Cross Expertise") {
         users.forEach((faculty) => {
           (faculty.expertise || []).forEach((e) => {
@@ -608,22 +615,16 @@ export default {
             });
           });
         });
-      } // ===============================
-      // 🔹 Cross INSTITUTE FACULTY
-      // ===============================
+      }
+
+      // ==========================================
+      // 7. CROSS INSTITUTE FACULTY
+      // ==========================================
       if (this.activeTab === "Cross Institute Faculty") {
         expanded = [];
 
         const curriculumCourseIds = new Set(
-          curriculumCourses
-            .filter(
-              (cc) =>
-                Number(cc.curriculum?.program?.program_id) ===
-                  Number(this.user.program_id) &&
-                Number(cc.curriculum?.institute?.institute_id) ===
-                  Number(this.user.institute_id),
-            )
-            .map((cc) => Number(cc.course.course_id)),
+          curriculumCourses.map((cc) => Number(cc.course.course_id)),
         );
 
         const allFaculty = (this.rawusers || []).filter(
@@ -637,7 +638,6 @@ export default {
             Number(faculty.program?.program_id) ===
               Number(this.user.program_id);
 
-          // Skip faculty from the current program
           if (isCurrentProgram) return;
 
           (faculty.expertise || []).forEach((e) => {
@@ -659,26 +659,20 @@ export default {
           });
         });
       }
-      // =====================================================
-      // 🔹 NOT SELECTED EXPERTISE
-      // =====================================================
-      // =====================================================
-      // NOT SELECTED EXPERTISE
-      // SOURCE 1: classes_course
-      // SOURCE 2: faculty_expertise_course
-      // =====================================================
+
+      // ==========================================
+      // 8. NOT SELECTED EXPERTISE
+      // ==========================================
       if (this.activeTab === "Not Selected Expertise") {
         expanded = [];
 
-        // Current logged-in user's program
         const currentProgramId = Number(this.user?.program_id);
 
         if (!currentProgramId) return [];
 
-        // =====================================================
-        // 1. GET COURSES UNDER CURRENT USER'S PROGRAM
-        // SOURCE: classes_course
-        // =====================================================
+        // ------------------------------------------
+        // A. GET COURSES UNDER CURRENT PROGRAM
+        // ------------------------------------------
         const programCourses = (this.classes_course || []).filter(
           (course) =>
             Number(course.program_id) === currentProgramId &&
@@ -686,11 +680,9 @@ export default {
               Number(course.course_semester) === activeSemester),
         );
 
-        // =====================================================
-        // 2. DISTINCT COURSES FROM classes_course
-        // REMOVE DUPLICATES USING course_id
-        // =====================================================
-        // 1. Get distinct courses from classes_course
+        // ------------------------------------------
+        // B. REMOVE DUPLICATE COURSE IDs
+        // ------------------------------------------
         const uniqueCourses = new Map();
 
         programCourses.forEach((course) => {
@@ -703,20 +695,50 @@ export default {
           }
         });
 
-        // 2. Get course IDs from faculty_expertise_course
-        const expertiseCourseIds = new Set(
-          (this.faculty_expertise_course || [])
-            .map((item) => Number(item.course_id ?? item.course?.course_id))
-            .filter(Boolean),
-        );
+        // ------------------------------------------
+        // C. COLLECT ALL ASSIGNED COURSE IDs
+        // SOURCE 1: faculty_expertise_course
+        // SOURCE 2: rawusers.expertise
+        // ------------------------------------------
+        const expertiseCourseIds = new Set();
 
-        // 3. Display ONLY courses not found in faculty_expertise_course
+        // Source 1: Faculty Expertise Table
+        (this.faculty_expertise_course || []).forEach((item) => {
+          const courseId = Number(item.course_id ?? item.course?.course_id);
+
+          if (courseId > 0) {
+            expertiseCourseIds.add(courseId);
+          }
+        });
+
+        // Source 2: Raw Users / Faculty Expertise Relations
+        (this.rawusers || []).forEach((faculty) => {
+          (faculty.expertise || []).forEach((expertise) => {
+            const courseId = Number(
+              expertise.course_id ?? expertise.course?.course_id,
+            );
+
+            if (courseId > 0) {
+              expertiseCourseIds.add(courseId);
+            }
+          });
+        });
+
+        // ------------------------------------------
+        // D. DISPLAY ONLY COURSES WITH ZERO FACULTY
+        // EXPERTISE ASSIGNMENTS
+        // ------------------------------------------
         uniqueCourses.forEach((course, courseId) => {
-          if (expertiseCourseIds.has(courseId)) return;
+          // If ANY faculty already selected this course,
+          // do not display it in Not Selected Expertise.
+          if (expertiseCourseIds.has(Number(courseId))) {
+            return;
+          }
 
           expanded.push({
             ...course,
-            course_id: courseId,
+
+            course_id: Number(courseId),
             course_code: course.course_code,
             course_title: course.course_title,
             course_level: course.course_level,
@@ -742,50 +764,59 @@ export default {
           });
         });
 
-        // DEBUGGING
+        // ------------------------------------------
+        // E. DEBUGGING
+        // ------------------------------------------
         console.log("========== NOT SELECTED EXPERTISE ==========");
+
         console.log("Program ID:", currentProgramId);
         console.log("Active Semester:", activeSemester);
+
         console.log("Classes Course Records:", programCourses.length);
-        console.log("Distinct Classes Courses:", uniqueCourses.size);
-        console.log("Faculty Expertise Courses:", expertiseCourseIds.size);
+        console.log("Unique Courses:", uniqueCourses.size);
+
+        console.log("Assigned Expertise Course IDs:", [...expertiseCourseIds]);
+
         console.log("Not Selected Courses:", expanded.length);
-        console.table(expanded);
+
+        console.table(
+          expanded.map((course) => ({
+            course_id: course.course_id,
+            course_code: course.course_code,
+            course_title: course.course_title,
+          })),
+        );
       }
 
-      // =====================================================
-      // GENERAL SEARCH
-      // =====================================================
+      // ==========================================
+      // 9. GENERAL SEARCH
+      // ==========================================
       if (query) {
         expanded = expanded.filter((item) => {
           const searchable = [
-            // Faculty
             item.first_name,
             item.last_name,
             `${item.first_name || ""} ${item.last_name || ""}`,
             item.email,
             item.role,
 
-            // Course
             item.course_code,
             item.course_title,
 
-            // Program
             item.program?.program_name,
             item.program?.program_code,
+
             item.curriculum?.program?.program_name,
             item.curriculum?.program?.program_code,
 
-            // Institute
             item.institute?.institute_name,
             item.institute?.institute_code,
+
             item.curriculum?.institute?.institute_name,
             item.curriculum?.institute?.institute_code,
 
-            // Expertise Type
             item.type,
 
-            // Curriculum
             item.curriculum?.curriculum_name,
             item.curriculum?.curriculum_code,
           ]
@@ -799,6 +830,7 @@ export default {
 
       return expanded;
     },
+
     paginatedUsers() {
       const start = (this.currentPage - 1) * this.itemsPerPage;
       return this.filteredUsers.slice(start, start + this.itemsPerPage);

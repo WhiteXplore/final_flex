@@ -182,7 +182,8 @@
                       >
                         <!-- Time Column -->
                         <td
-                          class="px-2 py-5 border text-center text-[12px] w-auto whitespace-nowrap text-gray-700"
+                          class="p-0 border text-center text-[10px] leading-none whitespace-nowrap text-gray-700 align-middle"
+                          :style="{ height: timeSlotHeight + 'px' }"
                         >
                           {{ formatTime(slot.start) }} -
                           {{ formatTime(slot.end) }}
@@ -194,11 +195,17 @@
                           :key="day"
                           class="relative border p-0 overflow-visible transition-colors"
                           :class="{
+                            // Conflict highlight
                             'bg-red-100':
                               draggedRecord &&
                               dragConflictMap[
                                 `${instructor}-${day}-${slot.start}`
                               ],
+
+                            // Live drag preview
+                            'bg-emerald-200 border-emerald-500':
+                              draggedRecord &&
+                              isDragPreviewCell(instructor, day, slot.start),
                           }"
                           :style="{ height: timeSlotHeight + 'px' }"
                           @dragover.prevent="
@@ -1423,6 +1430,11 @@ export default {
   },
   data() {
     return {
+      dragPreview: {
+        instructor: null,
+        day: null,
+        start: null,
+      },
       user: {},
       localData: [],
       saving: false,
@@ -1436,13 +1448,13 @@ export default {
         "Sunday",
       ],
 
-      timeSlots: Array.from({ length: 14 }, (_, i) => ({
-        start: 7 + i, // 7, 8, 9 ... 20
-        end: 8 + i, // 8, 9, 10 ... 21
+      // 30-minute intervals from 7:00 AM to 9:00 PM
+      timeSlots: Array.from({ length: 28 }, (_, i) => ({
+        start: 7 + i * 0.5,
+        end: 7 + (i + 1) * 0.5,
       })),
       selectedSchedule: {},
       draggedRecord: null,
-      hourHeight: 60,
       fullSchedules: [],
       conflictModalVisible: false,
       conflictRecords: [],
@@ -1473,7 +1485,7 @@ export default {
       unjoinModalVisible: false,
       unjoinTarget: null,
 
-      timeSlotHeight: 60,
+      timeSlotHeight: 50,
 
       dragConflictMap: {},
       isDragging: false,
@@ -2367,6 +2379,145 @@ export default {
   },
 
   methods: {
+    isDragPreviewCell(instructor, day, slotStart) {
+      if (!this.draggedRecord || this.dragPreview.start === null) {
+        return false;
+      }
+
+      const start = Number(this.dragPreview.start);
+      const duration = Number(this.draggedRecord.duration || 0);
+      const cellStart = Number(slotStart);
+      const end = start + duration;
+
+      return (
+        this.dragPreview.instructor === instructor &&
+        this.dragPreview.day === day &&
+        cellStart >= start &&
+        cellStart < end
+      );
+    },
+    async saveFacultyOverloads() {
+      const schedules = this.localData || [];
+      const users = this.rawusers || [];
+      const courses = this.coursesList || [];
+
+      const facultyTotals = {};
+
+      // 1. Calculate total units per faculty
+      schedules.forEach((sched) => {
+        const facultyId = sched.faculty_id || sched.user_id;
+        const facultyName = (sched.faculty_name || "").trim();
+
+        if (!facultyId && !facultyName) return;
+
+        const key = facultyId
+          ? `id-${facultyId}`
+          : `name-${facultyName.toLowerCase()}`;
+
+        if (!facultyTotals[key]) {
+          facultyTotals[key] = {
+            faculty_id: facultyId,
+            faculty_name: facultyName,
+            totalUnits: 0,
+            countedClasses: new Set(),
+          };
+        }
+
+        // Avoid counting duplicate classes
+        const classKey = `${sched.class_id}-${sched.course_code}`;
+
+        if (facultyTotals[key].countedClasses.has(classKey)) return;
+
+        facultyTotals[key].countedClasses.add(classKey);
+
+        const course = courses.find(
+          (c) =>
+            String(c.course_code).trim().toLowerCase() ===
+            String(sched.course_code || "")
+              .trim()
+              .toLowerCase(),
+        );
+
+        if (!course) {
+          console.warn("Course not found:", sched.course_code);
+          return;
+        }
+
+        const lec = Number(course.course_lec || 0);
+        const lab = Number(course.course_lab || 0);
+
+        // Same computation used in facultyTotalUnits
+        facultyTotals[key].totalUnits += lec + lab * 2.25;
+      });
+
+      // 2. Prepare faculty database updates
+      const updates = [];
+
+      for (const faculty of Object.values(facultyTotals)) {
+        const normalizeName = (name) =>
+          String(name || "")
+            .trim()
+            .replace(/\s+/g, " ")
+            .toLowerCase();
+
+        const user = users.find((u) => {
+          const userId = u.id ?? u.user_id;
+
+          if (
+            faculty.faculty_id &&
+            Number(userId) === Number(faculty.faculty_id)
+          ) {
+            return true;
+          }
+
+          return (
+            normalizeName(`${u.first_name || ""} ${u.last_name || ""}`) ===
+            normalizeName(faculty.faculty_name)
+          );
+        });
+
+        if (!user) {
+          console.warn("Faculty user not found:", faculty.faculty_name);
+          continue;
+        }
+
+        if (user.role !== "Faculty") continue;
+
+        const totalUnits = Number(faculty.totalUnits.toFixed(2));
+        const unitLoad = Number(user.unit_load || 0);
+
+        const maxOverload = Number(
+          Math.max(0, totalUnits - unitLoad).toFixed(2),
+        );
+
+        updates.push({
+          id: user.id ?? user.user_id,
+          faculty_name: faculty.faculty_name,
+          totalUnits,
+          unit_load: unitLoad,
+          max_overload_unit_load: maxOverload,
+        });
+      }
+
+      console.log("Faculty overload updates:", updates);
+
+      // 3. Save to users table
+      const results = await Promise.all(
+        updates.map((item) =>
+          axios.patch(
+            `${process.env.VUE_APP_API_BASE_URL}/users/${item.id}`,
+            {
+              max_overload_unit_load: item.max_overload_unit_load,
+            },
+            { withCredentials: true },
+          ),
+        ),
+      );
+
+      console.log("Faculty overload save results:", results);
+
+      return updates;
+    },
     // ============================================================
     // ROOM MAP
     // ============================================================
@@ -3346,13 +3497,15 @@ export default {
       if (!item || item.start_hour == null) return 0;
 
       const start = this.normalizeHour(Number(item.start_hour));
-      return (start - slotStart) * this.timeSlotHeight;
+      // Convert hour difference to pixels (2 half-hour rows per hour).
+      return (start - Number(slotStart)) * 2 * this.timeSlotHeight;
     },
 
     getBlockHeight(item) {
       if (!item || !item.duration) return this.timeSlotHeight;
 
-      return Number(item.duration) * this.timeSlotHeight - 1;
+      // Duration is expressed in hours; each hour contains two 30-minute rows.
+      return Number(item.duration) * 2 * this.timeSlotHeight - 1;
     },
     getTypeColor(type) {
       switch (type) {
@@ -4348,14 +4501,24 @@ export default {
 
       if (!this.draggedRecord) return;
 
+      const targetStart = Number(slotStart);
+
+      // Track current target cell
+      this.dragPreview = {
+        instructor,
+        day,
+        start: targetStart,
+      };
+
       this.previewX = event.clientX + 12;
       this.previewY = event.clientY + 12;
 
+      // Existing conflict checking
       this.conflictPreview = this.getConflictsForDrag(
         this.draggedRecord,
         instructor,
         day,
-        slotStart,
+        targetStart,
       );
     },
     onDragStart(event, record) {
@@ -4373,7 +4536,11 @@ export default {
       this.hideScheduleTooltip();
 
       this.draggedRecord = record;
-
+      this.dragPreview = {
+        instructor: null,
+        day: null,
+        start: null,
+      };
       this.dragConflictMap = {};
 
       Object.keys(this.groupedSchedule).forEach((faculty) => {
@@ -4395,7 +4562,11 @@ export default {
     },
     onDragEnd() {
       this.isDragging = false;
-
+      this.dragPreview = {
+        instructor: null,
+        day: null,
+        start: null,
+      };
       this.hideScheduleTooltip();
 
       this.draggedRecord = null;
@@ -4602,7 +4773,24 @@ export default {
             ),
           );
         }
+        // -------------------------------------
+        // 4. SAVE FACULTY MAXIMUM OVERLOAD
+        // -------------------------------------
+        const overloadUpdates = await this.saveFacultyOverloads();
 
+        console.log(
+          "Successfully calculated faculty overloads:",
+          overloadUpdates,
+        );
+
+        // -------------------------------------
+        // 5. SUCCESS
+        // -------------------------------------
+        toast.success("Schedules and faculty overloads saved successfully!");
+
+        this.$emit("saved", this.localData);
+        this.$emit("close");
+        this.$emit("refresh");
         toast.success("Schedules saved successfully!");
         this.$emit("saved", this.localData);
         this.$emit("close");

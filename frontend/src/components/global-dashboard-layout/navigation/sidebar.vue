@@ -381,10 +381,12 @@ export default {
                 bottom: true,
                 children: [
                   // { name: "Instructors", route: "/instructors" },
-                  { name: "Departments", route: "/departments" },
-                  { name: "Institutes", route: "/institutes" },
+
                   { name: "Curriculum", route: "/curriculum" },
                   { name: "Courses", route: "/courses" },
+                  { name: "Departments", route: "/departments" },
+                  { name: "Institutes", route: "/institutes" },
+                  { name: "Generation Setting", route: "/generation-settings" },
                   { name: "Rooms", route: "/rooms" },
                   { name: "School Years", route: "/school-years" },
                   // { name: "System Overview", route: "/system-overview" },
@@ -441,17 +443,17 @@ export default {
               },
             ],
           },
-          {
-            // title: "Documents",
-            title: "",
-            items: [
-              {
-                icon: "prospectus",
-                name: "Post-Assessment",
-                route: "/post-assessment",
-              },
-            ],
-          },
+          // {
+          //   // title: "Documents",
+          //   title: "",
+          //   items: [
+          //     {
+          //       icon: "prospectus",
+          //       name: "Post-Assessment",
+          //       route: "/post-assessment",
+          //     },
+          //   ],
+          // },
           {
             // title: "Accounts",
             title: "",

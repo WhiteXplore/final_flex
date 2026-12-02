@@ -571,6 +571,10 @@
                   <option value="Program Chairperson">
                     Program Chairperson
                   </option>
+                  <option value="Department Chairperson">
+                    Department Chairperson
+                  </option>
+                  <option value="Coordinator">Coordinator</option>
                   <option value="Admin">Admin</option>
                 </select>
               </div>
@@ -734,10 +738,10 @@
                   >
                     <input
                       type="checkbox"
-                      :value="branch.college_branch_id"
+                      :value="Number(branch.college_branch_id)"
                       :checked="
                         form.interbranchCampus.includes(
-                          branch.college_branch_id,
+                          Number(branch.college_branch_id),
                         )
                       "
                       @change="toggleBranch(branch.college_branch_id)"
@@ -759,8 +763,9 @@
                   class="flex items-center gap-2 bg-defaultGreen text-white px-3 py-1 rounded-md text-[13px] font-normal"
                 >
                   {{
-                    college_branch.find((b) => b.college_branch_id === id)
-                      ?.college_branch_name
+                    college_branch.find(
+                      (b) => Number(b.college_branch_id) === Number(id),
+                    )?.college_branch_name
                   }}
 
                   <button
@@ -1533,8 +1538,15 @@ export default {
       // ==========================
       // SEARCH FILTER
       // ==========================
-      return list.filter((u) =>
-        [
+
+      // ==========================
+      // SEARCH FILTER
+      // ==========================
+      return list.filter((u) => {
+        // Get faculty's assigned inter-branch campuses
+        const interbranchNames = this.facultyBranchesByUser[u.id] || [];
+
+        const searchableFields = [
           `${u.first_name || ""} ${u.last_name || ""}`,
           u.program?.program_name || "",
           u.program?.program_code || "",
@@ -1544,11 +1556,11 @@ export default {
           u.designation || "",
           u.role || "",
           u.employment_type || "",
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(query),
-      );
+          ...interbranchNames,
+        ];
+
+        return searchableFields.join(" ").toLowerCase().includes(query);
+      });
     },
 
     totalPages() {
@@ -1686,18 +1698,26 @@ export default {
     },
 
     toggleBranch(id) {
-      const index = this.form.interbranchCampus.indexOf(id);
+      const branchId = Number(id);
 
-      if (index > -1) {
+      if (!Number.isFinite(branchId) || branchId <= 0) return;
+
+      const index = this.form.interbranchCampus.findIndex(
+        (selectedId) => Number(selectedId) === branchId,
+      );
+
+      if (index !== -1) {
         this.form.interbranchCampus.splice(index, 1);
       } else {
-        this.form.interbranchCampus.push(id);
+        this.form.interbranchCampus.push(branchId);
       }
     },
 
     removeBranch(id) {
+      const branchId = Number(id);
+
       this.form.interbranchCampus = this.form.interbranchCampus.filter(
-        (branchId) => branchId !== id,
+        (selectedId) => Number(selectedId) !== branchId,
       );
     },
 
@@ -1747,6 +1767,7 @@ export default {
     openAddModal(user) {
       this.selectedFaculty = user;
       this.activeUpdateTab = "faculty";
+      this.showBranchDropdown = false;
 
       this.form = {
         designation: user.designation || "",
@@ -1757,13 +1778,16 @@ export default {
           user.department?.department_id != null
             ? Number(user.department.department_id)
             : null,
+
         morningStart: "",
         morningEnd: "",
         afternoonStart: "",
         afternoonEnd: "",
+
         interbranchCampus: [],
       };
 
+      // Load existing preferred time
       if (user.preffered_time) {
         const parts = user.preffered_time.split(",");
 
@@ -1785,10 +1809,14 @@ export default {
         });
       }
 
+      // Load existing inter-branch assignments
       this.form.interbranchCampus = (this.faculty_branch || [])
-        .filter((fb) => fb.user?.id === user.id)
-        .map((fb) => fb.collegeBranch?.college_branch_id)
-        .filter(Boolean);
+        .filter((fb) => Number(fb.user?.id) === Number(user.id))
+        .map((fb) => Number(fb.collegeBranch?.college_branch_id))
+        .filter((id) => Number.isFinite(id) && id > 0);
+
+      // Remove duplicates
+      this.form.interbranchCampus = [...new Set(this.form.interbranchCampus)];
 
       if (user.preffered_time && this.form.interbranchCampus.length) {
         this.updateMode = "all";
@@ -1802,7 +1830,6 @@ export default {
 
       this.showAddModal = true;
     },
-
     closeUpdateModal() {
       this.showAddModal = false;
       this.showBranchDropdown = false;
@@ -1901,15 +1928,12 @@ export default {
           }
 
           if (this.updateMode === "interbranch") {
-            if (!this.form.interbranchCampus.length) {
-              alert("Please select at least one inter-branch campus.");
-              return;
-            }
-
             await this.updateFacultyBranches(userId);
 
-            toast.success("Inter branch updated successfully!");
+            toast.success("Inter-branch campuses updated successfully!");
+
             this.showAddModal = false;
+
             await this.loadUsers();
             return;
           }
@@ -1942,27 +1966,77 @@ export default {
     },
 
     async updateFacultyBranches(userId) {
+      const baseURL = process.env.VUE_APP_API_BASE_URL;
+      const numericUserId = Number(userId);
+
+      // Existing assignments for this faculty
       const existingBranches = (this.faculty_branch || []).filter(
-        (fb) => fb.user?.id === userId,
+        (fb) => Number(fb.user?.id) === numericUserId,
       );
 
-      for (const fb of existingBranches) {
+      // Normalize existing IDs
+      const existingMap = new Map();
+
+      existingBranches.forEach((fb) => {
+        const branchId = Number(fb.collegeBranch?.college_branch_id);
+
+        if (Number.isFinite(branchId) && branchId > 0) {
+          existingMap.set(branchId, fb);
+        }
+      });
+
+      // Normalize selected IDs
+      const selectedIds = [
+        ...new Set(
+          (this.form.interbranchCampus || [])
+            .map(Number)
+            .filter((id) => Number.isFinite(id) && id > 0),
+        ),
+      ];
+
+      const selectedSet = new Set(selectedIds);
+
+      // Delete removed campuses only
+      const branchesToDelete = [...existingMap.entries()]
+        .filter(([branchId]) => !selectedSet.has(branchId))
+        .map(([, fb]) => fb);
+
+      for (const fb of branchesToDelete) {
         await axios.delete(
-          `${process.env.VUE_APP_API_BASE_URL}/faculty-branch/${fb.faculty_branch_id}`,
+          `${baseURL}/faculty-branch/${fb.faculty_branch_id}`,
           { withCredentials: true },
         );
       }
 
-      for (const branchId of this.form.interbranchCampus) {
+      // Create newly selected campuses only
+      const branchesToAdd = selectedIds.filter(
+        (branchId) => !existingMap.has(branchId),
+      );
+
+      for (const branchId of branchesToAdd) {
         await axios.post(
-          `${process.env.VUE_APP_API_BASE_URL}/faculty-branch`,
+          `${baseURL}/faculty-branch`,
           {
-            user_id: userId,
+            user_id: numericUserId,
             college_branch_id: branchId,
           },
           { withCredentials: true },
         );
       }
+
+      // Refresh the latest assignments
+      const store = useFetchDataStore();
+      await store.fetchFacultyBranch();
+
+      console.log("INTER-BRANCH UPDATE:", {
+        userId: numericUserId,
+        existing: [...existingMap.keys()],
+        selected: selectedIds,
+        deleted: branchesToDelete.map(
+          (fb) => fb.collegeBranch?.college_branch_id,
+        ),
+        added: branchesToAdd,
+      });
     },
   },
 

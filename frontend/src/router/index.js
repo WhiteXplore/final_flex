@@ -40,6 +40,14 @@ const routes = [
           ),
         meta: { requiresAuth: true, role: "Admin" },
       },
+
+      {
+        path: "/generation-settings",
+        name: "generation-settings",
+        component: () =>
+          import("@/components/admin/records/GenerationSettings.vue"),
+        meta: { requiresAuth: true, role: "Admin" },
+      },
       {
         path: "/instructors",
         name: "instructors",

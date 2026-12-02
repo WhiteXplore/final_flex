@@ -42,6 +42,16 @@
             />
           </div>
         </div>
+        <!-- Download Template Button -->
+        <div class="flex justify-center mt-3">
+          <button
+            type="button"
+            class="text-defaultGreen hover:text-green-700 font-semibold text-sm underline"
+            @click="downloadTemplate"
+          >
+            Download Template
+          </button>
+        </div>
 
         <!-- File Info -->
         <div class="mt-3 text-[13px] flex justify-between text-left">
@@ -65,12 +75,7 @@
 
         <!-- Actions -->
         <div class="tracking-wide flex justify-end gap-2 mt-4">
-          <button
-            class="btn-cancel"
-            @click="$emit('close')"
-          >
-            Cancel
-          </button>
+          <button class="btn-cancel" @click="$emit('close')">Cancel</button>
           <button
             class="bg-defaultGreen p-2 px-3 rounded-lg text-white hover:bg-white border hover:border-green-800 hover:text-green-800 hover:shadow-md transform transition-all duration-300 hover:scale-105 cursor-pointer"
             @click="submitUpload"
@@ -105,6 +110,41 @@ export default {
     await this.loadInstitutes();
   },
   methods: {
+    downloadTemplate() {
+      const templateData = [
+        {
+          Institute: "CCIS",
+          "Building Name": "Academic Building",
+          "Level / Floor": "1st Floor",
+          "Room No / Name": "101",
+          "Room Size / Capacity": 40,
+          "Lec / Lab": "Lecture",
+        },
+      ];
+
+      // Create worksheet
+      const ws = XLSX.utils.json_to_sheet(templateData);
+
+      // Set column widths
+      ws["!cols"] = [
+        { wch: 15 }, // Institute
+        { wch: 25 }, // Building Name
+        { wch: 20 }, // Level / Floor
+        { wch: 22 }, // Room No / Name
+        { wch: 25 }, // Room Size / Capacity
+        { wch: 15 }, // Lec / Lab
+      ];
+
+      // Create workbook
+      const wb = XLSX.utils.book_new();
+
+      XLSX.utils.book_append_sheet(wb, ws, "Rooms");
+
+      // Download Excel file
+      XLSX.writeFile(wb, "rooms_import_template.xlsx");
+
+      toast.success("Room template downloaded successfully!");
+    },
     async loadInstitutes() {
       const store = useFetchDataStore();
       await store.fetchInstitutes();

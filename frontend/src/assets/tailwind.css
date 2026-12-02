@@ -104,11 +104,11 @@
   /* Buttons  */
 
   .btn-cancel {
-    @apply text-[12px] py-2.5 px-3 rounded-xl text-gray-700 hover:bg-white border hover:border-gray-800 hover:text-gray-800 hover:shadow-md transform transition-all duration-300 hover:scale-105;
+    @apply text-[12px] py-2.5 px-3  rounded-xl text-gray-700 hover:bg-white border hover:border-gray-800 hover:text-gray-800 hover:shadow-md transform transition-all duration-300 hover:scale-105;
   }
 
   .btn-save {
-    @apply text-[12px] py-2.5 px-3 rounded-xl bg-defaultGreen text-white hover:bg-white border hover:border-green-800 hover:text-green-800 hover:shadow-md transform transition-all duration-300 hover:scale-105;
+    @apply text-[12px] py-2.5 px-3  rounded-xl bg-defaultGreen text-white hover:bg-white border hover:border-green-800 hover:text-green-800 hover:shadow-md transform transition-all duration-300 hover:scale-105;
   }
 
   .btn-save-nobg {
@@ -159,12 +159,19 @@
     @apply p-1 bg-blue-600 bg-opacity-20 rounded-full flex items-center justify-center;
   }
 
+  .btn-download-text {
+    @apply text-sm;
+  }
   .btn-generate {
     @apply flex items-center gap-2 py-2.5 px-3 border border-indigo-700 bg-indigo-700 text-white rounded-xl cursor-pointer transition duration-200 hover:bg-white hover:text-indigo-700 hover:shadow-lg transform transition-all duration-300 hover:scale-105;
   }
 
   .btn-generate-icon {
     @apply p-1 bg-indigo-600 bg-opacity-20 rounded-full flex items-center justify-center;
+  }
+
+  .btn-generate-text {
+    @apply text-sm;
   }
 
   .btn-goBack {

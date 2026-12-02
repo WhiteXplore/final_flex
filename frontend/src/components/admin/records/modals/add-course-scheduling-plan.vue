@@ -451,10 +451,9 @@
                   <div
                     class="grid grid-cols-12 gap-3 px-4 py-3 bg-gray-50 text-[10px] uppercase font-semibold text-gray-500"
                   >
-                    <div class="col-span-1 text-center">#</div>
                     <div class="col-span-4">Course</div>
                     <div class="col-span-3">Number of Hours</div>
-                    <div class="col-span-2">Sequence</div>
+                    <div class="col-span-3">Sequence</div>
                     <div class="col-span-2 text-center">Action</div>
                   </div>
 
@@ -462,14 +461,10 @@
                     class="max-h-[300px] overflow-y-auto divide-y divide-gray-100"
                   >
                     <div
-                      v-for="(item, index) in selectedCourses"
+                      v-for="item in selectedCourses"
                       :key="item.course_id"
                       class="grid grid-cols-12 gap-3 items-center px-4 py-3"
                     >
-                      <div class="col-span-1 text-center text-gray-400">
-                        {{ index + 1 }}
-                      </div>
-
                       <div class="col-span-4 min-w-0">
                         <p class="font-semibold text-gray-800 truncate">
                           {{ item.course_code }}
@@ -477,11 +472,18 @@
                         <p class="text-[11px] text-gray-500 truncate">
                           {{ item.course_title }}
                         </p>
-                        <span v-if="item.id" class="text-[9px] text-blue-600">
-                          Existing offering
+                        <span
+                          v-if="item.id"
+                          class="inline-flex items-center rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-blue-700"
+                        >
+                          Existing Offering
                         </span>
-                        <span v-else class="text-[9px] text-green-600">
-                          New offering
+
+                        <span
+                          v-else
+                          class="inline-flex items-center rounded-md border border-green-200 bg-green-50 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-green-700"
+                        >
+                          New Offering
                         </span>
                       </div>
 
@@ -497,7 +499,7 @@
                         />
                       </div>
 
-                      <div class="col-span-2">
+                      <div class="col-span-3">
                         <input
                           v-model.number="item.sequence_number"
                           type="number"
@@ -509,25 +511,27 @@
                         />
                       </div>
 
-                      <div class="col-span-2 flex justify-center gap-1">
+                      <div
+                        class="col-span-2 flex justify-center items-center gap-1"
+                      >
                         <button
                           v-if="item.id"
                           type="button"
                           @click="deleteOffering(item)"
                           :disabled="saving"
                           title="Delete existing offering"
-                          class="text-red-500 hover:bg-red-50 p-2 rounded-md disabled:opacity-50"
+                          class="text-white hover:text-red-800 border hover:border-red-800 bg-red-800 hover:bg-red-50 px-1.5 h-7 rounded-md disabled:opacity-50 hover:scale-105 transition"
                         >
-                          <icon name="trash-2" />
+                          <icon name="delete" />
                         </button>
 
                         <button
                           type="button"
                           @click="removeCourse(item.course_id)"
                           title="Remove from selection"
-                          class="text-gray-500 hover:bg-gray-100 p-2 rounded-md"
+                          class="text-white hover:text-blue-800 border hover:border-blue-800 bg-blue-800 hover:bg-blue-50 px-1.5 h-7 rounded-md hover:scale-105 transition"
                         >
-                          <icon name="x" />
+                          <icon name="circle-arrow-left" />
                         </button>
                       </div>
                     </div>

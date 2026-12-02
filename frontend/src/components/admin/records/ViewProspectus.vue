@@ -1,8 +1,8 @@
 <template>
-  <div class="min-h-screen rounded-xl bg-[#F4F7F5] p-5 text-gray-800">
+  <div class="min-h-screen rounded-xl bg-[#F4F7F5] p-2 text-gray-800">
     <!-- TOP BAR -->
     <div
-      class="mb-5 flex flex-col gap-4 rounded-2xl border border-white/80 bg-white/90 p-5 shadow-sm backdrop-blur md:flex-row md:items-center md:justify-between"
+      class="mb-2 flex flex-col gap-4 rounded-2xl border border-white/80 bg-white/90 p-5 shadow-sm backdrop-blur md:flex-row md:items-center md:justify-between"
     >
       <div>
         <p
@@ -13,59 +13,114 @@
         <h1 class="mt-1 text-2xl font-bold tracking-tight text-gray-900">
           {{ currentInstituteName }}
         </h1>
-        <p class="mt-1 text-sm text-gray-500">
-          View and generate curriculum checklist by program.
-        </p>
       </div>
 
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
         <!-- Program Select -->
         <div class="relative w-full sm:w-[22rem]">
-          <select
-            v-model="selectedProgram"
-            id="program"
-            class="h-11 w-full appearance-none rounded-xl border border-gray-200 bg-gray-50 px-4 pr-11 text-sm font-semibold text-gray-800 shadow-inner outline-none transition-all duration-300 hover:border-defaultGreen hover:bg-white focus:border-defaultGreen focus:bg-white focus:ring-4 focus:ring-green-100"
+          <!-- Dropdown Trigger -->
+          <button
+            type="button"
+            @click="isProgramDropdownOpen = !isProgramDropdownOpen"
+            class="flex h-11 w-full items-center justify-between rounded-xl border border-gray-200 bg-gray-50 px-4 text-sm font-semibold text-gray-800 outline-none transition hover:border-defaultGreen hover:bg-white focus:border-defaultGreen focus:ring-4 focus:ring-green-100"
           >
-            <option value="" disabled>Select a program</option>
-            <option
-              v-for="program in uniquePrograms"
-              :key="program.program_id"
-              :value="program.program_id"
-            >
-              {{ program.program_name }}
-            </option>
-          </select>
+            <span class="truncate">
+              {{ selectedProgramData?.program_name || "Select a program" }}
+            </span>
 
+            <icon
+              name="chevron-down"
+              class="shrink-0 text-gray-500 transition-transform"
+              :class="{ 'rotate-180': isProgramDropdownOpen }"
+            />
+          </button>
+
+          <!-- Dropdown Options -->
           <div
-            class="pointer-events-none absolute inset-y-0 right-4 flex items-center"
+            v-if="isProgramDropdownOpen"
+            class="absolute left-0 right-0 z-50 mt-2 overflow-hidden rounded-xl border border-gray-100 bg-white shadow-xl"
           >
-            <svg
-              class="h-4 w-4 text-defaultGreen"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.4"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M19 9l-7 7-7-7"
-              />
-            </svg>
+            <div class="border-b border-gray-100 px-4 py-3">
+              <p
+                class="text-xs font-semibold uppercase tracking-wide text-gray-400"
+              >
+                Program Options
+              </p>
+            </div>
+
+            <div class="max-h-[260px] overflow-y-auto p-1.5">
+              <button
+                v-for="program in uniquePrograms"
+                :key="program.program_id"
+                type="button"
+                @click="
+                  selectedProgram = program.program_id;
+                  isProgramDropdownOpen = false;
+                "
+                class="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition hover:bg-green-50"
+                :class="
+                  String(selectedProgram) === String(program.program_id)
+                    ? 'bg-green-50'
+                    : ''
+                "
+              >
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-semibold text-gray-800">
+                    {{ program.program_name }}
+                  </p>
+                  <p class="text-xs text-gray-500">
+                    {{ program.program_code }}
+                  </p>
+                </div>
+
+                <span
+                  class="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold"
+                  :class="
+                    String(selectedProgram) === String(program.program_id)
+                      ? 'bg-green-100 text-green-700'
+                      : 'bg-gray-100 text-gray-500'
+                  "
+                >
+                  {{
+                    String(selectedProgram) === String(program.program_id)
+                      ? "Selected"
+                      : "Select"
+                  }}
+                </span>
+              </button>
+
+              <div
+                v-if="uniquePrograms.length === 0"
+                class="px-4 py-6 text-center text-sm text-gray-400"
+              >
+                No programs found
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Generate Report Button -->
+        <!-- School Year Select -->
+        <div class="">
+          <input
+            id="schoolYear"
+            type="text"
+            :value="
+              availableSchoolYears.find(
+                (year) => year.id === selectedSchoolYear,
+              )?.label || 'No school year available'
+            "
+            readonly
+            class="h-11 w-[6vw] rounded-xl border border-gray-200 bg-gray-100 px-4 text-sm font-semibold text-center text-gray-700 outline-none cursor-not-allowed"
+          />
+        </div>
+
+        <!-- Generate Report -->
         <button
           type="button"
           @click="toggleGenerate"
-          class="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-defaultGreen px-5 text-sm font-semibold text-white shadow-md shadow-green-900/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-green-700 hover:shadow-lg"
+          class="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-defaultGreen px-5 text-sm font-semibold text-white shadow-md transition hover:bg-green-700"
         >
-          <span
-            class="flex h-6 w-6 items-center justify-center rounded-full bg-white/15 transition group-hover:bg-white/25"
-          >
-            <icon :name="'circle-add'" />
-          </span>
+          <icon :name="'circle-add'" />
           Generate Report
         </button>
       </div>
@@ -76,68 +131,6 @@
       v-if="groupedCourses.length"
       class="h-[82vh] overflow-auto rounded-2xl border border-gray-100 bg-white p-6 shadow-xl shadow-gray-200/60"
     >
-      <!-- REPORT HEADER -->
-      <div
-        class="mb-6 overflow-hidden rounded-2xl border border-gray-100 bg-gradient-to-br from-white via-white to-green-50"
-      >
-        <!-- <div
-          class="flex flex-col gap-5 p-6 lg:flex-row lg:items-center lg:justify-between"
-        >
-          <div class="flex items-center gap-4">
-            <div
-              class="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm ring-1 ring-gray-100"
-            >
-              <img
-                src="@/assets/img/dnsc_logo.png"
-                alt="DNSC Logo"
-                class="h-16 w-16 object-contain"
-              />
-            </div>
-
-            <div>
-              <h2 class="text-2xl font-extrabold tracking-tight text-gray-900">
-                DAVAO DEL NORTE
-              </h2>
-              <h3 class="text-xl font-medium tracking-wide text-gray-700">
-                STATE COLLEGE
-              </h3>
-              <p class="mt-1 text-sm italic text-gray-500">
-                "Inspiring Change, Creating Futures"
-              </p>
-            </div>
-          </div>
-
-          <div
-            class="rounded-2xl border border-gray-100 bg-white/80 px-5 py-4 text-sm text-gray-600 shadow-sm"
-          >
-            <p class="font-medium">president@dnsc.edu.ph</p>
-            <p>dnsc.edu.ph</p>
-            <p>@officialdnsc</p>
-          </div>
-        </div> -->
-
-        <div class="px-6 py-5 text-center">
-          <p
-            class="text-xs font-semibold uppercase tracking-[0.25em] text-defaultGreen"
-          >
-            Curriculum Checklist
-          </p>
-          <h2 class="mt-1 text-xl font-bold text-gray-900">
-            {{ currentInstituteName }}
-          </h2>
-          <p class="mt-1 text-base font-medium text-gray-600">
-            {{ selectedProgramData?.program_name || "No program selected" }}
-          </p>
-          <p v-if="filteredCourses.length" class="mt-2 text-sm text-gray-500">
-            Curriculum Year
-            <span class="font-semibold text-gray-800">
-              {{ filteredCourses[0].curriculum?.curriculum_start_year }} -
-              {{ filteredCourses[0].curriculum?.curriculum_end_year }}
-            </span>
-          </p>
-        </div>
-      </div>
-
       <!-- GROUPED TABLES -->
       <div class="space-y-6">
         <div
@@ -295,7 +288,6 @@
 import icon from "@/assets/icon.vue";
 import { mapState } from "pinia";
 import { useFetchDataStore } from "@/store/fetch-data-store";
-import { eventBus } from "@/bus/event-bus";
 
 export default {
   name: "ViewReportCurriculumPage",
@@ -307,9 +299,9 @@ export default {
   data() {
     return {
       selectedProgram: "",
+      selectedSchoolYear: "",
       instituteId: null,
-      activeSchoolYear: null,
-      stopEventBus: null,
+      isProgramDropdownOpen: false,
     };
   },
 
@@ -319,7 +311,34 @@ export default {
       "curriculum_courses",
       "programs",
     ]),
+    availableSchoolYears() {
+      if (!this.selectedProgram || !this.instituteId) return [];
 
+      const years = this.curriculum_courses
+        .filter((item) => {
+          return (
+            String(item.curriculum?.institute_id) ===
+              String(this.instituteId) &&
+            String(item.curriculum?.program_id) === String(this.selectedProgram)
+          );
+        })
+        .map((item) => {
+          const start = item.curriculum?.curriculum_start_year;
+          const end = item.curriculum?.curriculum_end_year;
+
+          if (!start || !end) return null;
+
+          return {
+            id: `${start}-${end}`,
+            start_year: start,
+            end_year: end,
+            label: `${start}-${end}`,
+          };
+        })
+        .filter(Boolean);
+
+      return [...new Map(years.map((year) => [year.id, year])).values()];
+    },
     currentInstituteName() {
       const program = this.programs.find(
         (p) => String(p.institute_id) === String(this.instituteId),
@@ -360,45 +379,39 @@ export default {
     },
 
     filteredCourses() {
-      if (!this.selectedProgram || !this.instituteId) return [];
+      if (
+        !this.selectedProgram ||
+        !this.selectedSchoolYear ||
+        !this.instituteId
+      )
+        return [];
 
-      let result = this.curriculum_courses || [];
+      return (this.curriculum_courses || [])
+        .filter((item) => {
+          const curriculum = item.curriculum;
 
-      result = result.filter((item) => {
-        return (
-          String(item.curriculum?.institute_id) === String(this.instituteId) &&
-          String(item.curriculum?.program_id) === String(this.selectedProgram)
-        );
-      });
-
-      if (this.activeSchoolYear) {
-        result = result.filter((item) => {
           return (
-            String(item.curriculum?.curriculum_start_year) ===
-              String(this.activeSchoolYear.start_year) &&
-            String(item.curriculum?.curriculum_end_year) ===
-              String(this.activeSchoolYear.end_year) &&
-            Number(item.course?.course_semester) ===
-              Number(this.activeSchoolYear.semester)
+            String(curriculum?.institute_id) === String(this.instituteId) &&
+            String(curriculum?.program_id) === String(this.selectedProgram) &&
+            `${curriculum?.curriculum_start_year}-${curriculum?.curriculum_end_year}` ===
+              String(this.selectedSchoolYear)
           );
-        });
-      }
-
-      return result.map((item) => ({
-        curriculum_course_id: item.curriculum_course_id,
-        curriculum: item.curriculum,
-        course_id: item.course?.course_id,
-        course_code: item.course?.course_code,
-        course_description:
-          item.course?.course_title || item.course?.course_description,
-        course_semester: item.course?.course_semester,
-        course_level: item.course?.course_level,
-        course_lec: Number(item.course?.course_lec || 0),
-        course_lab: Number(item.course?.course_lab || 0),
-        course_requisite: item.course?.course_requisite || "",
-      }));
+        })
+        .map((item) => ({
+          curriculum_course_id: item.curriculum_course_id,
+          curriculum: item.curriculum,
+          course_id: item.course?.course_id,
+          course_code: item.course?.course_code,
+          course_title: item.course?.course_title,
+          course_description:
+            item.course?.course_title || item.course?.course_description,
+          course_semester: item.course?.course_semester,
+          course_level: item.course?.course_level,
+          course_lec: Number(item.course?.course_lec || 0),
+          course_lab: Number(item.course?.course_lab || 0),
+          course_requisite: item.course?.course_requisite || "",
+        }));
     },
-
     groupedCourses() {
       const groups = {};
 
@@ -431,6 +444,14 @@ export default {
           this.selectedProgram = programs[0].program_id;
         }
       },
+    },
+    selectedProgram() {
+      this.selectedSchoolYear = "";
+      this.$nextTick(() => {
+        if (this.availableSchoolYears.length) {
+          this.selectedSchoolYear = this.availableSchoolYears[0].id;
+        }
+      });
     },
   },
 
@@ -471,15 +492,7 @@ export default {
 
     this.instituteId = Number(this.$route.params.institute_id);
 
-    const { sy_start, sy_end, semester, program_id } = this.$route.query;
-
-    if (sy_start && sy_end && semester) {
-      this.activeSchoolYear = {
-        start_year: sy_start,
-        end_year: sy_end,
-        semester: Number(semester),
-      };
-    }
+    const { program_id } = this.$route.query;
 
     if (program_id) {
       this.selectedProgram = Number(program_id);
@@ -490,15 +503,6 @@ export default {
       store.fetchReportCurriculum(),
       store.fetchCurriculumCourses(),
     ]);
-
-    this.stopEventBus = eventBus.on((newYear) => {
-      if (!newYear) return;
-      this.activeSchoolYear = newYear;
-    });
-  },
-
-  beforeUnmount() {
-    this.stopEventBus?.();
   },
 };
 </script>

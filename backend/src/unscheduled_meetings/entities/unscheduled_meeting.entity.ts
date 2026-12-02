@@ -13,6 +13,13 @@ export class UnscheduledMeeting {
   @Column()
   class_id: number;
 
+  @Column({
+    type: 'int',
+    nullable: true,
+    default: null,
+  })
+  college_branch_id: number | null;
+
   @Column()
   course_code: string;
 

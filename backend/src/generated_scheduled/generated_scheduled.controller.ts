@@ -23,7 +23,20 @@ export class GeneratedScheduledController {
   create(@Body() createGeneratedScheduledDto: CreateGeneratedScheduledDto) {
     return this.generatedScheduledService.create(createGeneratedScheduledDto);
   }
+  /**
+   * ⭐ Run Special Scheduler (IADS)
+   */
+  @Get('special-load')
+  async runSpecialScheduler() {
+    const data =
+      await this.generatedScheduledService.runPythonSchedulerSpecial();
 
+    return {
+      success: true,
+      message: 'Special Scheduler executed successfully.',
+      data,
+    };
+  }
   /**
    * ⭐ Run Python Scheduler
    */
