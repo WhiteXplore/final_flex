@@ -177,7 +177,10 @@ export class UpdateUserDto {
   @IsOptional()
   @IsString()
   preffered_time?: string;
-
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  preferred_rest_day?: string[];
   @IsOptional()
   @IsBoolean()
   is_active?: boolean;

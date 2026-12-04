@@ -234,9 +234,9 @@ DAYS = sorted(
 # best result (set SCHEDULER_SEED=random for the old nondeterministic
 # behaviour).
 # ------------------------------------------------------------------
-_seed_env = os.environ.get("SCHEDULER_SEED", "20262027")
-SCHEDULER_SEED = None if _seed_env.strip().lower() == "random" else int(_seed_env)
-
+_seed_env = os.environ.get("SCHEDULER_SEED", "random")
+# SCHEDULER_SEED = None if _seed_env.strip().lower() == "random" else int(_seed_env)
+SCHEDULER_SEED = None
 # ============================================================
 # SCHEDULING TIME CONFIGURATION
 # ============================================================

@@ -27,6 +27,7 @@ export const useFetchDataStore = defineStore("fetchData", {
     final_schedules: [],
     class_sections: [],
     unscheduled_meetings: [],
+    unscheduled_meetings_special: [],
     generated_scheduled: [],
     schedule_by_room: [],
     college_branch: [],
@@ -45,6 +46,8 @@ export const useFetchDataStore = defineStore("fetchData", {
     classes_course: [],
     faculty_expertise_course: [],
     departments: [],
+    special_scheduled: [],
+    final_special_schedules: [],
   }),
 
   actions: {
@@ -160,17 +163,58 @@ export const useFetchDataStore = defineStore("fetchData", {
       try {
         const res = await axios.get(
           process.env.VUE_APP_API_BASE_URL + "/generated-scheduled/generate",
+          { withCredentials: true },
         );
 
+        // ----------------------------------------
+        // BACKEND RETURNS TWO SEPARATE JSON FILES
+        // ----------------------------------------
         const payload = res.data?.data || {};
 
-        this.generated_scheduled = payload.scheduled_meetings || [];
-        this.unscheduled_meetings = payload.unscheduled_meetings || [];
-        this.schedule_by_room = payload.schedule_by_room || [];
+        const regular = payload.faculty_loading || {};
+        const weekend = payload.weekend_schedule_masteral || {};
 
-        return payload;
+        // ----------------------------------------
+        // REGULAR SCHEDULES
+        // ----------------------------------------
+        const scheduledMeetings = regular.scheduled_meetings || [];
+
+        const unscheduledMeetings = regular.unscheduled_meetings || [];
+
+        // ----------------------------------------
+        // SPECIAL / WEEKEND SCHEDULES
+        // ----------------------------------------
+        const scheduledMeetingsSpecial =
+          weekend.scheduled_meetings_special ||
+          weekend.scheduled_meetings ||
+          (Array.isArray(weekend) ? weekend : []);
+
+        const unscheduledMeetingsSpecial =
+          weekend.unscheduled_meetings_special ||
+          weekend.unscheduled_meetings ||
+          [];
+
+        // ----------------------------------------
+        // RETURN COMBINED PAYLOAD
+        // ----------------------------------------
+        return {
+          ...regular,
+
+          scheduled_meetings: scheduledMeetings,
+          unscheduled_meetings: unscheduledMeetings,
+
+          scheduled_meetings_special: scheduledMeetingsSpecial,
+          unscheduled_meetings_special: unscheduledMeetingsSpecial,
+        };
       } catch (err) {
-        this.error = err.message || "Failed to fetch generated schedule";
+        console.error("Fetch generated scheduled error:", err);
+
+        this.error =
+          err.response?.data?.message ||
+          err.message ||
+          "Failed to fetch generated schedule";
+
+        throw err;
       } finally {
         this.loading = false;
       }
@@ -269,6 +313,21 @@ export const useFetchDataStore = defineStore("fetchData", {
         this.loading = false;
       }
     },
+    async fetchUnscheduledMeetingsSpecial() {
+      this.loading = true;
+      this.error = null;
+      try {
+        const { data } = await axios.get(
+          process.env.VUE_APP_API_BASE_URL +
+            "/unscheduled-meetings-special/get-all-unscheduled-meetings-special",
+        );
+        this.unscheduled_meetings_special = data;
+      } catch (err) {
+        this.error = err.message || "Failed to fetch unscheduled_meetings";
+      } finally {
+        this.loading = false;
+      }
+    },
     async fetchClassSections() {
       this.loading = true;
       this.error = null;
@@ -294,6 +353,22 @@ export const useFetchDataStore = defineStore("fetchData", {
         this.final_schedules = data;
       } catch (err) {
         this.error = err.message || "Failed to fetch final schedules";
+      } finally {
+        this.loading = false;
+      }
+    },
+
+    async fetchFinalSpecialSchedules() {
+      this.loading = true;
+      this.error = null;
+      try {
+        const { data } = await axios.get(
+          process.env.VUE_APP_API_BASE_URL +
+            "/final-generated-special-scheduled/get-all-final-special-schedules",
+        );
+        this.final_special_schedules = data;
+      } catch (err) {
+        this.error = err.message || "Failed to fetch final special schedules";
       } finally {
         this.loading = false;
       }

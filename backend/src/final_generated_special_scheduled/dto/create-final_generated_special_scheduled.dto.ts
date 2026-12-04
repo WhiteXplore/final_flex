@@ -157,4 +157,12 @@ export class CreateFinalGeneratedSpecialScheduledDto {
   @Type(() => Number)
   @IsInt()
   college_branch_id?: number;
+
+  @IsOptional()
+  @IsString()
+  school_year?: string; // e.g., "2025 - 2026"
+
+  @IsOptional()
+  @IsString()
+  semester?: string; // e.g., "1st"
 }

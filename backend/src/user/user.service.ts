@@ -191,7 +191,10 @@ export class UserService {
     if (updateUserDto.preffered_time !== undefined) {
       user.preffered_time = updateUserDto.preffered_time?.trim() || '';
     }
-
+    // PREFERRED REST DAYS
+    if (updateUserDto.preferred_rest_day !== undefined) {
+      user.preferred_rest_day = updateUserDto.preferred_rest_day;
+    }
     if (updateUserDto.unit_load !== undefined) {
       user.unit_load = Number(updateUserDto.unit_load || 0);
     }

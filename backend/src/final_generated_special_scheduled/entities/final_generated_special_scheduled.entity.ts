@@ -23,7 +23,7 @@ export class FinalGeneratedSpecialScheduled {
   @Column({ type: 'int', nullable: true })
   program_id: number;
 
-  @Column({ type: 'varchar', length: 50, nullable: true })
+  @Column({ type: 'varchar', length: 255, nullable: true })
   program_name: string;
 
   @Column({ type: 'varchar', length: 50, nullable: true })
@@ -94,4 +94,9 @@ export class FinalGeneratedSpecialScheduled {
 
   @Column({ type: 'int', nullable: true })
   college_branch_id: number;
+  @Column({ type: 'varchar', length: 20, nullable: true })
+  school_year: string;
+
+  @Column({ type: 'varchar', length: 10, nullable: true })
+  semester: string;
 }

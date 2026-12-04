@@ -1131,7 +1131,9 @@ export default {
     return {
       user: {},
       schedule: [],
+      specialSchedules: [],
       unscheduledMeetings: [],
+      unscheduledMeetingsSpecial: [],
       groupedSchedule: {},
       filteredGroupedSchedule: {},
       loading: false,
@@ -1722,6 +1724,7 @@ export default {
     async fetchSchedule() {
       this.loading = true;
       this.progress = 0;
+
       this.progressInterval = setInterval(() => {
         if (this.progress < 90) this.progress += Math.random() * 10;
       }, 200);
@@ -1731,15 +1734,45 @@ export default {
           `${process.env.VUE_APP_API_BASE_URL}/generated-scheduled/load`,
         );
 
+        // Fetch Special Load
+        const specialRes = await axios.get(
+          `${process.env.VUE_APP_API_BASE_URL}/generated-scheduled/special-load`,
+          { withCredentials: true },
+        );
+
+        // Regular schedules
         const data = this.extractSchedulePayload(res.data);
 
-        const allSchedules = data.scheduled_meetings;
-        this.unscheduledMeetings = data.unscheduled_meetings;
+        this.schedule = data.scheduled_meetings || [];
+        this.unscheduledMeetings = data.unscheduled_meetings || [];
+        // Extract actual special schedules
+        const specialSchedules =
+          specialRes.data?.data?.scheduled_meetings_special || [];
 
-        this.schedule = allSchedules;
+        this.specialSchedules = specialSchedules;
+
+        // Console debugging
+        console.log("==========================================");
+        console.log("SPECIAL LOAD API RESPONSE");
+        console.log("==========================================");
+
+        console.log("API Response:", specialRes.data);
+
+        console.log("Total Special Schedules:", this.specialSchedules.length);
+
+        console.table(this.specialSchedules);
+
+        console.log(
+          "Complete Special Load:",
+          JSON.parse(JSON.stringify(this.specialSchedules)),
+        );
+
+        console.log("==========================================");
+        // Group regular schedules
         this.groupedSchedule = this.groupByInstructor(this.schedule);
         this.filteredGroupedSchedule = this.groupedSchedule;
-      } catch {
+      } catch (error) {
+        console.error("Failed to fetch schedule:", error);
         this.error = "Failed to fetch schedule.";
       } finally {
         clearInterval(this.progressInterval);
@@ -1770,6 +1803,7 @@ export default {
 
     // Normalize the response returned by fetchGeneratedScheduled().
     // Supports a direct JSON object, Axios response, and NestJS { data: ... } wrappers.
+
     extractSchedulePayload(response) {
       let payload = response;
 
@@ -1778,7 +1812,9 @@ export default {
 
         if (
           Array.isArray(payload.scheduled_meetings) ||
-          Array.isArray(payload.unscheduled_meetings)
+          Array.isArray(payload.scheduled_meetings_special) ||
+          Array.isArray(payload.unscheduled_meetings) ||
+          Array.isArray(payload.unscheduled_meetings_special)
         ) {
           break;
         }
@@ -1801,11 +1837,12 @@ export default {
         break;
       }
 
-      // Some endpoints return the schedule array directly.
       if (Array.isArray(payload)) {
         return {
           scheduled_meetings: payload,
+          scheduled_meetings_special: [],
           unscheduled_meetings: [],
+          unscheduled_meetings_special: [],
         };
       }
 
@@ -1813,8 +1850,21 @@ export default {
         scheduled_meetings: Array.isArray(payload?.scheduled_meetings)
           ? payload.scheduled_meetings
           : [],
+
+        scheduled_meetings_special: Array.isArray(
+          payload?.scheduled_meetings_special,
+        )
+          ? payload.scheduled_meetings_special
+          : [],
+
         unscheduled_meetings: Array.isArray(payload?.unscheduled_meetings)
           ? payload.unscheduled_meetings
+          : [],
+
+        unscheduled_meetings_special: Array.isArray(
+          payload?.unscheduled_meetings_special,
+        )
+          ? payload.unscheduled_meetings_special
           : [],
       };
     },
@@ -1953,7 +2003,9 @@ export default {
 
         this.schedule = data.scheduled_meetings || [];
         this.unscheduledMeetings = data.unscheduled_meetings || [];
-
+        this.specialSchedules = data.scheduled_meetings_special || [];
+        this.unscheduledMeetingsSpecial =
+          data.unscheduled_meetings_special || [];
         this.groupedSchedule = this.groupByInstructor(this.schedule);
         this.filteredGroupedSchedule = this.groupedSchedule;
 
@@ -1967,6 +2019,11 @@ export default {
         const totalEnd = performance.now();
         const totalTime = totalEnd - totalStart;
 
+        console.log("========== SPECIAL SCHEDULE DEBUG ==========");
+        console.log("Total Special Schedules:", this.specialSchedules.length);
+        console.table(this.specialSchedules);
+        console.log("Complete Special Schedule Data:", this.specialSchedules);
+        console.log("============================================");
         console.log("========================================");
         console.log("📊 SCHEDULE GENERATION PERFORMANCE");
         console.log("========================================");
@@ -2187,7 +2244,62 @@ export default {
             return;
           }
         }
+        // ----------------------------------------
+        // 2. SAVE SPECIAL PROGRAM SCHEDULES
+        // ----------------------------------------
+        const specialSchedulePayload = (this.specialSchedules || []).map(
+          (item) => ({
+            class_id: item.class_id,
+            set_name: item.set_name,
+            course_level: item.course_level,
+            course_code: item.course_code,
+            course_id: item.course_id,
+            program_id: item.program_id,
+            program_name: item.program_name,
+            program_code: item.program_code,
+            program_category: item.program_category,
+            institute_id: item.institute_id,
+            type: item.type,
+            day: item.day,
+            week_number: item.week_number,
+            meeting_index: item.meeting_index,
+            meetings_total: item.meetings_total,
+            start_hour: item.start_hour,
+            duration: item.duration,
+            time_slot: item.time_slot,
+            lunch_break: item.lunch_break,
+            counted_hours: item.counted_hours,
+            course_total_hours: item.course_total_hours,
+            room_id: item.room_id,
+            room_name: item.room_name,
+            room_type: item.room_type,
+            room_capacity: item.room_capacity,
+            class_size: item.class_size,
+            schedule_type: item.schedule_type,
+            faculty_id: item.faculty_id,
+            faculty_name: item.faculty_name,
+            employment_type: item.employment_type,
+            college_branch_id: item.college_branch_id,
+            faculty_load_unit: item.faculty_load_unit,
+            school_year: latestSchoolYear.school_year_name,
+            semester: latestSchoolYear.semester,
+          }),
+        );
 
+        console.log("Special payload count:", specialSchedulePayload.length);
+        console.log("Special payload sample:", specialSchedulePayload[0]);
+        console.log("School year:", specialSchedulePayload[0]?.school_year);
+        console.log("Semester:", specialSchedulePayload[0]?.semester);
+
+        if (specialSchedulePayload.length > 0) {
+          const specialScheduleResponse = await axios.post(
+            `${process.env.VUE_APP_API_BASE_URL}/final-generated-special-scheduled/bulk`,
+            specialSchedulePayload,
+            { withCredentials: true },
+          );
+
+          console.log("Special save response:", specialScheduleResponse.data);
+        }
         // ----------------------------------------
         // 2. SAVE UNSCHEDULED MEETINGS
         // ----------------------------------------
@@ -2258,10 +2370,13 @@ export default {
           return;
         }
 
+        const schoolYear = latestSchoolYear.school_year_name;
+        const semester = latestSchoolYear.semester;
+
         // ----------------------------------------
-        // 2. PREPARE SCHEDULED MEETINGS
+        // 2. PREPARE REGULAR SCHEDULES
         // ----------------------------------------
-        const scheduledPayload = this.schedule.map((item) => ({
+        const scheduledPayload = (this.schedule || []).map((item) => ({
           class_id: item.class_id,
           set_name: item.set_name,
           course_code: item.course_code,
@@ -2274,7 +2389,7 @@ export default {
           start_hour: item.start_hour,
           duration: item.duration,
           time_slot: `${this.formatTime(item.start_hour)} - ${this.formatTime(
-            item.start_hour + Number(item.duration),
+            Number(item.start_hour) + Number(item.duration),
           )}`,
           room_id: item.room_id,
           room_name: item.room_name,
@@ -2283,13 +2398,13 @@ export default {
           class_size: item.class_size,
           faculty_id: item.faculty_id,
           faculty_name: item.faculty_name,
-          school_year: latestSchoolYear.school_year_name,
-          semester: latestSchoolYear.semester,
+          school_year: schoolYear,
+          semester,
           mode: item.schedule_type,
         }));
 
         // ----------------------------------------
-        // 3. PREPARE UNSCHEDULED MEETINGS
+        // 3. PREPARE REGULAR UNSCHEDULED MEETINGS
         // ----------------------------------------
         const unscheduledPayload = (this.unscheduledMeetings || []).map(
           (item) => ({
@@ -2302,15 +2417,90 @@ export default {
             program_id: item.program_id,
             program_code: item.program_code,
             type: item.type,
-            hours: item.hours,
+            hours: String(item.hours ?? ""),
             reason: item.reason,
-            school_year: latestSchoolYear.school_year_name,
-            semester: latestSchoolYear.semester,
+            school_year: schoolYear,
+            semester: String(semester),
           }),
         );
 
         // ----------------------------------------
-        // 4. OVERRIDE FINAL GENERATED SCHEDULES
+        // 4. PREPARE SPECIAL PROGRAM SCHEDULES
+        // ----------------------------------------
+        const specialSchedulePayload = (this.specialSchedules || []).map(
+          (item) => ({
+            class_id: item.class_id,
+            set_name: item.set_name,
+            course_level: item.course_level,
+            course_code: item.course_code,
+            course_id: item.course_id,
+            program_id: item.program_id,
+            program_name: item.program_name,
+            program_code: item.program_code,
+            program_category: item.program_category,
+            institute_id: item.institute_id,
+            type: item.type,
+            day: item.day,
+            week_number: item.week_number,
+            meeting_index: item.meeting_index,
+            meetings_total: item.meetings_total,
+            start_hour: item.start_hour,
+            duration: item.duration,
+            time_slot: item.time_slot,
+            lunch_break: item.lunch_break,
+            counted_hours: item.counted_hours,
+            course_total_hours: item.course_total_hours,
+            room_id: item.room_id,
+            room_name: item.room_name,
+            room_type: item.room_type,
+            room_capacity: item.room_capacity,
+            class_size: item.class_size,
+            schedule_type: item.schedule_type,
+            faculty_id: item.faculty_id,
+            faculty_name: item.faculty_name,
+            employment_type: item.employment_type,
+            college_branch_id: item.college_branch_id,
+            faculty_load_unit: item.faculty_load_unit,
+            school_year: schoolYear,
+            semester,
+          }),
+        );
+
+        // ----------------------------------------
+        // 5. PREPARE SPECIAL UNSCHEDULED MEETINGS
+        // ----------------------------------------
+        const specialUnscheduledPayload = (
+          this.unscheduledMeetingsSpecial || []
+        ).map((item) => ({
+          class_id: item.class_id,
+          college_branch_id: item.college_branch_id ?? null,
+          course_code: item.course_code,
+          course_id: item.course_id,
+          class_size: item.class_size,
+          faculty_name: item.faculty_name,
+          program_id: item.program_id,
+          program_code: item.program_code,
+          type: item.type,
+          hours: String(item.hours ?? ""),
+          reason: item.reason,
+          school_year: schoolYear,
+          semester: String(semester),
+        }));
+
+        // ----------------------------------------
+        // DEBUG COUNTS
+        // ----------------------------------------
+        console.log("========== OVERRIDE PAYLOAD COUNTS ==========");
+        console.log("Regular schedules:", scheduledPayload.length);
+        console.log("Regular unscheduled:", unscheduledPayload.length);
+        console.log("Special schedules:", specialSchedulePayload.length);
+        console.log("Special unscheduled:", specialUnscheduledPayload.length);
+        console.log("School Year:", schoolYear);
+        console.log("Semester:", semester);
+        console.log("=============================================");
+
+        // ----------------------------------------
+        // 6. OVERRIDE REGULAR SCHEDULES
         // ----------------------------------------
         const scheduleResponse = await axios.post(
           `${process.env.VUE_APP_API_BASE_URL}/final-generated-class-schedule/bulk`,
@@ -2321,10 +2511,13 @@ export default {
           { withCredentials: true },
         );
 
-        console.log("Schedule override response:", scheduleResponse.data);
+        console.log(
+          "Regular schedule override response:",
+          scheduleResponse.data,
+        );
 
         // ----------------------------------------
-        // 5. OVERRIDE UNSCHEDULED MEETINGS
+        // 7. OVERRIDE REGULAR UNSCHEDULED MEETINGS
         // ----------------------------------------
         const unscheduledResponse = await axios.post(
           `${process.env.VUE_APP_API_BASE_URL}/unscheduled-meetings/add-unscheduled-meetings`,
@@ -2336,35 +2529,73 @@ export default {
         );
 
         console.log(
-          "Unscheduled meetings override response:",
+          "Regular unscheduled override response:",
           unscheduledResponse.data,
         );
 
         // ----------------------------------------
-        // 6. UPDATE FACULTY MAX OVERLOAD
+        // 8. OVERRIDE SPECIAL SCHEDULES
+        // ----------------------------------------
+        const specialScheduleResponse = await axios.post(
+          `${process.env.VUE_APP_API_BASE_URL}/final-generated-special-scheduled/bulk`,
+          {
+            schedules: specialSchedulePayload,
+            override: true,
+          },
+          { withCredentials: true },
+        );
+
+        console.log(
+          "Special schedule override response:",
+          specialScheduleResponse.data,
+        );
+
+        // ----------------------------------------
+        // 9. OVERRIDE SPECIAL UNSCHEDULED MEETINGS
+        // ----------------------------------------
+        const specialUnscheduledResponse = await axios.post(
+          `${process.env.VUE_APP_API_BASE_URL}/unscheduled-meetings-special/add-unscheduled-meetings-special`,
+          {
+            meetings: specialUnscheduledPayload,
+            override: true,
+          },
+          { withCredentials: true },
+        );
+
+        console.log(
+          "Special unscheduled override response:",
+          specialUnscheduledResponse.data,
+        );
+
+        // ----------------------------------------
+        // 10. UPDATE FACULTY MAX OVERLOAD
         // ----------------------------------------
         const overloadResults = await this.saveFacultyOverloads();
 
         console.log("Faculty maximum overload save results:", overloadResults);
 
         // ----------------------------------------
-        // 7. SUCCESS
+        // 11. SUCCESS
         // ----------------------------------------
         this.showOverrideModal = false;
         this.showConfirmSaved = false;
 
         toast.success(
-          "Schedule, unscheduled meetings, and faculty maximum overload successfully updated!",
+          "Regular and special schedules, unscheduled meetings, and faculty maximum overload successfully updated!",
         );
       } catch (error) {
         console.error("Override schedule error:", error);
+
+        console.error("Backend response:", error?.response?.data);
 
         const errorMessage =
           error?.response?.data?.message ||
           error?.message ||
           "Failed to override schedule.";
 
-        toast.error(errorMessage);
+        toast.error(
+          Array.isArray(errorMessage) ? errorMessage.join(", ") : errorMessage,
+        );
       } finally {
         this.overridingSchedule = false;
       }
@@ -2490,11 +2721,27 @@ export default {
 
       this.schedule = data.scheduled_meetings;
       this.unscheduledMeetings = data.unscheduled_meetings;
-
+      this.specialSchedules = data.scheduled_meetings_special || [];
+      this.unscheduledMeetingsSpecial = data.unscheduled_meetings_special || [];
       console.log("Loaded generated JSON:", {
         scheduled: this.schedule.length,
         unscheduled: this.unscheduledMeetings.length,
-      });
+      }); // DEBUG SPECIAL SCHEDULES
+      console.log("========== SPECIAL SCHEDULE DEBUG ==========");
+      console.log("Total Special Schedules:", this.specialSchedules.length);
+      console.table(this.specialSchedules);
+      console.log(
+        "Complete Special Schedule Data:",
+        JSON.parse(JSON.stringify(this.specialSchedules)),
+      );
+      console.log("Regular Unscheduled:", this.unscheduledMeetings.length);
+
+      console.log(
+        "Special Unscheduled:",
+        this.unscheduledMeetingsSpecial.length,
+      );
+
+      console.table(this.unscheduledMeetingsSpecial);
     } catch (error) {
       console.error("Failed to load generated JSON:", error);
       this.schedule = [];

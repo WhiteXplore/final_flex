@@ -3,63 +3,133 @@
     <!-- Filters -->
 
     <div class="w-full sm:grid-cols-2 flex justify-between">
-      <!-- Selected Year Dropdown -->
-      <div class="dropdown-container w-[10vw]">
-        <div class="dropdown-wrapper">
-          <div
-            class="dropdown-input cursor-pointer flex items-center justify-between border-gray-200 border shadow-none rounded-xl"
-            role="button"
-            tabindex="0"
-            :aria-expanded="showYearDropdown"
-            @click="showYearDropdown = !showYearDropdown"
-            @keydown.enter.prevent="showYearDropdown = !showYearDropdown"
-            @keydown.space.prevent="showYearDropdown = !showYearDropdown"
-          >
-            <span :class="selectedYear !== 'all' ? '' : 'text-gray-400'">
-              {{ selectedYear === "all" ? "All Year Levels" : selectedYear }}
-            </span>
-
-            <svg
-              class="w-4 h-4 ml-2 transition-transform duration-200"
-              :class="{ 'rotate-180': showYearDropdown }"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M19 9l-7 7-7-7"
-              />
-            </svg>
-          </div>
-
-          <div v-if="showYearDropdown" class="dropdown-menu">
+      <div class="flex items-center gap-2">
+        <!-- Program Filter - ADMIN ONLY (same dropdown design as Year Level) -->
+        <div v-if="isAdmin" class="dropdown-container w-[10vw]">
+          <div class="dropdown-wrapper">
             <div
-              class="dropdown-item"
-              @click="
-                selectedYear = 'all';
-                showYearDropdown = false;
+              class="dropdown-input cursor-pointer flex items-center justify-between border-gray-200 border shadow-none rounded-xl"
+              role="button"
+              tabindex="0"
+              :aria-expanded="showProgramDropdown"
+              @click="showProgramDropdown = !showProgramDropdown"
+              @keydown.enter.prevent="
+                showProgramDropdown = !showProgramDropdown
+              "
+              @keydown.space.prevent="
+                showProgramDropdown = !showProgramDropdown
               "
             >
-              All Year Levels
+              <span :class="selectedProgram !== 'all' ? '' : 'text-gray-400'">
+                {{
+                  selectedProgram === "all"
+                    ? "All Programs"
+                    : availablePrograms.find(
+                        (program) => program.id === selectedProgram,
+                      )?.name || "All Programs"
+                }}
+              </span>
+
+              <svg
+                class="w-4 h-4 ml-2 transition-transform duration-200"
+                :class="{ 'rotate-180': showProgramDropdown }"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
             </div>
 
+            <div v-if="showProgramDropdown" class="dropdown-menu">
+              <div
+                class="dropdown-item"
+                @click="
+                  selectedProgram = 'all';
+                  showProgramDropdown = false;
+                "
+              >
+                All Programs
+              </div>
+
+              <div
+                v-for="program in availablePrograms"
+                :key="program.id"
+                class="dropdown-item"
+                @click="
+                  selectedProgram = program.id;
+                  showProgramDropdown = false;
+                "
+              >
+                {{ program.name }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Selected Year Dropdown -->
+        <div class="dropdown-container w-[10vw]">
+          <div class="dropdown-wrapper">
             <div
-              v-for="group in scheduleGroups"
-              :key="group.year"
-              class="dropdown-item"
-              @click="
-                selectedYear = group.year;
-                showYearDropdown = false;
-              "
+              class="dropdown-input cursor-pointer flex items-center justify-between border-gray-200 border shadow-none rounded-xl"
+              role="button"
+              tabindex="0"
+              :aria-expanded="showYearDropdown"
+              @click="showYearDropdown = !showYearDropdown"
+              @keydown.enter.prevent="showYearDropdown = !showYearDropdown"
+              @keydown.space.prevent="showYearDropdown = !showYearDropdown"
             >
-              {{ group.year }}
+              <span :class="selectedYear !== 'all' ? '' : 'text-gray-400'">
+                {{ selectedYear === "all" ? "All Year Levels" : selectedYear }}
+              </span>
+
+              <svg
+                class="w-4 h-4 ml-2 transition-transform duration-200"
+                :class="{ 'rotate-180': showYearDropdown }"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"
+                />
+              </svg>
+            </div>
+
+            <div v-if="showYearDropdown" class="dropdown-menu">
+              <div
+                class="dropdown-item"
+                @click="
+                  selectedYear = 'all';
+                  showYearDropdown = false;
+                "
+              >
+                All Year Levels
+              </div>
+
+              <div
+                v-for="group in scheduleGroups"
+                :key="group.year"
+                class="dropdown-item"
+                @click="
+                  selectedYear = group.year;
+                  showYearDropdown = false;
+                "
+              >
+                {{ group.year }}
+              </div>
             </div>
           </div>
         </div>
       </div>
+
       <div class="per-page-container">
         <!-- Search Input -->
         <div class="w-[20vw]">
@@ -496,6 +566,8 @@ import icon from "@/assets/icon.vue";
 import axios from "axios";
 import { toast } from "vue3-toastify";
 import { eventBus } from "@/bus/event-bus";
+import { mapState, mapActions } from "pinia";
+import { useFetchDataStore } from "@/store/fetch-data-store";
 export default {
   name: "tableGraduateScheduled",
   components: {
@@ -503,6 +575,8 @@ export default {
   },
   data() {
     return {
+      selectedProgram: "all",
+      showProgramDropdown: false,
       showConfirmSaved: false,
       showConfirmationGenerateSchedule: false,
       showYearDropdown: false,
@@ -510,11 +584,20 @@ export default {
       searchQuery: "",
       selectedYear: "all",
       academicYear: "2026-2027",
-      semester: 1,
+      semester: 2,
 
       // First semester: 2026
       // Second semester: 2027
       semesterStartDate: "2026-01-01",
+
+      // Data loaded from API / Pinia
+      courses: [],
+      loading: false,
+      error: null,
+      schoolYears: [],
+      activeSchoolYear: null,
+      currentPage: 1,
+      stopEventBus: null,
 
       colors: [
         "#A7D9F5",
@@ -526,1169 +609,100 @@ export default {
         "#B7B5F5",
         "#91D8D0",
       ],
-
-      // STATIC SCHEDULE DATA
-      schedule_meetings: [
-        {
-          class_id: 1022,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "MIT004",
-          course_id: 13526,
-          program_id: 179,
-          program_name: "Master in Information Technology",
-          program_code: "MIT",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 1,
-          meeting_index: 1,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 40,
-          schedule_type: "face to face",
-          faculty_id: 3329,
-          faculty_name: "Mariannie Rebortera",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "6.00",
-        },
-        {
-          class_id: 1022,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "MIT004",
-          course_id: 13526,
-          program_id: 179,
-          program_name: "Master in Information Technology",
-          program_code: "MIT",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 2,
-          meeting_index: 2,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 40,
-          schedule_type: "face to face",
-          faculty_id: 3329,
-          faculty_name: "Mariannie Rebortera",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "6.00",
-        },
-        {
-          class_id: 1022,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "MIT004",
-          course_id: 13526,
-          program_id: 179,
-          program_name: "Master in Information Technology",
-          program_code: "MIT",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 3,
-          meeting_index: 3,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 40,
-          schedule_type: "face to face",
-          faculty_id: 3329,
-          faculty_name: "Mariannie Rebortera",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "6.00",
-        },
-        {
-          class_id: 1022,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "MIT004",
-          course_id: 13526,
-          program_id: 179,
-          program_name: "Master in Information Technology",
-          program_code: "MIT",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 4,
-          meeting_index: 4,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 40,
-          schedule_type: "face to face",
-          faculty_id: 3329,
-          faculty_name: "Mariannie Rebortera",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "6.00",
-        },
-        {
-          class_id: 1022,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "MIT004",
-          course_id: 13526,
-          program_id: 179,
-          program_name: "Master in Information Technology",
-          program_code: "MIT",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 5,
-          meeting_index: 5,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 40,
-          schedule_type: "face to face",
-          faculty_id: 3329,
-          faculty_name: "Mariannie Rebortera",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "6.00",
-        },
-        {
-          class_id: 1023,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MIT011B",
-          course_id: 13534,
-          program_id: 179,
-          program_name: "Master in Information Technology",
-          program_code: "MIT",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 1,
-          meeting_index: 1,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 40,
-          schedule_type: "face to face",
-          faculty_id: 3332,
-          faculty_name: "Hazel Gameng",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "12.00",
-        },
-        {
-          class_id: 1023,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MIT011B",
-          course_id: 13534,
-          program_id: 179,
-          program_name: "Master in Information Technology",
-          program_code: "MIT",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 2,
-          meeting_index: 2,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 40,
-          schedule_type: "face to face",
-          faculty_id: 3332,
-          faculty_name: "Hazel Gameng",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "12.00",
-        },
-        {
-          class_id: 1023,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MIT011B",
-          course_id: 13534,
-          program_id: 179,
-          program_name: "Master in Information Technology",
-          program_code: "MIT",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 3,
-          meeting_index: 3,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 40,
-          schedule_type: "face to face",
-          faculty_id: 3332,
-          faculty_name: "Hazel Gameng",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "12.00",
-        },
-        {
-          class_id: 1023,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MIT011B",
-          course_id: 13534,
-          program_id: 179,
-          program_name: "Master in Information Technology",
-          program_code: "MIT",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 4,
-          meeting_index: 4,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 40,
-          schedule_type: "face to face",
-          faculty_id: 3332,
-          faculty_name: "Hazel Gameng",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "12.00",
-        },
-        {
-          class_id: 1023,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MIT011B",
-          course_id: 13534,
-          program_id: 179,
-          program_name: "Master in Information Technology",
-          program_code: "MIT",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 5,
-          meeting_index: 5,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 40,
-          schedule_type: "face to face",
-          faculty_id: 3332,
-          faculty_name: "Hazel Gameng",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "12.00",
-        },
-        {
-          class_id: 468,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "FCSCI 601",
-          course_id: 4053,
-          program_id: 183,
-          program_name: "Master in  Science Teaching  Major in General Science",
-          program_code: "MSTGENSCI",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 1,
-          meeting_index: 1,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 20,
-          schedule_type: "face to face",
-          faculty_id: 3328,
-          faculty_name: "Sabar Hasan",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 468,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "FCSCI 601",
-          course_id: 4053,
-          program_id: 183,
-          program_name: "Master in  Science Teaching  Major in General Science",
-          program_code: "MSTGENSCI",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 2,
-          meeting_index: 2,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 20,
-          schedule_type: "face to face",
-          faculty_id: 3328,
-          faculty_name: "Sabar Hasan",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 468,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "FCSCI 601",
-          course_id: 4053,
-          program_id: 183,
-          program_name: "Master in  Science Teaching  Major in General Science",
-          program_code: "MSTGENSCI",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 3,
-          meeting_index: 3,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 20,
-          schedule_type: "face to face",
-          faculty_id: 3328,
-          faculty_name: "Sabar Hasan",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 468,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "FCSCI 601",
-          course_id: 4053,
-          program_id: 183,
-          program_name: "Master in  Science Teaching  Major in General Science",
-          program_code: "MSTGENSCI",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 4,
-          meeting_index: 4,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 20,
-          schedule_type: "face to face",
-          faculty_id: 3328,
-          faculty_name: "Sabar Hasan",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 468,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "FCSCI 601",
-          course_id: 4053,
-          program_id: 183,
-          program_name: "Master in  Science Teaching  Major in General Science",
-          program_code: "MSTGENSCI",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 5,
-          meeting_index: 5,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 20,
-          schedule_type: "face to face",
-          faculty_id: 3328,
-          faculty_name: "Sabar Hasan",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 468,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "FCSCI 603",
-          course_id: 4055,
-          program_id: 183,
-          program_name: "Master in  Science Teaching  Major in General Science",
-          program_code: "MSTGENSCI",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 6,
-          meeting_index: 1,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 20,
-          schedule_type: "face to face",
-          faculty_id: 3325,
-          faculty_name: "Mercedita Floro",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 468,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "FCSCI 603",
-          course_id: 4055,
-          program_id: 183,
-          program_name: "Master in  Science Teaching  Major in General Science",
-          program_code: "MSTGENSCI",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 7,
-          meeting_index: 2,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 20,
-          schedule_type: "face to face",
-          faculty_id: 3325,
-          faculty_name: "Mercedita Floro",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 468,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "FCSCI 603",
-          course_id: 4055,
-          program_id: 183,
-          program_name: "Master in  Science Teaching  Major in General Science",
-          program_code: "MSTGENSCI",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 8,
-          meeting_index: 3,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 20,
-          schedule_type: "face to face",
-          faculty_id: 3325,
-          faculty_name: "Mercedita Floro",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 468,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "FCSCI 603",
-          course_id: 4055,
-          program_id: 183,
-          program_name: "Master in  Science Teaching  Major in General Science",
-          program_code: "MSTGENSCI",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 9,
-          meeting_index: 4,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 20,
-          schedule_type: "face to face",
-          faculty_id: 3325,
-          faculty_name: "Mercedita Floro",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 468,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "FCSCI 603",
-          course_id: 4055,
-          program_id: 183,
-          program_name: "Master in  Science Teaching  Major in General Science",
-          program_code: "MSTGENSCI",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 10,
-          meeting_index: 5,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 24,
-          room_name: "AB 2-4",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 20,
-          schedule_type: "face to face",
-          faculty_id: 3325,
-          faculty_name: "Mercedita Floro",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 470,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "STAT 601",
-          course_id: 4067,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 1,
-          meeting_index: 1,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 10,
-          schedule_type: "face to face",
-          faculty_id: 3330,
-          faculty_name: "Ronald Decano",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 470,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "STAT 601",
-          course_id: 4067,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 2,
-          meeting_index: 2,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 10,
-          schedule_type: "face to face",
-          faculty_id: 3330,
-          faculty_name: "Ronald Decano",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 470,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "STAT 601",
-          course_id: 4067,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 3,
-          meeting_index: 3,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 10,
-          schedule_type: "face to face",
-          faculty_id: 3330,
-          faculty_name: "Ronald Decano",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 470,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "STAT 601",
-          course_id: 4067,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 4,
-          meeting_index: 4,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 10,
-          schedule_type: "face to face",
-          faculty_id: 3330,
-          faculty_name: "Ronald Decano",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 470,
-          set_name: "1st Year - A",
-          course_level: 1,
-          course_code: "STAT 601",
-          course_id: 4067,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 5,
-          meeting_index: 5,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 10,
-          schedule_type: "face to face",
-          faculty_id: 3330,
-          faculty_name: "Ronald Decano",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 471,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MABE E 603",
-          course_id: 4073,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 1,
-          meeting_index: 1,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 26,
-          room_name: "AB 2-6",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 12,
-          schedule_type: "face to face",
-          faculty_id: 3197,
-          faculty_name: "Leonida Piorac",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 471,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MABE E 603",
-          course_id: 4073,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 2,
-          meeting_index: 2,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 26,
-          room_name: "AB 2-6",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 12,
-          schedule_type: "face to face",
-          faculty_id: 3197,
-          faculty_name: "Leonida Piorac",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 471,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MABE E 603",
-          course_id: 4073,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 3,
-          meeting_index: 3,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 26,
-          room_name: "AB 2-6",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 12,
-          schedule_type: "face to face",
-          faculty_id: 3197,
-          faculty_name: "Leonida Piorac",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 471,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MABE E 603",
-          course_id: 4073,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 4,
-          meeting_index: 4,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 26,
-          room_name: "AB 2-6",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 12,
-          schedule_type: "face to face",
-          faculty_id: 3197,
-          faculty_name: "Leonida Piorac",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 471,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MABE E 603",
-          course_id: 4073,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 5,
-          meeting_index: 5,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 26,
-          room_name: "AB 2-6",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 12,
-          schedule_type: "face to face",
-          faculty_id: 3197,
-          faculty_name: "Leonida Piorac",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 471,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MABE E 604",
-          course_id: 4074,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 6,
-          meeting_index: 1,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 12,
-          schedule_type: "face to face",
-          faculty_id: 3197,
-          faculty_name: "Leonida Piorac",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 471,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MABE E 604",
-          course_id: 4074,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 7,
-          meeting_index: 2,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 12,
-          schedule_type: "face to face",
-          faculty_id: 3197,
-          faculty_name: "Leonida Piorac",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 471,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MABE E 604",
-          course_id: 4074,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 8,
-          meeting_index: 3,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 12,
-          schedule_type: "face to face",
-          faculty_id: 3197,
-          faculty_name: "Leonida Piorac",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 471,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MABE E 604",
-          course_id: 4074,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 9,
-          meeting_index: 4,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 12,
-          schedule_type: "face to face",
-          faculty_id: 3197,
-          faculty_name: "Leonida Piorac",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-        {
-          class_id: 471,
-          set_name: "2nd Year - A",
-          course_level: 2,
-          course_code: "MABE E 604",
-          course_id: 4074,
-          program_id: 174,
-          program_name: "Master of Arts in Basic Education",
-          program_code: "MABE",
-          institute_id: 67,
-          type: "Lecture",
-          day: "Saturday",
-          week_number: 10,
-          meeting_index: 5,
-          meetings_total: 5,
-          start_hour: 8,
-          duration: 9,
-          time_slot: "8:00 AM - 5:00 PM",
-          lunch_break: "12:00 PM - 1:00 PM",
-          counted_hours: 8,
-          course_total_hours: 40,
-          room_id: 25,
-          room_name: "AB 2-5",
-          room_type: "Lecture",
-          room_capacity: 40,
-          class_size: 12,
-          schedule_type: "face to face",
-          faculty_id: 3197,
-          faculty_name: "Leonida Piorac",
-          employment_type: "Permanent",
-          college_branch_id: 1,
-          faculty_load_unit: "18.00",
-        },
-      ],
     };
   },
 
   computed: {
+    ...mapState(useFetchDataStore, ["final_special_schedules"]),
+    isAdmin() {
+      return (
+        String(this.user?.role || "")
+          .trim()
+          .toLowerCase() === "admin"
+      );
+    },
+
+    availablePrograms() {
+      const programs = new Map();
+
+      this.normalizedMeetings.forEach((meeting) => {
+        const id = this.getProgramFilterKey(meeting);
+        if (!id || id === "null" || id === "undefined") return;
+
+        if (!programs.has(id)) {
+          programs.set(id, {
+            id,
+            name:
+              meeting.program_code ||
+              meeting.program_name ||
+              `Program ${meeting.program_id || id}`,
+          });
+        }
+      });
+
+      return Array.from(programs.values()).sort((a, b) =>
+        a.name.localeCompare(b.name),
+      );
+    },
+    // Use the schedules fetched by Pinia instead of hardcoded sample records.
+    // DNLI records are excluded from this Graduate Schedule view.
+    schedule_meetings() {
+      const schedules = Array.isArray(this.final_special_schedules)
+        ? this.final_special_schedules
+        : [];
+
+      const courseMap = new Map(
+        this.courses.map((course) => [
+          String(course.course_id),
+          course.course_title || course.course_name || course.title,
+        ]),
+      );
+
+      return schedules
+        .filter((meeting) => {
+          // Exclude DNLI
+          if (
+            String(meeting.program_category || "")
+              .trim()
+              .toUpperCase() === "DNLI"
+          ) {
+            return false;
+          }
+
+          // Filter using actual database field: school_year
+          if (this.activeSchoolYear) {
+            const activeYear =
+              this.activeSchoolYear.school_year_name ||
+              this.activeSchoolYear.school_year;
+
+            const activeSemester = this.activeSchoolYear.semester;
+
+            if (
+              activeYear &&
+              String(meeting.school_year).trim() !== String(activeYear).trim()
+            ) {
+              return false;
+            }
+
+            if (
+              activeSemester != null &&
+              Number(meeting.semester) !== Number(activeSemester)
+            ) {
+              return false;
+            }
+          }
+
+          return true;
+        })
+        .map((meeting) => ({
+          ...meeting,
+          course_title:
+            courseMap.get(String(meeting.course_id)) ||
+            meeting.course_title ||
+            meeting.course_code,
+        }));
+    },
+
     filteredScheduleGroups() {
       const query = this.searchQuery.trim().toLowerCase();
 
@@ -1699,25 +713,65 @@ export default {
           );
         })
         .map((group) => {
-          const courses = group.courses.filter((course) => {
-            const meeting = course.meetings[0] || {};
+          const courses = group.courses
+            .map((course) => {
+              // Filter the meetings FIRST. A course can have meetings assigned
+              // to different programs, so checking only meetings[0] is unsafe.
+              const programMeetings = course.meetings.filter((meeting) => {
+                if (!this.isAdmin || this.selectedProgram === "all") {
+                  return true;
+                }
 
-            const searchable = [
-              course.courseNo,
-              course.description,
-              course.type,
-              meeting.faculty_name,
-              meeting.room_name,
-              meeting.program_name,
-              meeting.program_code,
-              meeting.set_name,
-            ]
-              .filter(Boolean)
-              .join(" ")
-              .toLowerCase();
+                return (
+                  this.getProgramFilterKey(meeting) ===
+                  String(this.selectedProgram)
+                );
+              });
 
-            return searchable.includes(query);
-          });
+              if (!programMeetings.length) return null;
+
+              const matchesSearch = programMeetings.some((meeting) => {
+                const searchable = [
+                  course.courseNo,
+                  course.description,
+                  course.type,
+                  meeting.faculty_name,
+                  meeting.room_name,
+                  meeting.program_name,
+                  meeting.program_code,
+                  meeting.set_name,
+                ]
+                  .filter(Boolean)
+                  .join(" ")
+                  .toLowerCase();
+
+                return searchable.includes(query);
+              });
+
+              if (!matchesSearch) return null;
+
+              return {
+                ...course,
+                meetings: programMeetings.filter((meeting) => {
+                  const searchable = [
+                    course.courseNo,
+                    course.description,
+                    course.type,
+                    meeting.faculty_name,
+                    meeting.room_name,
+                    meeting.program_name,
+                    meeting.program_code,
+                    meeting.set_name,
+                  ]
+                    .filter(Boolean)
+                    .join(" ")
+                    .toLowerCase();
+
+                  return searchable.includes(query);
+                }),
+              };
+            })
+            .filter(Boolean);
 
           return {
             ...group,
@@ -1871,6 +925,26 @@ export default {
   },
 
   methods: {
+    ...mapActions(useFetchDataStore, ["fetchFinalSpecialSchedules"]),
+
+    getProgramFilterKey(meeting) {
+      // Use program_id as the primary key. Fall back to code/name only
+      // when the schedule record does not contain a program_id.
+      const rawProgramId = meeting?.program_id;
+
+      if (
+        rawProgramId !== null &&
+        rawProgramId !== undefined &&
+        String(rawProgramId).trim() !== ""
+      ) {
+        return String(rawProgramId).trim();
+      }
+
+      const fallback = meeting?.program_code ?? meeting?.program_name ?? "";
+
+      return String(fallback).trim();
+    },
+
     async fetchSchoolYears() {
       try {
         const res = await axios.get(
@@ -1904,36 +978,17 @@ export default {
           process.env.VUE_APP_API_BASE_URL + "/courses/get-courses",
         );
 
-        this.courses = data;
+        this.courses = Array.isArray(data) ? data : [];
 
-        const courseMap = new Map(
-          data.map((course) => [
-            String(course.course_id),
-            course.course_title || course.course_name || course.title,
-          ]),
-        );
-
-        this.schedule_meetings = this.schedule_meetings.map((meeting) => ({
-          ...meeting,
-          course_title:
-            courseMap.get(String(meeting.course_id)) || meeting.course_code,
-        }));
-
-        console.log(
-          "Updated Meetings:",
-          this.schedule_meetings.map((meeting) => ({
-            course_id: meeting.course_id,
-            course_code: meeting.course_code,
-            course_title: meeting.course_title,
-          })),
-        );
+        console.log("Courses loaded:", this.courses.length);
       } catch (err) {
         this.error = err.message || "Failed to fetch courses";
-        console.error(err);
+        console.error("Failed to fetch courses:", err);
       } finally {
         this.loading = false;
       }
     },
+
     async fetchUser() {
       try {
         const { data } = await axios.get(
@@ -2025,16 +1080,76 @@ export default {
     },
   },
   async mounted() {
+    // Load authenticated user
     await this.fetchUser();
-    await this.fetchCourses();
-    this.stopEventBus = eventBus.on((newYear) => {
-      console.log("EventBus Data:", newYear);
 
+    // Load course names
+    await this.fetchCourses();
+
+    // Get currently selected school year from EventBus
+    this.activeSchoolYear = eventBus.data ? { ...eventBus.data } : null;
+
+    if (this.activeSchoolYear) {
+      this.academicYear =
+        this.activeSchoolYear.school_year_name ||
+        this.activeSchoolYear.school_year ||
+        this.academicYear;
+
+      this.semester = Number(this.activeSchoolYear.semester) || this.semester;
+    }
+
+    // Load Graduate schedules
+    await this.fetchFinalSpecialSchedules();
+
+    console.log("========== GRADUATE SPECIAL SCHEDULES ==========");
+    console.log("Active School Year:", this.activeSchoolYear);
+
+    console.log(
+      "API records:",
+      Array.isArray(this.final_special_schedules)
+        ? this.final_special_schedules.length
+        : 0,
+    );
+
+    console.log("Graduate records:", this.schedule_meetings.length);
+
+    console.log("Schedule groups:", this.scheduleGroups);
+
+    this.stopEventBus = eventBus.on(async (newYear) => {
       if (!newYear) return;
 
-      this.activeSchoolYear = newYear;
+      this.activeSchoolYear = { ...newYear };
+
+      this.academicYear =
+        newYear.school_year_name || newYear.school_year || this.academicYear;
+
+      this.semester = Number(newYear.semester) || this.semester;
+
+      this.selectedYear = "all";
+      this.selectedProgram = "all";
+      this.searchQuery = "";
       this.currentPage = 1;
+
+      await this.fetchFinalSpecialSchedules();
+
+      console.log("Updated Academic Period:", {
+        school_year: this.academicYear,
+        semester: this.semester,
+      });
+
+      console.log(
+        "Filtered Graduate Schedules:",
+        this.schedule_meetings.length,
+      );
     });
+  },
+
+  beforeUnmount() {
+    // Remove EventBus listener
+    if (typeof this.stopEventBus === "function") {
+      this.stopEventBus();
+      this.stopEventBus = null;
+    }
   },
 };
 </script>

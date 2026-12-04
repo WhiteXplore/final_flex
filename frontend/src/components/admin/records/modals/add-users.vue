@@ -187,7 +187,7 @@
                       : 'bg-white text-gray-700 border-gray-300'
                   "
                   :disabled="form.role === 'Coordinator'"
-                  :required="form.role === 'Faculty'"
+                  :required="false"
                   :title="
                     departments.find(
                       (d) =>
@@ -625,14 +625,14 @@ export default {
         return;
       }
 
-      if (
-        role === "Faculty" &&
-        !this.form.college_branch_id &&
-        !this.form.department_id
-      ) {
-        toast.error("Please select a department or college branch.");
-        return;
-      }
+      // if (
+      //   role === "Faculty" &&
+      //   !this.form.college_branch_id &&
+      //   !this.form.department_id
+      // ) {
+      //   toast.error("Please select a department or college branch.");
+      //   return;
+      // }
 
       // if (role === "Department Chairperson" && !this.form.college_branch_id) {
       //   toast.error("Please select a branch.");
@@ -655,8 +655,9 @@ export default {
         payload.employment_type = this.form.employment_type || "Full Time";
 
         payload.designation = this.form.designation?.trim() || "";
-        payload.preferred_rest_day = this.form.preferred_rest_day;
-
+        payload.preferred_rest_day = Array.isArray(this.form.preferred_rest_day)
+          ? this.form.preferred_rest_day
+          : [];
         payload.sp_mas_unit =
           this.form.sp_mas_unit !== "" && this.form.sp_mas_unit !== null
             ? Number(this.form.sp_mas_unit)
@@ -731,15 +732,15 @@ export default {
         return;
       }
 
-      if (
-        this.requiresDepartment &&
-        !this.form.department_id &&
-        !this.form.college_branch_id
-      ) {
-        toast.error("Please select a department or college branch.");
-        this.currentStep = 1;
-        return;
-      }
+      // if (
+      //   this.requiresDepartment &&
+      //   !this.form.department_id &&
+      //   !this.form.college_branch_id
+      // ) {
+      //   toast.error("Please select a department or college branch.");
+      //   this.currentStep = 1;
+      //   return;
+      // }
 
       try {
         const payload = this.buildPayload();
@@ -797,7 +798,14 @@ export default {
         role: this.userData.role || "",
         employment_type: this.userData.employment_type || "Full Time",
         designation: this.userData.designation || "",
-        preferred_rest_day: this.userData.preferred_rest_day || [],
+        preferred_rest_day: Array.isArray(this.userData.preferred_rest_day)
+          ? this.userData.preferred_rest_day
+          : typeof this.userData.preferred_rest_day === "string"
+          ? this.userData.preferred_rest_day
+              .split(",")
+              .map((day) => day.trim())
+              .filter(Boolean)
+          : [],
         unit_load: Number(this.userData.unit_load || 0),
         is_active: this.userData.is_active ?? true,
 

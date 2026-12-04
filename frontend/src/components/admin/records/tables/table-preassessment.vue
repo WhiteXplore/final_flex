@@ -1061,11 +1061,11 @@ export default {
           label: "Feasibility gates",
           count: this.report ? this.report.gates.length : 0,
         },
-        {
-          key: "recs",
-          label: "Recommendations",
-          count: this.report ? this.report.recommendations.length : 0,
-        },
+        // {
+        //   key: "recs",
+        //   label: "Recommendations",
+        //   count: this.report ? this.report.recommendations.length : 0,
+        // },
       ];
     },
     verdictLabel() {

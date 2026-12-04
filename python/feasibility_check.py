@@ -32,14 +32,32 @@ ga = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(ga)  # safe: the pipeline is under a __main__ guard
 
 from sqlalchemy import Table, MetaData  # noqa: E402
+# ============================================================
+# LOAD ACTIVE GENERATION SETTINGS FROM DATABASE
+# ============================================================
 
+generation_settings = ga.load_generation_settings()
+ga.apply_generation_settings(generation_settings)
+
+print("[FEASIBILITY] Generation settings successfully initialized.")
 # Derived operating capacities (Mon-Fri, 7AM-9PM minus a 1h lunch)
-DAYS_PER_WEEK = 5
-HOURS_PER_DAY = (ga.END_HOUR - ga.START_HOUR) - (ga.LUNCH_END - ga.LUNCH_START)  # 13
-SECTION_WEEK_HOURS = HOURS_PER_DAY * DAYS_PER_WEEK          # 65 - a student section's ceiling
-ROOM_WEEK_HOURS = HOURS_PER_DAY * DAYS_PER_WEEK             # 65 - one room's weekly capacity
-FAC_WEEK_HOURS = 8 * DAYS_PER_WEEK                          # 40 - one faculty (8h/day cap)
-F2F_FRACTION = ga.TARGET_FACE_TO_FACE_PERCENTAGE           # ~0.70 of lecture hours need a room
+# ============================================================
+# DERIVED OPERATING CAPACITIES FROM DATABASE SETTINGS
+# ============================================================
+
+DAYS_PER_WEEK = len(ga.DAYS)
+
+HOURS_PER_DAY = (
+    ga.END_HOUR
+    - ga.START_HOUR
+    - (ga.LUNCH_END - ga.LUNCH_START)
+)
+
+SECTION_WEEK_HOURS = HOURS_PER_DAY * DAYS_PER_WEEK
+ROOM_WEEK_HOURS = HOURS_PER_DAY * DAYS_PER_WEEK
+FAC_WEEK_HOURS = 8 * DAYS_PER_WEEK
+
+F2F_FRACTION = ga.TARGET_FACE_TO_FACE_PERCENTAGE
 
 norm = ga.normalize_course_code
 
@@ -127,7 +145,8 @@ def evaluate(institute_id=None, program_id=None):
     # normalized course codes actually offered in-scope - faculty capacity is
     # scoped down to experts who can teach at least one of these, so gates 2/3
     # answer "can THIS institute/program be covered", not the whole school.
-    scoped_codes = {norm(c.get("course_code")) for c in cc if c.get("course_code")}
+    scoped_codes = {norm(c.get("course_code"))
+                    for c in cc if c.get("course_code")}
     fec_scoped = fec if institute_id is None and program_id is None else [
         f for f in fec if f.get("course_code") and norm(f.get("course_code")) in scoped_codes]
 
@@ -164,7 +183,8 @@ def evaluate(institute_id=None, program_id=None):
     uncovered_rows = []
     for code, idxs in uncovered.items():
         rep = cc[idxs[0]]
-        progs_aff = sorted({cc[i].get("program_code") for i in idxs if cc[i].get("program_code")})
+        progs_aff = sorted({cc[i].get("program_code")
+                           for i in idxs if cc[i].get("program_code")})
         uncovered_rows.append({
             "course_code": rep.get("course_code"),
             "title": (rep.get("course_title") or "")[:40],
@@ -196,7 +216,8 @@ def evaluate(institute_id=None, program_id=None):
                          if uncovered else None),
         "by_program": by_program,
         "offender_columns": [
-            {"key": "course_code", "label": "Course"}, {"key": "title", "label": "Title"},
+            {"key": "course_code", "label": "Course"}, {
+                "key": "title", "label": "Title"},
             {"key": "sections", "label": "Sections"}, {"key": "programs", "label": "Programs"}],
         # Send every offender. This list is a worklist ("register expertise for
         # these courses"), and rows were being cut off mid-tie: the sort is by
@@ -243,7 +264,8 @@ def evaluate(institute_id=None, program_id=None):
         if not experts:
             continue  # already counted in gate 1
         pool_demand = sum(_load_units(cc[i]) for i in idxs)
-        pool_supply = sum(fac.get(fid, 0) for fid in experts)   # generous upper bound
+        pool_supply = sum(fac.get(fid, 0)
+                          for fid in experts)   # generous upper bound
         if pool_demand > pool_supply:
             rep = cc[idxs[0]]
             short_pools.append({
@@ -256,7 +278,8 @@ def evaluate(institute_id=None, program_id=None):
             })
             at_risk.update(idxs)
     short_pools.sort(key=lambda p: -(p["demand_units"] - p["their_total_cap"]))
-    g3_status = "FAIL" if len(short_pools) > 5 else ("WARN" if short_pools else "PASS")
+    g3_status = "FAIL" if len(short_pools) > 5 else (
+        "WARN" if short_pools else "PASS")
     gates.append({
         "id": "per_pool", "label": "Per-course capacity",
         "status": g3_status,
@@ -269,8 +292,10 @@ def evaluate(institute_id=None, program_id=None):
         "prescription": (f"Add faculty / register more experts for {len(short_pools)} "
                          f"course pool(s), or reduce sections." if short_pools else None),
         "offender_columns": [
-            {"key": "course_code", "label": "Course"}, {"key": "sections", "label": "Sections"},
-            {"key": "demand_units", "label": "Demand (units)"}, {"key": "their_total_cap", "label": "Faculty Capacity (units)"},
+            {"key": "course_code", "label": "Course"}, {
+                "key": "sections", "label": "Sections"},
+            {"key": "demand_units", "label": "Demand (units)"}, {
+                "key": "their_total_cap", "label": "Faculty Capacity (units)"},
             {"key": "faculty", "label": "Qualified faculty (load units)"}],
         "offenders": short_pools,
         "offenders_total": len(short_pools),
@@ -285,15 +310,18 @@ def evaluate(institute_id=None, program_id=None):
     for r in rooms:
         t = str(r.get("room_type", "")).lower()
         if t == "laboratory":
-            lab_rooms_by_inst[r.get("institute_id")] = lab_rooms_by_inst.get(r.get("institute_id"), 0) + 1
+            lab_rooms_by_inst[r.get("institute_id")] = lab_rooms_by_inst.get(
+                r.get("institute_id"), 0) + 1
         elif t == "lecture":
-            lec_rooms_by_branch[r.get("branch_id")] = lec_rooms_by_branch.get(r.get("branch_id"), 0) + 1
+            lec_rooms_by_branch[r.get("branch_id")] = lec_rooms_by_branch.get(
+                r.get("branch_id"), 0) + 1
 
     lab_demand_by_inst, lec_demand_by_branch = {}, {}
     lab_idx_by_inst = {}
     for i, c in enumerate(cc):
         lab_h = (c.get("course_lab") or 0) * ga.LAB_UNIT_TO_HOUR
-        lec_h = (c.get("course_lec") or 0) * ga.LECTURE_UNIT_TO_HOUR * F2F_FRACTION
+        lec_h = (c.get("course_lec") or 0) * \
+            ga.LECTURE_UNIT_TO_HOUR * F2F_FRACTION
         inst, br = c.get("institute_id"), c.get("branch_id")
         if lab_h:
             lab_demand_by_inst[inst] = lab_demand_by_inst.get(inst, 0) + lab_h
@@ -314,7 +342,8 @@ def evaluate(institute_id=None, program_id=None):
             at_risk.update(lab_idx_by_inst.get(inst, []))
     lab_offenders.sort(key=lambda x: -(x["demand_hours"] - x["supply_hours"]))
     tot_lab_dem = sum(lab_demand_by_inst.values())
-    tot_lab_sup = sum(lab_rooms_by_inst.get(i, 0) for i in lab_demand_by_inst) * ROOM_WEEK_HOURS
+    tot_lab_sup = sum(lab_rooms_by_inst.get(i, 0)
+                      for i in lab_demand_by_inst) * ROOM_WEEK_HOURS
     u4 = _ratio_pct(tot_lab_sup, tot_lab_dem)
     hard_lab = any(o["lab_rooms"] == 0 for o in lab_offenders)
     gates.append({
@@ -328,8 +357,10 @@ def evaluate(institute_id=None, program_id=None):
         "prescription": (f"Add/borrow lab rooms for {len(lab_offenders)} institute(s)."
                          if lab_offenders else None),
         "offender_columns": [
-            {"key": "institute", "label": "Institute"}, {"key": "lab_rooms", "label": "Lab rooms"},
-            {"key": "demand_hours", "label": "Demand (hours)"}, {"key": "supply_hours", "label": "Capacity (hours)"},
+            {"key": "institute", "label": "Institute"}, {
+                "key": "lab_rooms", "label": "Lab rooms"},
+            {"key": "demand_hours", "label": "Demand (hours)"}, {
+                "key": "supply_hours", "label": "Capacity (hours)"},
             {"key": "rooms_needed", "label": "Rooms needed"}],
         "offenders": lab_offenders,
         "offenders_total": len(lab_offenders),
@@ -340,14 +371,18 @@ def evaluate(institute_id=None, program_id=None):
                              f"{len(lab_offenders)} institute(s).")
 
     # lecture rooms — how much lecture can be face-to-face vs how much is FORCED online
-    tot_lec_dem = sum(lec_demand_by_branch.values())              # demand at the 70% f2f target
+    # demand at the 70% f2f target
+    tot_lec_dem = sum(lec_demand_by_branch.values())
     lec_full = tot_lec_dem / F2F_FRACTION if F2F_FRACTION else tot_lec_dem   # if 100% f2f
     tot_lec_sup = sum(lec_rooms_by_branch.values()) * ROOM_WEEK_HOURS
     u4b = _ratio_pct(tot_lec_sup, tot_lec_dem)
     # with every lecture room filled: max % of lecture hours that fit face-to-face
-    max_f2f_pct = 100 if lec_full <= tot_lec_sup else round(100 * tot_lec_sup / max(1, lec_full))
-    required_online_pct = max(0, 100 - max_f2f_pct)              # the rest MUST be online
-    target_online_pct = round((1 - F2F_FRACTION) * 100)         # policy target (~30%)
+    max_f2f_pct = 100 if lec_full <= tot_lec_sup else round(
+        100 * tot_lec_sup / max(1, lec_full))
+    # the rest MUST be online
+    required_online_pct = max(0, 100 - max_f2f_pct)
+    # policy target (~30%)
+    target_online_pct = round((1 - F2F_FRACTION) * 100)
     if required_online_pct > 0:
         lec_detail = (f"{tot_lec_sup:.0f} lecture room-hours available for {tot_lec_dem:.0f} needed "
                       f"({u4b}% covered). With every lecture room filled, only {max_f2f_pct}% of "
@@ -395,7 +430,8 @@ def evaluate(institute_id=None, program_id=None):
                 "courses": ", ".join(sorted({r.get("course_code") for r in reps if r.get("course_code")}))[:60],
             })
     overpacked.sort(key=lambda o: -o["hours"])
-    tight = [cid for cid, h in sec_hours.items() if SECTION_WEEK_HOURS >= h > SECTION_WEEK_HOURS * 0.85]
+    tight = [cid for cid, h in sec_hours.items() if SECTION_WEEK_HOURS >=
+             h > SECTION_WEEK_HOURS * 0.85]
     for o in overpacked:
         at_risk.update(sec_idx.get(o["class_id"], []))
     gates.append({
@@ -411,13 +447,15 @@ def evaluate(institute_id=None, program_id=None):
         "prescription": (f"Trim {len(overpacked)} over-packed section(s) (fewer/lighter courses)."
                          if overpacked else None),
         "offender_columns": [
-            {"key": "section", "label": "Section"}, {"key": "program", "label": "Program"},
+            {"key": "section", "label": "Section"}, {
+                "key": "program", "label": "Program"},
             {"key": "hours", "label": "Hours/wk"}, {"key": "courses", "label": "Courses"}],
         "offenders": overpacked,
         "offenders_total": len(overpacked),
     })
     if overpacked:
-        prescriptions.append(f"Trim {len(overpacked)} over-packed section(s) (> {SECTION_WEEK_HOURS}h).")
+        prescriptions.append(
+            f"Trim {len(overpacked)} over-packed section(s) (> {SECTION_WEEK_HOURS}h).")
 
     # -------- overall verdict + estimate -------------------------------------
     statuses = [g["status"] for g in gates]
@@ -427,7 +465,8 @@ def evaluate(institute_id=None, program_id=None):
         verdict = "READY_WITH_GAPS"
     else:
         verdict = "READY"
-    schedulable_pct = round(100 * (total_sections - len(at_risk)) / max(1, total_sections))
+    schedulable_pct = round(
+        100 * (total_sections - len(at_risk)) / max(1, total_sections))
 
     # -------- structured recommendations (what to set up, grouped) -----------
     recommendations = []
@@ -436,7 +475,7 @@ def evaluate(institute_id=None, program_id=None):
             "key": "register_expertise", "icon": "expertise", "priority": "high",
             "title": "Register faculty expertise (or hire)",
             "summary": f"{len(uncovered_rows)} course(s) — {uncovered_sections} section(s) — "
-                       f"have no qualified faculty.",
+            f"have no qualified faculty.",
             "impact": f"Unlocks up to {uncovered_sections} sections.",
             "items": [{"label": r["course_code"],
                        "sub": f'{r["sections"]} sec · {r["title"]}'} for r in uncovered_rows],
@@ -446,9 +485,11 @@ def evaluate(institute_id=None, program_id=None):
         bits = []
         if demand_units > supply_units:
             need = demand_units - supply_units
-            bits.append(f"~{max(1, round(need / max(1, avg_cap)))} more faculty (+{need:.0f} units)")
+            bits.append(
+                f"~{max(1, round(need / max(1, avg_cap)))} more faculty (+{need:.0f} units)")
         if short_pools:
-            bits.append(f"more experts for {len(short_pools)} over-subscribed course(s)")
+            bits.append(
+                f"more experts for {len(short_pools)} over-subscribed course(s)")
         recommendations.append({
             "key": "add_faculty", "icon": "faculty",
             "priority": "high" if demand_units > supply_units else "medium",
@@ -457,7 +498,7 @@ def evaluate(institute_id=None, program_id=None):
             "impact": f"Relieves the specialist squeeze on {len(short_pools)} course pool(s).",
             "items": [{"label": p["course_code"],
                        "sub": f'need +{max(0, round(p["demand_units"] - p["their_total_cap"]))} units · '
-                              f'now: {p["faculty"]}'} for p in short_pools],
+                       f'now: {p["faculty"]}'} for p in short_pools],
             "items_total": len(short_pools),
         })
     if lab_offenders:
@@ -535,7 +576,7 @@ def _print_console(rep):
           f"(cap {t['faculty_total_capacity_units']} units) | Rooms: {t['rooms']}")
     print("-" * 74)
     for g in rep["gates"]:
-        print(f" [{icon.get('READY') if g['status']=='PASS' else g['status']:<4}] "
+        print(f" [{icon.get('READY') if g['status'] == 'PASS' else g['status']:<4}] "
               f"{g['label']:<28} {g['utilization_pct']:>4}%  {g['detail'][:90]}")
     print("-" * 74)
     print(" TO REACH 100%:")

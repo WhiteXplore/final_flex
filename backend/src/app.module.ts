@@ -25,6 +25,7 @@ import { CurriculumCoursesModule } from './curriculum_courses/curriculum_courses
 import { DepartmentsModule } from './departments/departments.module';
 import { GenerationSettingsModule } from './generation_settings/generation_settings.module';
 import { FinalGeneratedSpecialScheduledModule } from './final_generated_special_scheduled/final_generated_special_scheduled.module';
+import { UnscheduledMeetingsSpecialModule } from './unscheduled_meetings_special/unscheduled_meetings_special.module';
 
 @Module({
   imports: [
@@ -69,6 +70,7 @@ import { FinalGeneratedSpecialScheduledModule } from './final_generated_special_
     DepartmentsModule,
     GenerationSettingsModule,
     FinalGeneratedSpecialScheduledModule,
+    UnscheduledMeetingsSpecialModule,
   ],
 })
 export class AppModule {}

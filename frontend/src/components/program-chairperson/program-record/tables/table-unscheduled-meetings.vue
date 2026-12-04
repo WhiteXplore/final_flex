@@ -253,7 +253,12 @@
             <td class="px-4 py-3 text-xs text-center text-red-600 max-w-xs">
               {{ item.faculty_name === "Unassigned" ? "-" : item.faculty_name }}
             </td>
-            <td class="px-4 py-3 text-xs text-red-600 max-w-xs">
+            <td
+              v-if="
+                !['ADMIN', 'Admin'].includes(String(user.role || '').trim())
+              "
+              class="px-4 py-3 text-xs text-red-600 max-w-xs"
+            >
               <button @click="assignMeeting(item)" class="btn-save">
                 Assign
               </button>

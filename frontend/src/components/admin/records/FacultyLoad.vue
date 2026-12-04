@@ -33,16 +33,14 @@
 
         <!-- GROUP SUB TABS -->
         <div v-else key="group-tabs" class="flex items-center gap-1">
-          <!-- Back Button -->
           <button
             @click="goBack"
-            class="px-4 py-2 rounded-t-lg text-sm bg-gray-200 text-gray-600 hover:bg-gray-300 transition-colors duration-200 inline-flex items-center gap-1"
+            class="px-4 py-2 rounded-t-lg text-sm text-white bg-blue-600 hover:bg-blue-700 transition-colors duration-200 inline-flex items-center gap-1"
           >
             <icon name="arrow-left" size="xs" />
             Back
           </button>
 
-          <!-- Sub Tabs -->
           <button
             v-for="tab in currentTabs"
             :key="tab.value"
@@ -62,31 +60,29 @@
 
     <!-- Content Card -->
     <div class="bg-white">
-      <!-- PLEASE SELECT NOTICE -->
       <Transition name="notice-fade" mode="out-in">
+        <!-- PLEASE SELECT NOTICE -->
         <div
           v-if="!isInsideGroup"
           key="select-notice"
-          class="flex flex-col items-center py-14 px-4 text-center h-screen border-2 border-dashed border-defaultGreen/20 h-screen rounded-xl mt-2"
+          class="flex flex-col items-center py-14 px-4 text-center border-2 border-dashed border-defaultGreen/20 min-h-screen rounded-xl mt-2"
         >
-          <!-- Icon -->
           <div
             class="flex items-center justify-center w-14 h-14 rounded-2xl bg-green-50 mb-4 mt-24"
           >
             <icon name="book-open" size="2xl" class="text-defaultGreen" />
           </div>
 
-          <!-- Message -->
           <h3 class="text-sm font-semibold text-gray-700">
             Please Select a Folder
           </h3>
 
           <p class="text-xs text-gray-400 mt-1 max-w-sm leading-relaxed">
-            Select Undergraduate or Graduate above to view the corresponding
-            faculty loading records and scheduling information.
+            Select Undergraduate, Graduate, or Special Programs above to view
+            the corresponding faculty loading records and scheduling
+            information.
           </p>
 
-          <!-- Instruction -->
           <div
             class="flex items-center gap-2 mt-4 px-3 py-2 rounded-lg bg-green-50 text-defaultGreen"
           >
@@ -98,7 +94,7 @@
 
         <!-- SELECTED GROUP CONTENT -->
         <div v-else key="selected-content">
-          <!-- UNDERGRADUATE CONTENT -->
+          <!-- UNDERGRADUATE -->
           <template v-if="activeGroup === 'undergraduate'">
             <tableFacultyLoading
               v-if="activeTab === 'undergraduate-scheduled'"
@@ -117,17 +113,29 @@
             />
 
             <tableTestSearch v-else-if="activeTab === 'undergraduate-search'" />
-
-            <!-- Add other undergraduate components here -->
           </template>
-
-          <!-- GRADUATE CONTENT -->
+          <!-- GRADUATE -->
           <template v-else-if="activeGroup === 'graduate'">
             <tableGraduateScheduled v-if="activeTab === 'graduate-scheduled'" />
 
-            <tableGraduateUnscheduled
+            <tableGraduateUnscheduledSpecial
               v-else-if="activeTab === 'graduate-unscheduled'"
+              :institute-id="iadsInstituteId"
+              filter-mode="iads"
             />
+          </template>
+
+          <!-- SPECIAL PROGRAMS (SPA) -->
+          <template v-else-if="activeGroup === 'spa'">
+            <tableGraduateUnscheduledSpecial
+              v-if="activeTab === 'spa-unscheduled'"
+              :institute-id="null"
+              filter-mode="non-iads"
+            />
+            <tableGraduateScheduledDNLI
+              v-else-if="activeTab === 'spa-scheduled'"
+            />
+            <!-- Add SPA scheduled component here when available -->
           </template>
         </div>
       </Transition>
@@ -138,14 +146,17 @@
 <script>
 import tableFacultyLoading from "./tables/table-faculty-loading.vue";
 import icon from "@/assets/icon.vue";
+
 import tableUnscheduledMeetings from "@/components/program-chairperson/program-record/tables/table-unscheduled-meetings.vue";
 import tableScheduledByRoom from "./tables/table-schedule-by-room.vue";
 import tableAvailableRooms from "./tables/table-available-rooms.vue";
 import tableTestSearch from "./tables/table-test-search.vue";
 import tableGraduateScheduled from "@/components/admin/records/tables/table-graduate-scheduled.vue";
-// Import Graduate components when available
-// import tableGraduateLoading from "./tables/table-graduate-loading.vue";
-// import tableGraduateUnscheduled from "./tables/table-graduate-unscheduled.vue";
+import tableGraduateScheduledDNLI from "@/components/admin/records/tables/table-graduate-scheduled-dnli.vue";
+
+import tableGraduateUnscheduledSpecial from "@/components/program-chairperson/program-record/tables/table-unscheduled-meetings-special_iads.vue";
+
+import { useFetchDataStore } from "@/store/fetch-data-store.js";
 
 export default {
   name: "FacultyLoadingPage",
@@ -157,83 +168,43 @@ export default {
     tableAvailableRooms,
     tableTestSearch,
     tableGraduateScheduled,
+    tableGraduateUnscheduledSpecial,
+    tableGraduateScheduledDNLI,
+
     icon,
-    // Graduate components
-    // tableGraduateLoading,
-    // tableGraduateUnscheduled,
   },
 
   data() {
     return {
-      // Default active group
+      fetchDataStore: useFetchDataStore(),
+
       activeGroup: "undergraduate",
-
-      // No sub-tab selected initially
       activeTab: null,
-
-      // Initially show main folders
       isInsideGroup: false,
 
-      // Main folders
       tabGroups: [
-        {
-          label: "Undergraduate",
-          value: "undergraduate",
-        },
-        {
-          label: "Graduate",
-          value: "graduate",
-        },
-        {
-          label: "Special Programs",
-          value: "spa",
-        },
+        { label: "Undergraduate", value: "undergraduate" },
+        { label: "Graduate", value: "graduate" },
+        { label: "Special Programs", value: "spa" },
       ],
 
-      // Sub tabs per group
       tabs: {
         undergraduate: [
-          {
-            label: "Scheduled",
-            value: "undergraduate-scheduled",
-          },
-          {
-            label: "Unscheduled",
-            value: "undergraduate-unscheduled",
-          },
-          {
-            label: "Scheduled by Rooms",
-            value: "undergraduate-rooms",
-          },
-          {
-            label: "Room Status",
-            value: "undergraduate-room-status",
-          },
-          {
-            label: "Table Search",
-            value: "undergraduate-search",
-          },
+          { label: "Scheduled", value: "undergraduate-scheduled" },
+          { label: "Unscheduled", value: "undergraduate-unscheduled" },
+          { label: "Scheduled by Rooms", value: "undergraduate-rooms" },
+          { label: "Room Status", value: "undergraduate-room-status" },
+          { label: "Table Search", value: "undergraduate-search" },
         ],
 
         graduate: [
-          {
-            label: "Scheduled",
-            value: "graduate-scheduled",
-          },
-          {
-            label: "Unscheduled",
-            value: "graduate-unscheduled",
-          },
+          { label: "Scheduled", value: "graduate-scheduled" },
+          { label: "Unscheduled", value: "graduate-unscheduled" },
         ],
+
         spa: [
-          {
-            label: "Scheduled",
-            value: "spa-scheduled",
-          },
-          {
-            label: "Unscheduled",
-            value: "spa-unscheduled",
-          },
+          { label: "Scheduled", value: "spa-scheduled" },
+          { label: "Unscheduled", value: "spa-unscheduled" },
         ],
       },
     };
@@ -243,17 +214,48 @@ export default {
     currentTabs() {
       return this.tabs[this.activeGroup] || [];
     },
+
+    programs() {
+      return this.fetchDataStore.programs || [];
+    },
+
+    iadsInstituteId() {
+      const programs = this.fetchDataStore.programs || [];
+
+      const iadsProgram = programs.find((program) => {
+        const instituteCode = String(
+          program.institute?.institute_code ?? program.institute_code ?? "",
+        )
+          .trim()
+          .toUpperCase();
+
+        return instituteCode === "IADS";
+      });
+
+      return (
+        iadsProgram?.institute_id ??
+        iadsProgram?.institute?.institute_id ??
+        iadsProgram?.institute?.id ??
+        null
+      );
+    },
+  },
+
+  async created() {
+    if (!this.fetchDataStore.programs?.length) {
+      await this.fetchDataStore.fetchPrograms();
+    }
+
+    console.log("IADS Institute ID:", this.iadsInstituteId);
   },
 
   methods: {
-    // Open selected folder
     selectGroup(group) {
       this.activeGroup = group;
-      this.activeTab = this.tabs[group][0].value;
+      this.activeTab = this.tabs[group]?.[0]?.value ?? null;
       this.isInsideGroup = true;
     },
 
-    // Return to main folders
     goBack() {
       this.isInsideGroup = false;
       this.activeTab = null;
@@ -263,7 +265,6 @@ export default {
 </script>
 
 <style scoped>
-/* Tab navigation animation */
 .tabs-slide-enter-active,
 .tabs-slide-leave-active {
   transition: all 0.2s ease;
@@ -279,7 +280,6 @@ export default {
   transform: translateX(-12px);
 }
 
-/* Notice animation */
 .notice-fade-enter-active,
 .notice-fade-leave-active {
   transition: all 0.25s ease;
