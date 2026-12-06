@@ -331,9 +331,12 @@
       <div class="flex items-center justify-between border-b px-6 py-4">
         <div>
           <h2 class="text-lg font-bold text-gray-800">Select Faculty</h2>
-
           <p class="mt-1 text-sm text-gray-500">
-            Multiple possible faculty were found for this unscheduled meeting.
+            {{
+              possibleFacultyCandidates.some((f) => f.isFallback)
+                ? "No possible faculty found. Showing faculty under your institute and program."
+                : "Select a qualified faculty member for this unscheduled meeting."
+            }}
           </p>
         </div>
 
@@ -376,58 +379,132 @@
       </div>
 
       <!-- Faculty List -->
-      <div class="max-h-[55vh] overflow-y-auto p-6">
+      <div class="max-h-[55vh] overflow-y-auto bg-gray-50/50 p-5">
         <div
           v-for="candidate in possibleFacultyCandidates"
           :key="candidate.faculty_id"
-          class="mb-3 flex items-center justify-between rounded-xl border border-gray-200 bg-white p-4 transition hover:border-defaultGreen hover:bg-green-50"
+          class="group mb-3 flex items-center justify-between gap-4 rounded-xl border border-gray-200/80 bg-white p-4 transition-all duration-200 hover:border-gray-300 hover:shadow-sm"
         >
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h3 class="font-semibold text-gray-800">
+          <!-- Faculty Information -->
+          <div class="min-w-0 flex-1">
+            <!-- Name and Status -->
+            <div class="flex flex-wrap items-center gap-2">
+              <h3
+                class="truncate text-sm font-semibold tracking-tight text-gray-800"
+              >
                 {{ candidate.full_name }}
               </h3>
 
-              <!-- Priority badge -->
               <span
                 v-if="candidate.isProgramChairMatch"
-                class="rounded-full bg-green-100 px-2 py-1 text-[10px] font-bold text-green-700"
+                class="inline-flex items-center rounded-md bg-emerald-50 px-2 py-1 text-[10px] font-semibold tracking-wide text-emerald-700"
               >
-                YOUR INSTITUTE / PROGRAM
+                YOUR PROGRAM
+              </span>
+
+              <span
+                v-if="candidate.isFull"
+                class="inline-flex items-center gap-1 rounded-md bg-red-50 px-2 py-1 text-[10px] font-semibold tracking-wide text-red-600"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
+                FULL
               </span>
             </div>
 
+            <!-- Institute and Program -->
             <div
-              class="mt-2 grid grid-cols-1 gap-1 text-sm text-gray-500 md:grid-cols-2"
+              class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500"
             >
-              <div>
-                <span class="font-medium text-gray-600"> Institute: </span>
-
-                {{ candidate.institute_name || "-" }}
+              <div class="flex items-center gap-1.5">
+                <span class="font-medium text-gray-400">Institute</span>
+                <span class="font-medium text-gray-700">
+                  {{ candidate.institute_name || "-" }}
+                </span>
               </div>
 
-              <div>
-                <span class="font-medium text-gray-600"> Program: </span>
+              <span class="hidden text-gray-300 sm:inline">|</span>
 
-                {{ candidate.program_name || "-" }}
+              <div class="flex items-center gap-1.5">
+                <span class="font-medium text-gray-400">Program</span>
+                <span class="font-medium text-gray-700">
+                  {{ candidate.program_name || "-" }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Subject Load -->
+            <div class="mt-3 flex items-center gap-3">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs text-gray-500">Subjects handled</span>
+                <span
+                  class="text-xs font-semibold tabular-nums"
+                  :class="candidate.isFull ? 'text-red-600' : 'text-gray-800'"
+                >
+                  {{ candidate.subjectCount }} / 4
+                </span>
+              </div>
+
+              <!-- Progress -->
+              <div class="h-1.5 w-20 overflow-hidden rounded-full bg-gray-100">
+                <div
+                  class="h-full rounded-full transition-all duration-300"
+                  :class="candidate.isFull ? 'bg-red-500' : 'bg-emerald-500'"
+                  :style="{
+                    width: `${Math.min(
+                      (candidate.subjectCount / 4) * 100,
+                      100,
+                    )}%`,
+                  }"
+                ></div>
               </div>
             </div>
           </div>
 
+          <!-- Assign Button -->
           <button
             type="button"
+            :disabled="candidate.isFull"
             @click="selectFacultyCandidate(candidate)"
-            class="ml-4 shrink-0 rounded-lg bg-defaultGreen px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+            class="inline-flex h-9 min-w-[88px] shrink-0 items-center justify-center rounded-lg px-4 text-xs font-semibold transition-all duration-200"
+            :class="
+              candidate.isFull
+                ? 'cursor-not-allowed border border-gray-200 bg-gray-100 text-gray-400'
+                : 'bg-defaultGreen text-white shadow-sm hover:brightness-95 active:scale-[0.98]'
+            "
           >
-            Assign
+            {{ candidate.isFull ? "Full" : "Assign" }}
           </button>
         </div>
 
+        <!-- Empty State -->
         <div
           v-if="possibleFacultyCandidates.length === 0"
-          class="py-10 text-center text-gray-400"
+          class="flex flex-col items-center justify-center py-14 text-center"
         >
-          No matching faculty found.
+          <div
+            class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-gray-100"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 text-gray-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m12-13a4 4 0 11-8 0 4 4 0 018 0zm4 13v-2a4 4 0 00-3-3.87M18 4.13a4 4 0 010 7.75"
+              />
+            </svg>
+          </div>
+
+          <p class="text-sm font-semibold text-gray-700">No faculty found</p>
+
+          <p class="mt-1 text-xs text-gray-400">
+            There are currently no available faculty candidates.
+          </p>
         </div>
       </div>
 
@@ -635,6 +712,105 @@ export default {
   },
 
   methods: {
+    getFacultySubjectCount(facultyId, item) {
+      if (!facultyId || !item) return 0;
+
+      const schedules = (this.finalSchedules || []).filter((schedule) => {
+        return (
+          Number(schedule.faculty_id) === Number(facultyId) &&
+          String(schedule.school_year || "").trim() ===
+            String(item.school_year || "").trim() &&
+          Number(schedule.semester) === Number(item.semester)
+        );
+      });
+
+      const uniqueSubjects = new Set(
+        schedules
+          .map((schedule) => {
+            return schedule.course_id ?? schedule.course_code;
+          })
+          .filter((value) => value != null && value !== ""),
+      );
+
+      return uniqueSubjects.size;
+    },
+    getLoggedInFacultyCandidates() {
+      const rawUsers = this.store.rawusers || [];
+      const scope = this.getLoggedInProgramChairScope();
+
+      if (!rawUsers.length || scope.programId == null) {
+        return [];
+      }
+
+      const normalize = (value) =>
+        String(value ?? "")
+          .trim()
+          .toLowerCase();
+
+      const getInstituteId = (user) =>
+        user.institute_id ??
+        user.institute?.institute_id ??
+        user.institute?.id ??
+        user.faculty_institute_id ??
+        null;
+
+      const getProgramId = (user) =>
+        user.program_id ??
+        user.program?.program_id ??
+        user.program?.id ??
+        user.faculty_program_id ??
+        null;
+
+      return rawUsers
+        .filter((user) => {
+          const role = normalize(user.role);
+
+          const isFaculty = role === "faculty";
+
+          const sameProgram =
+            Number(getProgramId(user)) === Number(scope.programId);
+
+          const sameInstitute =
+            scope.instituteId == null ||
+            Number(getInstituteId(user)) === Number(scope.instituteId);
+
+          const isActive =
+            user.is_active === undefined ||
+            user.is_active === null ||
+            user.is_active === true ||
+            user.is_active === 1 ||
+            user.is_active === "1";
+
+          return isFaculty && sameProgram && sameInstitute && isActive;
+        })
+        .map((user) => ({
+          faculty_id: user.faculty_id ?? user.user_id ?? user.id,
+          full_name: [
+            user.first_name || user.firstname,
+            user.middle_name || user.middlename,
+            user.last_name || user.lastname,
+            user.suffix,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .replace(/\s+/g, " ")
+            .trim(),
+
+          institute_id: getInstituteId(user),
+          institute_name:
+            user.institute_name || user.institute?.institute_name || "",
+
+          program_id: getProgramId(user),
+          program_name: user.program_name || user.program?.program_name || "",
+          program_code: user.program_code || user.program?.program_code || "",
+
+          isProgramChairMatch: true,
+          isFallback: true,
+          user,
+        }))
+        .filter((candidate) => candidate.faculty_id && candidate.full_name)
+        .sort((a, b) => a.full_name.localeCompare(b.full_name));
+    },
     extractPossibleFaculty(reason) {
       if (reason === null || reason === undefined) {
         return [];
@@ -735,22 +911,13 @@ export default {
     getPossibleFacultyCandidates(item) {
       if (!item) return [];
 
-      const names = this.extractPossibleFaculty(item.reason);
-
-      if (!Array.isArray(names) || !names.length) {
-        console.warn("[ASSIGN] No possible faculty names found:", item.reason);
-
-        return [];
-      }
-
+      const names = this.extractPossibleFaculty(item.reason) || [];
       const rawUsers = this.store.rawusers || [];
-
-      if (!rawUsers.length) {
-        console.warn("[ASSIGN] rawusers is empty.");
-        return [];
-      }
-
       const scope = this.getLoggedInProgramChairScope();
+
+      // =========================================
+      // HELPERS
+      // =========================================
 
       const normalize = (value) =>
         String(value ?? "")
@@ -800,6 +967,126 @@ export default {
       const getProgramCode = (user) =>
         user.program_code ?? user.program?.program_code ?? "";
 
+      const getFacultyId = (user) =>
+        user.faculty_id ?? user.user_id ?? user.id ?? null;
+
+      // =========================================
+      // GET FACULTY SUBJECT COUNT
+      // =========================================
+
+      const getSubjectCount = (facultyId) => {
+        if (!facultyId) return 0;
+
+        const schedules = (this.finalSchedules || []).filter((schedule) => {
+          return (
+            Number(schedule.faculty_id) === Number(facultyId) &&
+            String(schedule.school_year || "").trim() ===
+              String(item.school_year || "").trim() &&
+            Number(schedule.semester) === Number(item.semester)
+          );
+        });
+
+        const uniqueSubjects = new Set(
+          schedules
+            .map((schedule) => schedule.course_id ?? schedule.course_code)
+            .filter((value) => value != null && value !== ""),
+        );
+
+        return uniqueSubjects.size;
+      };
+
+      // =========================================
+      // BUILD FACULTY CANDIDATE
+      // =========================================
+
+      const buildCandidate = (user, fallbackName = "") => {
+        const facultyId = getFacultyId(user);
+
+        if (!facultyId) return null;
+
+        const instituteId = getInstituteId(user);
+        const programId = getProgramId(user);
+
+        const sameInstitute =
+          scope.instituteId != null &&
+          instituteId != null &&
+          Number(scope.instituteId) === Number(instituteId);
+
+        const sameProgram =
+          scope.programId != null &&
+          programId != null &&
+          Number(scope.programId) === Number(programId);
+
+        const subjectCount = getSubjectCount(facultyId);
+
+        return {
+          faculty_id: facultyId,
+          full_name: getFullName(user) || fallbackName,
+
+          institute_id: instituteId,
+          institute_name: getInstituteName(user),
+
+          program_id: programId,
+          program_name: getProgramName(user),
+          program_code: getProgramCode(user),
+
+          subjectCount,
+          isFull: subjectCount >= 4,
+
+          user,
+
+          isProgramChairMatch: sameInstitute && sameProgram,
+          isInstituteMatch: sameInstitute,
+          isProgramMatch: sameProgram,
+        };
+      };
+
+      // =========================================
+      // FALLBACK FACULTY
+      // =========================================
+
+      const getFallbackCandidates = () => {
+        console.log("[ASSIGN] Using logged-in Program Chair faculty fallback.");
+
+        return this.getLoggedInFacultyCandidates()
+          .map((candidate) => {
+            const subjectCount = getSubjectCount(candidate.faculty_id);
+
+            return {
+              ...candidate,
+              subjectCount,
+              isFull: subjectCount >= 4,
+              isFallback: true,
+            };
+          })
+          .sort((a, b) => a.subjectCount - b.subjectCount);
+      };
+
+      // =========================================
+      // CHECK RAW USERS
+      // =========================================
+
+      if (!rawUsers.length) {
+        console.warn("[ASSIGN] rawusers is empty.");
+        return getFallbackCandidates();
+      }
+
+      // =========================================
+      // NO POSSIBLE FACULTY NAMES
+      // =========================================
+
+      if (!Array.isArray(names) || names.length === 0) {
+        console.warn(
+          "[ASSIGN] No possible faculty names found. Using fallback.",
+        );
+
+        return getFallbackCandidates();
+      }
+
+      // =========================================
+      // MATCH POSSIBLE FACULTY NAMES
+      // =========================================
+
       const candidates = [];
 
       names.forEach((name) => {
@@ -808,52 +1095,22 @@ export default {
         if (!searchedName) return;
 
         const matches = rawUsers.filter((user) => {
-          const fullName = normalize(getFullName(user));
-
-          return fullName === searchedName;
+          return normalize(getFullName(user)) === searchedName;
         });
 
         matches.forEach((user) => {
-          const facultyId = user.faculty_id ?? user.user_id ?? user.id ?? null;
+          const candidate = buildCandidate(user, name);
 
-          if (!facultyId) return;
-
-          const instituteId = getInstituteId(user);
-          const programId = getProgramId(user);
-
-          const sameInstitute =
-            scope.instituteId != null &&
-            instituteId != null &&
-            Number(scope.instituteId) === Number(instituteId);
-
-          const sameProgram =
-            scope.programId != null &&
-            programId != null &&
-            Number(scope.programId) === Number(programId);
-
-          candidates.push({
-            faculty_id: facultyId,
-            full_name: getFullName(user) || name,
-
-            institute_id: instituteId,
-            institute_name: getInstituteName(user),
-
-            program_id: programId,
-            program_name: getProgramName(user),
-            program_code: getProgramCode(user),
-
-            user,
-
-            isProgramChairMatch: sameInstitute && sameProgram,
-
-            isInstituteMatch: sameInstitute,
-
-            isProgramMatch: sameProgram,
-          });
+          if (candidate) {
+            candidates.push(candidate);
+          }
         });
       });
 
-      // Remove duplicate faculty
+      // =========================================
+      // REMOVE DUPLICATE FACULTY
+      // =========================================
+
       const uniqueCandidates = candidates.filter(
         (candidate, index, self) =>
           index ===
@@ -862,12 +1119,11 @@ export default {
           ),
       );
 
-      // Priority:
-      // 1. Same Institute + Program
-      // 2. Same Institute
-      // 3. Same Program
-      // 4. Other faculty
-      return uniqueCandidates.sort((a, b) => {
+      // =========================================
+      // PRIORITY SORTING
+      // =========================================
+
+      const sortedCandidates = uniqueCandidates.sort((a, b) => {
         const score = (candidate) => {
           if (candidate.isProgramChairMatch) return 3;
           if (candidate.isInstituteMatch) return 2;
@@ -875,8 +1131,30 @@ export default {
           return 0;
         };
 
-        return score(b) - score(a);
+        // First priority: Program Chair scope
+        const priorityDifference = score(b) - score(a);
+
+        if (priorityDifference !== 0) {
+          return priorityDifference;
+        }
+
+        // Second priority: Faculty with fewer subjects
+        return a.subjectCount - b.subjectCount;
       });
+
+      // =========================================
+      // NO MATCHING FACULTY - USE FALLBACK
+      // =========================================
+
+      if (!sortedCandidates.length) {
+        console.warn(
+          "[ASSIGN] No matching possible faculty found. Using fallback.",
+        );
+
+        return getFallbackCandidates();
+      }
+
+      return sortedCandidates;
     },
     openFacultySelectionModal(item, candidates) {
       this.pendingUnscheduledMeeting = structuredClone(item);
@@ -1595,7 +1873,18 @@ export default {
         );
 
         const candidates = this.getPossibleFacultyCandidates(item);
+        // FALLBACK: Display all faculty under the logged-in Program Chair.
+        const isFallback = candidates.some((candidate) => candidate.isFallback);
 
+        if (isFallback && candidates.length > 0) {
+          console.log(
+            "[ASSIGN] No possible faculty found. Displaying logged-in Program Chair faculty:",
+            candidates,
+          );
+
+          this.openFacultySelectionModal(item, candidates);
+          return;
+        }
         console.log("[ASSIGN] Possible faculty candidates:", candidates);
 
         if (!candidates.length) {

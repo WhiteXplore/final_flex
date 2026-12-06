@@ -1,12 +1,12 @@
 <template>
   <div
-    class="w-[45vw] h-auto bg-white border shadow-xl transition-all duration-300 flex flex-col justify-start rounded-xl overflow-hidden p-0.5"
+    class="w-[45vw] h-auto bg-white border shadow-xl transition-all duration-300 flex flex-col justify-start rounded-xl overflow-hidden p-0.5 "
   >
     <!-- Header -->
     <div
       class="flex items-center justify-between px-2 py-2 text-white bg-defaultGreen rounded-t-lg"
     >
-      <h3 class="header1">Unscheduled Coursessss</h3>
+      <h3 class="header1">Unscheduled Courses</h3>
 
       <input
         v-model="searchQuery"
@@ -18,7 +18,7 @@
     </div>
 
     <!-- Body -->
-    <div class="flex-1 overflow-y-auto">
+    <div class="flex-1 overflow-y-auto z-[10002]">
       <div class="w-full max-h-[90vh] border bg-white overflow-auto">
         <table class="min-w-full text-xs text-gray-700">
           <thead class=" ">
@@ -316,7 +316,7 @@
     </div>
 
     <!-- Existing Assign Modal -->
-    <div v-if="assignModalVisible" class="modal-overlay">
+    <div v-if="assignModalVisible" class="modal-overlay z-[99999]">
       <div class="modal-wrapper">
         <div class="modal-container">
           <div class="modal-header">
@@ -398,7 +398,7 @@
     <!-- Confirm Assign Modal -->
     <div
       v-if="showConfirmAssign"
-      class="fixed inset-0 flex items-center justify-center bg-black/30 z-50"
+      class="fixed inset-0 flex items-center justify-center bg-black/30 z-50 z-[100000]"
     >
       <div class="bg-white rounded-2xl shadow-2xl p-6 w-[420px]">
         <!-- Header -->

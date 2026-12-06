@@ -179,23 +179,29 @@
                     class="relative border p-0 overflow-visible transition-colors"
                     @click.self="clearScheduleSelection"
                     :class="{
-                      'bg-green-100':
-                        isJoined &&
+                      // Red cells show destinations that would create a conflict.
+                      // The live preview takes priority over the precomputed map.
+                      'bg-red-100 border-red-400':
                         draggedRecord &&
-                        getJoinableSchedules(draggedRecord).some(
-                          (j) => j.day === day,
-                        ),
-                      'bg-red-100':
-                        isDragging &&
+                        ((dragConflictMap[
+                          `${instructor}-${day}-${slot.start}`
+                        ] &&
+                          !isDragPreviewCell(instructor, day, slot.start)) ||
+                          isDragPreviewConflictCell(
+                            instructor,
+                            day,
+                            slot.start,
+                          )),
+
+                      // Green cells show the full duration at the current valid drop position.
+                      'bg-emerald-100 border-emerald-400':
                         draggedRecord &&
-                        getConflictsForDrag(
-                          draggedRecord,
-                          instructor,
-                          day,
-                          slot.start,
-                        ).length > 0,
+                        isDragPreviewCell(instructor, day, slot.start) &&
+                        !isDragPreviewConflict(),
                     }"
-                    @dragover.prevent
+                    @dragover.prevent="
+                      onDragOver($event, instructor, day, slot.start)
+                    "
                     @drop="
                       showCompareView &&
                         onDrop($event, instructor, day, slot.start)
@@ -434,8 +440,13 @@
             <!-- 🔍 Schedule Tooltip -->
             <div
               v-if="scheduleTooltipVisible && tooltipItem"
+              ref="scheduleTooltip"
               class="fixed z-[9999] pointer-events-none"
-              :style="{ top: tooltipY + 'px', left: tooltipX + 'px' }"
+              :style="{
+                top: tooltipY + 'px',
+                left: tooltipX + 'px',
+                visibility: tooltipPositionReady ? 'visible' : 'hidden',
+              }"
             >
               <div
                 class="w-[280px] overflow-hidden rounded-xl border border-gray-200 bg-white"
@@ -725,6 +736,7 @@ export default {
   },
   data() {
     return {
+      tooltipPositionReady: false,
       joinGroupCounter: 1,
       user: {},
       isJoined: false,
@@ -780,6 +792,18 @@ export default {
       tooltipX: 0,
       tooltipY: 0,
       draggedRecord: null,
+      allSchedulesForConflict: [],
+      conflictStatusById: {},
+      lastDragCellKey: null,
+      dragFramePending: false,
+      pendingDragTarget: null,
+      dragPreview: {
+        instructor: null,
+        day: null,
+        start: null,
+      },
+      dragConflictMap: {},
+      conflictPreview: [],
       selectedSchedule: null,
       conflictRecords: [],
       visibleCardCount: 6,
@@ -1094,11 +1118,44 @@ export default {
   },
 
   methods: {
+    refreshCardsAfterDrop() {
+      // 1. Rebuild faculty grouping from the latest schedules
+      this.groupedSchedule = this.groupByInstructor(this.finalSchedules);
+
+      // 2. Preserve the current comparison view
+      if (this.showCompareView) {
+        this.refreshCompareView();
+      } else {
+        this.filteredGroupedSchedule = {
+          ...this.groupedSchedule,
+        };
+      }
+
+      // 3. Rebuild conflict and rendering indexes
+      this.buildScheduleIndex();
+
+      // 4. Rebuild join index
+      this.buildJoinIndex();
+
+      // 5. Clear stale drag and tooltip states
+      this.clearDragState();
+
+      this.scheduleTooltipVisible = false;
+      this.tooltipItem = null;
+    },
     clearDragState() {
       this.isDragging = false;
       this.draggedRecord = null;
       this.dragRecords = [];
+      this.dragPreview = {
+        instructor: null,
+        day: null,
+        start: null,
+      };
+      this.dragConflictMap = {};
       this.conflictPreview = [];
+      this.lastDragCellKey = null;
+      this.pendingDragTarget = null;
 
       this.scheduleTooltipVisible = false;
       this.tooltipItem = null;
@@ -1117,6 +1174,13 @@ export default {
       this.selectedDragGroup = [];
       this.dragRecords = [];
       this.draggedRecord = null;
+      this.dragPreview = {
+        instructor: null,
+        day: null,
+        start: null,
+      };
+      this.dragConflictMap = {};
+      this.conflictPreview = [];
       this.dragGroupMode = false;
 
       this.clickCount = 0;
@@ -1620,8 +1684,15 @@ export default {
       let conflicts = [];
 
       dragRecords.forEach((schedule) => {
+        const targetFaculty =
+          (this.groupedSchedule[targetInstructor] || [])[0] ||
+          (this.finalSchedules || []).find(
+            (item) => item.faculty_name === targetInstructor,
+          );
+
         const preview = {
           ...schedule,
+          faculty_id: targetFaculty?.faculty_id ?? schedule.faculty_id,
           faculty_name: targetInstructor,
           day: targetDay,
           start_hour: Number(targetStartHour),
@@ -1632,36 +1703,72 @@ export default {
 
       return conflicts;
     },
-    showScheduleTooltip(event, item) {
-      const tooltipWidth = 260;
-      const tooltipHeight = 160;
+    async showScheduleTooltip(event, item) {
+      if (!event || !item) return;
 
-      const padding = 20;
+      this.tooltipPositionReady = false;
+      this.tooltipItem = item;
+      this.scheduleTooltipVisible = true;
 
-      let x = event.clientX + 15;
-      let y = event.clientY + 15;
+      await this.$nextTick();
+
+      // Handle Vue refs inside v-for
+      const tooltipRef = this.$refs.scheduleTooltip;
+
+      const tooltip = Array.isArray(tooltipRef)
+        ? tooltipRef.find((el) => el instanceof HTMLElement)
+        : tooltipRef;
+
+      if (!tooltip || typeof tooltip.getBoundingClientRect !== "function") {
+        return;
+      }
+
+      const rect = tooltip.getBoundingClientRect();
 
       const screenWidth = window.innerWidth;
       const screenHeight = window.innerHeight;
 
-      // Prevent overflow on right side
-      if (x + tooltipWidth + padding > screenWidth) {
-        x = event.clientX - tooltipWidth - 15;
+      const padding = 12;
+      const gap = 12;
+
+      const mouseX = event.clientX;
+      const mouseY = event.clientY;
+
+      const tooltipWidth = rect.width;
+      const tooltipHeight = rect.height;
+
+      // Horizontal positioning
+      let x = mouseX + 15;
+
+      if (x + tooltipWidth > screenWidth - padding) {
+        x = mouseX - tooltipWidth - 15;
       }
 
-      // Prevent overflow bottom
-      if (y + tooltipHeight + padding > screenHeight) {
-        y = event.clientY - tooltipHeight - 15;
+      x = Math.max(padding, Math.min(x, screenWidth - tooltipWidth - padding));
+
+      // Vertical positioning
+      let y = mouseY + gap;
+
+      // Display above if insufficient space below
+      if (y + tooltipHeight > screenHeight - padding) {
+        y = mouseY - tooltipHeight - gap;
       }
+
+      // Keep tooltip inside viewport
+      y = Math.max(
+        padding,
+        Math.min(y, screenHeight - tooltipHeight - padding),
+      );
 
       this.tooltipX = x;
       this.tooltipY = y;
-      this.tooltipItem = item;
-      this.scheduleTooltipVisible = true;
+
+      this.tooltipPositionReady = true;
     },
 
     hideScheduleTooltip() {
       this.scheduleTooltipVisible = false;
+      this.tooltipPositionReady = false;
       this.tooltipItem = null;
     },
     getConflictingRecords(record) {
@@ -1670,9 +1777,12 @@ export default {
       const recordStart = Number(record.start_hour);
       const recordEnd = recordStart + Number(record.duration);
 
-      const sourceSchedules = this.allSchedulesForConflict?.length
-        ? this.allSchedulesForConflict
-        : this.finalSchedules;
+      const sourceSchedules =
+        this.scheduleIndex.byDay?.[record.day] ||
+        (this.allSchedulesForConflict?.length
+          ? this.allSchedulesForConflict
+          : this.finalSchedules || []
+        ).filter((r) => r?.day === record.day);
 
       return sourceSchedules
         .filter((r) => {
@@ -1793,15 +1903,17 @@ export default {
         });
     },
     hasRoomConflict(record) {
-      const conflicts = this.getConflictingRecords(record);
+      if (!record) return false;
 
-      return conflicts.some(
-        (c) =>
-          c.reason.includes("Faculty") ||
-          c.reason.includes("Room") ||
-          c.reason.includes("Class") ||
-          c.reason.includes("Online"),
-      );
+      const cacheKey = record.id != null ? String(record.id) : null;
+      if (
+        cacheKey != null &&
+        Object.prototype.hasOwnProperty.call(this.conflictStatusById, cacheKey)
+      ) {
+        return this.conflictStatusById[cacheKey];
+      }
+
+      return this.getConflictingRecords(record).length > 0;
     },
     openConflictModal(schedule) {
       this.selectedSchedule = schedule;
@@ -1891,15 +2003,94 @@ export default {
       this.editInstructorData = {};
     },
 
+    isDragPreviewCell(instructor, day, slotStart) {
+      if (
+        !this.draggedRecord ||
+        this.dragPreview.start === null ||
+        this.dragPreview.start === undefined
+      ) {
+        return false;
+      }
+
+      const start = Number(this.dragPreview.start);
+      const end = start + Number(this.draggedRecord.duration || 0);
+      const cellStart = Number(slotStart);
+
+      return (
+        this.dragPreview.instructor === instructor &&
+        this.dragPreview.day === day &&
+        cellStart >= start &&
+        cellStart < end
+      );
+    },
+
+    isDragPreviewConflict() {
+      return (
+        !!this.draggedRecord &&
+        Array.isArray(this.conflictPreview) &&
+        this.conflictPreview.length > 0
+      );
+    },
+
+    isDragPreviewConflictCell(instructor, day, slotStart) {
+      if (
+        !this.isDragPreviewCell(instructor, day, slotStart) ||
+        !Array.isArray(this.conflictPreview) ||
+        !this.conflictPreview.length
+      ) {
+        return false;
+      }
+
+      const previewStart = Number(this.dragPreview.start);
+      const previewEnd =
+        previewStart + Number(this.draggedRecord?.duration || 0);
+      const cellStart = Number(slotStart);
+      const cellEnd = cellStart + 0.5;
+
+      return this.conflictPreview.some((conflict) => {
+        const conflictStart = Number(conflict.start_hour);
+        const conflictEnd = conflictStart + Number(conflict.duration || 0);
+        const overlapStart = Math.max(previewStart, conflictStart);
+        const overlapEnd = Math.min(previewEnd, conflictEnd);
+
+        return (
+          overlapStart < overlapEnd &&
+          Math.max(cellStart, overlapStart) < Math.min(cellEnd, overlapEnd)
+        );
+      });
+    },
+
     onDragOver(event, instructor, day, slotStart) {
+      event.preventDefault();
       if (!this.draggedRecord) return;
 
+      const start = Number(slotStart);
+      const cellKey = `${instructor}|${day}|${start}`;
+
+      // Browser fires dragover many times while the pointer stays in one cell.
+      if (this.lastDragCellKey === cellKey) return;
+      this.lastDragCellKey = cellKey;
+
+      this.dragPreview = { instructor, day, start };
+      this.pendingDragTarget = { instructor, day, start };
+
+      // Coalesce rapid dragover events into one conflict calculation per frame.
+      if (this.dragFramePending) return;
+      this.dragFramePending = true;
+
       requestAnimationFrame(() => {
+        this.dragFramePending = false;
+
+        const target = this.pendingDragTarget;
+        this.pendingDragTarget = null;
+
+        if (!this.draggedRecord || !target) return;
+
         this.conflictPreview = this.getConflictsForDrag(
           this.draggedRecord,
-          instructor,
-          day,
-          slotStart,
+          target.instructor,
+          target.day,
+          target.start,
         );
       });
     },
@@ -1929,6 +2120,76 @@ export default {
       }
 
       this.draggedRecord = record;
+      this.dragPreview = {
+        instructor: null,
+        day: null,
+        start: null,
+      };
+      this.conflictPreview = [];
+      this.lastDragCellKey = null;
+      this.pendingDragTarget = null;
+
+      // Precompute red destination cells only for the faculty currently displayed
+      // in Compare mode. Conflict lookup is already indexed by day.
+      const nextConflictMap = {};
+      const facultyNames = Object.keys(this.filteredGroupedSchedule || {});
+      const draggedRecords = this.dragRecords.length
+        ? this.dragRecords
+        : [record];
+
+      facultyNames.forEach((faculty) => {
+        this.days.forEach((day) => {
+          this.timeSlots.forEach((slot) => {
+            const candidateStart = Number(slot.start);
+
+            draggedRecords.forEach((schedule) => {
+              const candidateEnd =
+                candidateStart + Number(schedule.duration || 0);
+              const targetFaculty =
+                (this.groupedSchedule[faculty] || [])[0] ||
+                (this.finalSchedules || []).find(
+                  (item) => item.faculty_name === faculty,
+                );
+
+              const preview = {
+                ...schedule,
+                faculty_id: targetFaculty?.faculty_id ?? schedule.faculty_id,
+                faculty_name: faculty,
+                day,
+                start_hour: candidateStart,
+              };
+
+              const conflicts = this.getConflictingRecords(preview);
+
+              conflicts.forEach((conflict) => {
+                const conflictStart = Number(conflict.start_hour);
+                const conflictEnd =
+                  conflictStart + Number(conflict.duration || 0);
+                const overlapStart = Math.max(candidateStart, conflictStart);
+                const overlapEnd = Math.min(candidateEnd, conflictEnd);
+
+                if (overlapStart >= overlapEnd) return;
+
+                this.timeSlots.forEach((conflictSlot) => {
+                  const cellStart = Number(conflictSlot.start);
+                  const cellEnd = Number(conflictSlot.end);
+
+                  if (
+                    Math.max(cellStart, overlapStart) <
+                    Math.min(cellEnd, overlapEnd)
+                  ) {
+                    nextConflictMap[
+                      `${faculty}-${day}-${conflictSlot.start}`
+                    ] = true;
+                  }
+                });
+              });
+            });
+          });
+        });
+      });
+
+      this.dragConflictMap = nextConflictMap;
 
       this.scheduleTooltipVisible = false;
       this.tooltipItem = null;
@@ -2070,9 +2331,24 @@ export default {
           ),
         );
 
+        // Keep the global conflict source synchronized with the moved schedules.
+        recordsToMove.forEach((moved) => {
+          const globalRecord = this.allSchedulesForConflict.find(
+            (schedule) => String(schedule.id) === String(moved.id),
+          );
+          if (globalRecord) {
+            globalRecord.faculty_id = targetFaculty.faculty_id;
+            globalRecord.faculty_name = targetInstructor;
+            globalRecord.day = targetDay;
+            globalRecord.start_hour = Number(targetStartHour);
+          }
+        });
+
         // update actual schedule in finalSchedules
         recordsToMove.forEach((moved) => {
-          const realRecord = this.finalSchedules.find((s) => s.id === moved.id);
+          const realRecord = this.finalSchedules.find(
+            (s) => String(s.id) === String(moved.id),
+          );
 
           if (realRecord) {
             realRecord.faculty_id = targetFaculty.faculty_id;
@@ -2081,9 +2357,8 @@ export default {
             realRecord.start_hour = Number(targetStartHour);
           }
         });
-
-        this.rebuildAllIndexes();
-        this.refreshCompareView();
+        // Refresh faculty cards and conflict states after successful drop
+        this.refreshCardsAfterDrop();
 
         toast.success("Schedule moved successfully");
       } catch (err) {
@@ -2175,27 +2450,31 @@ export default {
       this.currentPage = 1;
     },
     getScheduleForCell(slot, day, instructor) {
-      const schedules = this.filteredGroupedSchedule[instructor] || [];
+      // Only inspect schedules for this instructor and day.
+      // This avoids scanning the instructor's full schedule for every calendar cell.
+      const schedules =
+        this.scheduleIndex.byInstructorDay?.[instructor]?.[day] ||
+        (this.filteredGroupedSchedule[instructor] || []).filter(
+          (item) => item.day === day,
+        );
       const renderedGroups = new Set();
+      const visible = [];
 
-      return schedules.filter((item) => {
-        if (item.day !== day) return false;
-
+      for (const item of schedules) {
         const start = this.normalizeHour(item.start_hour);
         const end = start + Number(item.duration);
-        const overlaps = end > slot.start && start < slot.end;
-        if (!overlaps) return false;
+        if (!(end > slot.start && start < slot.end)) continue;
 
-        // 🔥 If joined → render only first occurrence
+        // If joined, render only the first occurrence in the cell.
         if (item.is_joined && item.join_group_id) {
-          if (renderedGroups.has(item.join_group_id)) {
-            return false;
-          }
+          if (renderedGroups.has(item.join_group_id)) continue;
           renderedGroups.add(item.join_group_id);
         }
 
-        return true;
-      });
+        visible.push(item);
+      }
+
+      return visible;
     },
     getTypeColor(room_type) {
       if (!room_type) return "bg-green-100 border-green-400";
@@ -2236,31 +2515,61 @@ export default {
         byFaculty: {},
         byRoom: {},
         byClass: {},
+        byInstructorDay: {},
       };
 
-      this.finalSchedules.forEach((r) => {
-        // Index by Day
+      // Conflict checks must include every schedule in the active school year/semester,
+      // not only the currently visible faculty cards.
+      const conflictSchedules = this.allSchedulesForConflict?.length
+        ? this.allSchedulesForConflict
+        : this.finalSchedules || [];
+
+      conflictSchedules.forEach((r) => {
+        if (!r) return;
+
         if (!index.byDay[r.day]) index.byDay[r.day] = [];
         index.byDay[r.day].push(r);
 
-        // Index by Faculty
-        if (!index.byFaculty[r.faculty_id]) index.byFaculty[r.faculty_id] = [];
-        index.byFaculty[r.faculty_id].push(r);
+        const facultyKey = r.faculty_id ?? r.faculty_name;
+        if (facultyKey != null) {
+          if (!index.byFaculty[facultyKey]) index.byFaculty[facultyKey] = [];
+          index.byFaculty[facultyKey].push(r);
+        }
 
-        // Index by Room
-        if (r.room_id) {
+        if (r.room_id != null) {
           if (!index.byRoom[r.room_id]) index.byRoom[r.room_id] = [];
           index.byRoom[r.room_id].push(r);
         }
 
-        // Index by Class
-        if (r.class_id) {
+        if (r.class_id != null) {
           if (!index.byClass[r.class_id]) index.byClass[r.class_id] = [];
           index.byClass[r.class_id].push(r);
         }
       });
 
+      // Rendering index follows the active view (all cards or the two compare cards).
+      Object.entries(this.filteredGroupedSchedule || {}).forEach(
+        ([instructor, schedules]) => {
+          const byDay = {};
+          (schedules || []).forEach((schedule) => {
+            if (!byDay[schedule.day]) byDay[schedule.day] = [];
+            byDay[schedule.day].push(schedule);
+          });
+          index.byInstructorDay[instructor] = byDay;
+        },
+      );
+
       this.scheduleIndex = index;
+
+      // Cache card conflict states once per index rebuild instead of running
+      // conflict scans repeatedly from multiple template bindings on every render.
+      const conflictStatus = {};
+      (this.finalSchedules || []).forEach((schedule) => {
+        if (schedule?.id == null) return;
+        conflictStatus[String(schedule.id)] =
+          this.getConflictingRecords(schedule).length > 0;
+      });
+      this.conflictStatusById = conflictStatus;
     },
 
     async fetchClassSections() {

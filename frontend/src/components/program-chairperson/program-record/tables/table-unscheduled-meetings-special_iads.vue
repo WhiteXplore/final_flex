@@ -259,7 +259,7 @@
               "
               class="px-4 py-3 text-xs text-red-600 max-w-xs"
             >
-              <button @click="assignMeeting(item)" class="btn-save">
+              <button @click="openAssignFacultyModal(item)" class="btn-save">
                 Assign
               </button>
             </td>
@@ -318,151 +318,28 @@
         </button>
       </div>
     </div>
+
+    <!-- Separate Assign Unscheduled Modal -->
+
+    <AssignUnscheduledModal
+      :show="showAssignModal"
+      :meeting="selectedMeeting"
+      :candidates="facultyCandidates"
+      @confirm="handleConfirmAssignment"
+      @close="showAssignModal = false"
+    />
   </div>
-  <!-- Faculty Selection Modal -->
-  <div
-    v-if="showFacultySelectionModal"
-    class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 px-4"
-  >
-    <div
-      class="w-full max-w-3xl rounded-2xl bg-white shadow-2xl overflow-hidden"
-    >
-      <!-- Header -->
-      <div class="flex items-center justify-between border-b px-6 py-4">
-        <div>
-          <h2 class="text-lg font-bold text-gray-800">Select Faculty</h2>
-
-          <p class="mt-1 text-sm text-gray-500">
-            Multiple possible faculty were found for this unscheduled meeting.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          @click="closeFacultySelectionModal"
-          class="flex h-9 w-9 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700"
-        >
-          ✕
-        </button>
-      </div>
-
-      <!-- Information -->
-      <div class="border-b bg-gray-50 px-6 py-4">
-        <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
-          <div>
-            <p class="text-xs font-semibold uppercase text-gray-400">Course</p>
-
-            <p class="mt-1 font-semibold text-gray-700">
-              {{ pendingUnscheduledMeeting?.course_code || "-" }}
-            </p>
-          </div>
-
-          <div>
-            <p class="text-xs font-semibold uppercase text-gray-400">Program</p>
-
-            <p class="mt-1 font-semibold text-gray-700">
-              {{ pendingUnscheduledMeeting?.program_code || "-" }}
-            </p>
-          </div>
-
-          <div>
-            <p class="text-xs font-semibold uppercase text-gray-400">Section</p>
-
-            <p class="mt-1 font-semibold text-gray-700">
-              {{ getSetName(pendingUnscheduledMeeting) }}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Faculty List -->
-      <div class="max-h-[55vh] overflow-y-auto p-6">
-        <div
-          v-for="candidate in possibleFacultyCandidates"
-          :key="candidate.faculty_id"
-          class="mb-3 flex items-center justify-between rounded-xl border border-gray-200 bg-white p-4 transition hover:border-defaultGreen hover:bg-green-50"
-        >
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h3 class="font-semibold text-gray-800">
-                {{ candidate.full_name }}
-              </h3>
-
-              <!-- Priority badge -->
-              <span
-                v-if="candidate.isProgramChairMatch"
-                class="rounded-full bg-green-100 px-2 py-1 text-[10px] font-bold text-green-700"
-              >
-                YOUR INSTITUTE / PROGRAM
-              </span>
-            </div>
-
-            <div
-              class="mt-2 grid grid-cols-1 gap-1 text-sm text-gray-500 md:grid-cols-2"
-            >
-              <div>
-                <span class="font-medium text-gray-600"> Institute: </span>
-
-                {{ candidate.institute_name || "-" }}
-              </div>
-
-              <div>
-                <span class="font-medium text-gray-600"> Program: </span>
-
-                {{ candidate.program_name || "-" }}
-              </div>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            @click="selectFacultyCandidate(candidate)"
-            class="ml-4 shrink-0 rounded-lg bg-defaultGreen px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
-          >
-            Assign
-          </button>
-        </div>
-
-        <div
-          v-if="possibleFacultyCandidates.length === 0"
-          class="py-10 text-center text-gray-400"
-        >
-          No matching faculty found.
-        </div>
-      </div>
-
-      <!-- Footer -->
-      <div class="flex justify-end border-t bg-gray-50 px-6 py-4">
-        <button
-          type="button"
-          @click="closeFacultySelectionModal"
-          class="rounded-lg border border-gray-300 bg-white px-5 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-100"
-        >
-          Cancel
-        </button>
-      </div>
-    </div>
-  </div>
-  <!-- Edit Schedule Modal -->
-  <editUnschedule
-    :show="showEditSchedule"
-    :instructorData="selectedScheduleData"
-    :unscheduledMeeting="selectedUnscheduledMeeting"
-    :activeSchoolYear="activeSchoolYear"
-    @close="closeEditSchedule"
-    @saved="handleScheduleSaved"
-  />
 </template>
 
 <script>
 import { useFetchDataStore } from "@/store/fetch-data-store";
 import axios from "axios";
 import { eventBus } from "@/bus/event-bus";
-import editUnschedule from "../modals/edit-unscheduled.vue";
+import AssignUnscheduledModal from "../modals/assign-unscheduled-modal-spa.vue";
 export default {
   name: "UnscheduledMeetingTable",
   components: {
-    editUnschedule,
+    AssignUnscheduledModal,
   },
   props: {
     instituteId: {
@@ -509,15 +386,6 @@ export default {
 
       showProgramDropdown: false,
 
-      showEditSchedule: false,
-
-      // Data sent to edit-unscheduled.vue
-      // Data sent to edit-unscheduled.vue
-      editInstructorData: [],
-      selectedScheduleData: [],
-      showEditModal: false,
-      selectedUnscheduledMeeting: null,
-
       // =========================================
       // FINAL GENERATED SCHEDULE DATA
       // =========================================
@@ -526,7 +394,12 @@ export default {
 
       loadingSchedules: false,
 
-      // Faculty selection modal
+      // Separate special-meeting assignment modal
+      showAssignModal: false,
+      selectedMeeting: null,
+      facultyCandidates: [],
+
+      // Legacy faculty selection state
       showFacultySelectionModal: false,
       possibleFacultyCandidates: [],
       selectedFacultyCandidate: null,
@@ -825,6 +698,65 @@ export default {
   },
 
   methods: {
+    async handleConfirmAssignment(payload) {
+      if (!payload) {
+        alert("Assignment details are incomplete.");
+        return;
+      }
+
+      try {
+        console.log(
+          "[ASSIGN] Payload before saving:",
+          JSON.stringify(payload, null, 2),
+        );
+
+        const roomId = payload.room_id ?? payload.roomId ?? null;
+        if (roomId == null || roomId === "") {
+          throw new Error("The selected room ID is missing from the payload.");
+        }
+
+        const facultyId = payload.faculty_id ?? payload.facultyId ?? null;
+        if (facultyId == null || facultyId === "") {
+          throw new Error(
+            "The selected faculty ID is missing from the payload.",
+          );
+        }
+
+        const { data } = await axios.post(
+          `${process.env.VUE_APP_API_BASE_URL}/final-generated-special-scheduled`,
+          {
+            ...payload,
+            room_id: Number(roomId),
+            faculty_id: Number(facultyId),
+          },
+          { withCredentials: true },
+        );
+
+        console.log("[ASSIGN] Saved successfully:", data);
+
+        this.showAssignModal = false;
+        this.selectedMeeting = null;
+        this.facultyCandidates = [];
+
+        // Refresh the saved schedules and unscheduled records.
+        await Promise.allSettled([
+          this.store.fetchFinalSpecialSchedules?.(),
+          this.store.fetchUnscheduledMeetingsSpecial?.(),
+          this.fetchFinalSchedules(),
+        ]);
+      } catch (error) {
+        console.error(
+          "[ASSIGN] Failed to save:",
+          error.response?.data || error,
+        );
+
+        alert(
+          error.response?.data?.message ||
+            error.message ||
+            "Failed to save special schedule.",
+        );
+      }
+    },
     extractPossibleFaculty(reason) {
       if (reason === null || reason === undefined) {
         return [];
@@ -922,25 +854,10 @@ export default {
         programCode: user.program_code ?? user.program?.program_code ?? "",
       };
     },
-    getPossibleFacultyCandidates(item) {
-      if (!item) return [];
-
-      const names = this.extractPossibleFaculty(item.reason);
-
-      if (!Array.isArray(names) || !names.length) {
-        console.warn("[ASSIGN] No possible faculty names found:", item.reason);
-
-        return [];
-      }
-
-      const rawUsers = this.store.rawusers || [];
-
-      if (!rawUsers.length) {
-        console.warn("[ASSIGN] rawusers is empty.");
-        return [];
-      }
-
-      const scope = this.getLoggedInProgramChairScope();
+    getPossibleFacultyCandidates(meeting) {
+      const rawUsers = Array.isArray(this.store.rawusers)
+        ? this.store.rawusers
+        : [];
 
       const normalize = (value) =>
         String(value ?? "")
@@ -948,125 +865,164 @@ export default {
           .trim()
           .toLowerCase();
 
-      const getFullName = (user) => {
-        return [
-          user.first_name || user.firstname,
-          user.middle_name || user.middlename,
-          user.last_name || user.lastname,
-          user.suffix,
-        ]
-          .filter(Boolean)
-          .join(" ")
-          .replace(/\s+/g, " ")
-          .trim();
-      };
+      const allFaculty = rawUsers
+        .filter((user) => normalize(user?.role) === "faculty")
+        .filter((user) => {
+          const active = user?.is_active;
 
-      const getInstituteId = (user) =>
-        user.institute_id ??
-        user.institute?.institute_id ??
-        user.institute?.id ??
-        user.faculty_institute_id ??
-        null;
+          // Exclude only accounts explicitly marked inactive. This supports
+          // boolean, numeric, and string values returned by the API.
+          return (
+            active !== false &&
+            active !== 0 &&
+            active !== "0" &&
+            normalize(active) !== "false"
+          );
+        })
+        .map((user) => {
+          const fullName =
+            user.full_name ||
+            user.fullName ||
+            [
+              user.first_name || user.firstname,
+              user.middle_name || user.middlename,
+              user.last_name || user.lastname,
+              user.suffix,
+            ]
+              .filter(Boolean)
+              .join(" ")
+              .replace(/\s+/g, " ")
+              .trim();
 
-      const getInstituteName = (user) =>
-        user.institute_name ??
-        user.institute?.institute_name ??
-        user.institute?.name ??
-        "";
+          const programId =
+            user.program_id ??
+            user.program?.program_id ??
+            user.program?.id ??
+            null;
 
-      const getProgramId = (user) =>
-        user.program_id ??
-        user.program?.program_id ??
-        user.program?.id ??
-        user.faculty_program_id ??
-        null;
+          const instituteId =
+            user.institute_id ??
+            user.institute?.institute_id ??
+            user.institute?.id ??
+            user.program?.institute_id ??
+            user.program?.institute?.institute_id ??
+            null;
 
-      const getProgramName = (user) =>
-        user.program_name ??
-        user.program?.program_name ??
-        user.program?.name ??
-        "";
-
-      const getProgramCode = (user) =>
-        user.program_code ?? user.program?.program_code ?? "";
-
-      const candidates = [];
-
-      names.forEach((name) => {
-        const searchedName = normalize(name);
-
-        if (!searchedName) return;
-
-        const matches = rawUsers.filter((user) => {
-          const fullName = normalize(getFullName(user));
-
-          return fullName === searchedName;
-        });
-
-        matches.forEach((user) => {
           const facultyId = user.faculty_id ?? user.user_id ?? user.id ?? null;
 
-          if (!facultyId) return;
-
-          const instituteId = getInstituteId(user);
-          const programId = getProgramId(user);
-
-          const sameInstitute =
-            scope.instituteId != null &&
-            instituteId != null &&
-            Number(scope.instituteId) === Number(instituteId);
-
-          const sameProgram =
-            scope.programId != null &&
-            programId != null &&
-            Number(scope.programId) === Number(programId);
-
-          candidates.push({
+          return {
+            ...user,
+            id: facultyId,
             faculty_id: facultyId,
-            full_name: getFullName(user) || name,
-
-            institute_id: instituteId,
-            institute_name: getInstituteName(user),
-
+            user_id: user.user_id ?? user.id ?? facultyId,
+            full_name: fullName || "Unnamed Faculty",
             program_id: programId,
-            program_name: getProgramName(user),
-            program_code: getProgramCode(user),
-
+            program_name: user.program_name ?? user.program?.program_name ?? "",
+            program_code: user.program_code ?? user.program?.program_code ?? "",
+            institute_id: instituteId,
+            institute_name:
+              user.institute_name ??
+              user.institute?.institute_name ??
+              user.program?.institute?.institute_name ??
+              "",
             user,
+          };
+        })
+        .filter((faculty) => faculty.faculty_id != null);
 
-            isProgramChairMatch: sameInstitute && sameProgram,
+      if (!allFaculty.length) {
+        console.warn(
+          "[ASSIGN] No active Faculty account was found in Pinia rawusers.",
+        );
+        return [];
+      }
 
-            isInstituteMatch: sameInstitute,
+      // Use names from the unscheduled reason only when they resolve to actual
+      // faculty accounts. Reasons such as "No qualified faculty — Main" do not
+      // contain a faculty name, so the full available faculty list is used.
+      const possibleNames = this.extractPossibleFaculty(meeting?.reason);
+      const namedMatches = possibleNames
+        .map((name) => {
+          const matchedUser = this.findFacultyUser(name);
+          if (!matchedUser) return null;
 
-            isProgramMatch: sameProgram,
-          });
+          const matchedId =
+            matchedUser.faculty_id ?? matchedUser.user_id ?? matchedUser.id;
+
+          return allFaculty.find(
+            (faculty) => String(faculty.faculty_id) === String(matchedId),
+          );
+        })
+        .filter(Boolean);
+
+      const uniqueById = (items) => {
+        const seen = new Set();
+        return items.filter((item) => {
+          const key = String(item.faculty_id);
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
         });
-      });
+      };
 
-      // Remove duplicate faculty
-      const uniqueCandidates = candidates.filter(
-        (candidate, index, self) =>
-          index ===
-          self.findIndex(
-            (item) => Number(item.faculty_id) === Number(candidate.faculty_id),
-          ),
+      const candidates = uniqueById(
+        namedMatches.length ? namedMatches : allFaculty,
       );
 
-      // Priority:
-      // 1. Same Institute + Program
-      // 2. Same Institute
-      // 3. Same Program
-      // 4. Other faculty
-      return uniqueCandidates.sort((a, b) => {
-        const score = (candidate) => {
-          if (candidate.isProgramChairMatch) return 3;
-          if (candidate.isInstituteMatch) return 2;
-          if (candidate.isProgramMatch) return 1;
-          return 0;
-        };
+      const scope = this.getLoggedInProgramChairScope();
+      return candidates.map((faculty) => {
+        const sameProgram =
+          scope.programId != null &&
+          faculty.program_id != null &&
+          Number(scope.programId) === Number(faculty.program_id);
 
-        return score(b) - score(a);
+        const sameInstitute =
+          scope.instituteId == null ||
+          faculty.institute_id == null ||
+          Number(scope.instituteId) === Number(faculty.institute_id);
+
+        return {
+          ...faculty,
+          isProgramChairMatch: sameProgram && sameInstitute,
+        };
       });
+    },
+
+    async openAssignFacultyModal(meeting) {
+      if (!meeting) {
+        console.warn("[ASSIGN] Cannot open modal: no meeting was selected.");
+        return;
+      }
+
+      // Make sure the faculty list has been loaded before building candidates.
+      if (
+        !Array.isArray(this.store.rawusers) ||
+        this.store.rawusers.length === 0
+      ) {
+        try {
+          await this.store.fetchRawUsers?.();
+        } catch (error) {
+          console.error(
+            "[ASSIGN] Failed to load faculty list:",
+            error.response?.data || error,
+          );
+        }
+      }
+
+      this.selectedMeeting = meeting;
+      this.facultyCandidates = this.getPossibleFacultyCandidates(meeting);
+      this.showAssignModal = true;
+
+      if (!this.facultyCandidates.length) {
+        console.warn(
+          "[ASSIGN] Assignment modal opened, but no active faculty accounts are available.",
+        );
+      } else {
+        console.log(
+          `[ASSIGN] Opened assignment modal with ${this.facultyCandidates.length} faculty candidate(s).`,
+          this.facultyCandidates,
+        );
+      }
     },
     openFacultySelectionModal(item, candidates) {
       this.pendingUnscheduledMeeting = structuredClone(item);
@@ -1255,9 +1211,7 @@ export default {
 
       return null;
     },
-    closeEditSchedule() {
-      this.showEditSchedule = false;
-    },
+
     resolveFacultyForAssignment(item) {
       if (!item) return null;
 
@@ -1437,24 +1391,6 @@ export default {
 
       return null;
     },
-    async handleScheduleSaved(savedData) {
-      console.log("[Table Unscheduled] Schedule saved:", savedData);
-
-      // Immediately close modal
-      this.showEditSchedule = false;
-
-      // Use the already-saved data immediately
-      if (Array.isArray(savedData) && savedData.length) {
-        this.finalSchedules = savedData;
-      }
-
-      this.selectedScheduleData = [];
-
-      // Refresh unscheduled list in background
-      this.store.fetchUnscheduledMeetings().catch((error) => {
-        console.error("Failed to refresh unscheduled meetings:", error);
-      });
-    },
 
     async fetchFinalSchedules() {
       this.loadingSchedules = true;
@@ -1464,7 +1400,7 @@ export default {
         // 1. GET FINAL GENERATED SCHEDULES
         // =========================================
         const { data: schedulesData } = await axios.get(
-          `${process.env.VUE_APP_API_BASE_URL}/final-generated-class-schedule/get-all-final-schedules`,
+          `${process.env.VUE_APP_API_BASE_URL}/final-generated-special-scheduled/get-all-final-special-schedules`,
           {
             withCredentials: true,
           },
@@ -2348,44 +2284,121 @@ export default {
       );
 
       // =====================================================
-      // 20. SEND TO EDIT SCHEDULE
+      // 20. BUILD DATABASE PAYLOAD
+      // Save only the special schedule fields accepted by the
+      // FinalGeneratedSpecialScheduled entity / DTO.
       // =====================================================
-      this.selectedScheduleData = [...instructorSchedules, ...splitRecords];
+      const payload = splitRecords.map((record, index) => {
+        const startHour = Number(item.start_hour ?? record.start_hour ?? 8);
 
-      console.log(
-        "[ASSIGN] FINAL DATA SENT TO EDIT SCHEDULE:",
-        this.selectedScheduleData,
-      );
+        const duration = Number(record.duration ?? 0);
+
+        const timeSlot = record.time_slot || makeTimeSlot(startHour, duration);
+
+        return {
+          class_id: record.class_id,
+          set_name: record.set_name,
+          course_level:
+            item.course_level ??
+            section?.course_level ??
+            section?.curriculum?.course_level ??
+            null,
+          course_code: record.course_code,
+          course_id: record.course_id,
+          program_id: record.program_id,
+          program_code: record.program_code,
+          program_category:
+            item.program_category ??
+            section?.program_category ??
+            section?.program?.program_category ??
+            "SPECIAL",
+          institute_id:
+            item.institute_id ??
+            section?.institute_id ??
+            section?.program?.institute_id ??
+            faculty.user?.institute_id ??
+            null,
+
+          type: record.type,
+          day: item.day ?? record.day ?? "Saturday",
+          week_number: Number(item.week_number ?? 1),
+          meeting_index: Number(item.meeting_index ?? index + 1),
+          meetings_total: Number(item.meetings_total ?? 1),
+
+          start_hour: startHour,
+          duration,
+          time_slot: timeSlot,
+          counted_hours: Number(
+            item.counted_hours ?? record.counted_hours ?? duration,
+          ),
+          course_total_hours: Number(
+            item.course_total_hours ??
+              item.course_total_hrs ??
+              item.total_hours ??
+              item.hours_total ??
+              lectureHours + laboratoryHours,
+          ),
+
+          room_id: record.room_id ?? null,
+          room_name: record.room_name ?? null,
+          room_type: item.room_type ?? record.room_type ?? record.type,
+          room_capacity: item.room_capacity ?? null,
+          class_size: record.class_size,
+
+          schedule_type:
+            item.schedule_type ?? record.schedule_type ?? "face to face",
+
+          faculty_id: facultyId,
+          faculty_name: facultyName,
+          employment_type:
+            faculty.user?.employment_type ?? item.employment_type ?? null,
+
+          college_branch_id: record.college_branch_id,
+          school_year: record.school_year,
+          semester: record.semester,
+          program_name: record.program_name,
+        };
+      });
+
+      if (!payload.length) {
+        console.warn("[ASSIGN] No special schedule payload generated.");
+        return;
+      }
+
+      console.log("[ASSIGN] SAVING SPECIAL SCHEDULE PAYLOAD:", payload);
 
       // =====================================================
-      // 21. SAVE SELECTED UNSCHEDULED MEETING
+      // 21. SAVE TO final-generated-special-scheduled
       // =====================================================
-      this.selectedUnscheduledMeeting = {
-        ...structuredClone(item),
+      try {
+        const response = await axios.post(
+          `${process.env.VUE_APP_API_BASE_URL}/final-generated-special-scheduled/manual-bulk`,
+          payload,
+          { withCredentials: true },
+        );
 
-        class_id: classId,
-        set_name: resolvedSetName,
-        program_id: resolvedProgramId,
-        program_code: resolvedProgramCode,
-        program_name: resolvedProgramName,
-        class_size: resolvedClassSize,
+        console.log("[ASSIGN] SPECIAL SCHEDULE SAVED:", response.data);
 
-        faculty_id: facultyId,
-        faculty_name: facultyName,
+        // Refresh the special unscheduled list after a successful save.
+        // The original unscheduled row will disappear only if the
+        // backend removes it as part of its assignment workflow.
+        await this.store.fetchUnscheduledMeetingsSpecial();
 
-        // CAMPUS
-        college_branch_id: resolvedCollegeBranch.college_branch_id,
-        college_branch_name: resolvedCollegeBranch.college_branch_name,
-      };
+        // Refresh regular schedule data used for faculty matching.
+        await this.fetchFinalSchedules();
 
-      // =====================================================
-      // 22. OPEN EDIT SCHEDULE
-      // =====================================================
-      this.showEditSchedule = false;
+        this.closeFacultySelectionModal();
+      } catch (error) {
+        console.error(
+          "[ASSIGN] FAILED TO SAVE SPECIAL SCHEDULE:",
+          error.response?.data || error,
+        );
 
-      await this.$nextTick();
-
-      this.showEditSchedule = true;
+        alert(
+          error.response?.data?.message ||
+            "Failed to save the special schedule. Please check the console.",
+        );
+      }
     },
 
     selectProgram(programId) {

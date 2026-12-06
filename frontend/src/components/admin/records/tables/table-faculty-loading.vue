@@ -178,11 +178,18 @@
     <!-- TODO  Top Controls -->
     <div class="flex flex-wrap items-center justify-between">
       <div class="flex flex-wrap items-center gap-2">
+        <button
+          @click="showFilters = !showFilters"
+          class="flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-3 shadow-sm transition hover:border-defaultGreen hover:bg-green-50"
+        >
+          <icon name="academic-cap" />
+          <span class="text-sm font-medium">Filter</span>
+        </button>
         <!-- Institute -->
-        <div class="relative">
+        <div class="relative" v-if="showFilters">
           <!-- Select Box -->
           <div
-            class="relative flex items-center rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-200 focus-within:border-defaultGreen focus-within:ring-4 focus-within:ring-green-100"
+            class="relative flex items-center rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-200"
           >
             <!-- Icon -->
             <div class="absolute left-3 text-gray-400">
@@ -313,10 +320,10 @@
         </div>
 
         <!-- Program -->
-        <div class="relative">
+        <div class="relative" v-if="showFilters">
           <!-- Select Box -->
           <div
-            class="relative flex items-center rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-200 focus-within:border-defaultGreen focus-within:ring-4 focus-within:ring-green-100"
+            class="relative flex items-center rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-200"
             :class="!selectedInstituteId ? 'opacity-60 cursor-not-allowed' : ''"
           >
             <!-- Icon -->
@@ -735,8 +742,13 @@
             <!-- 🔍 Schedule Tooltip -->
             <div
               v-if="scheduleTooltipVisible && tooltipItem"
+              ref="scheduleTooltip"
               class="fixed z-[9999] pointer-events-none"
-              :style="{ top: tooltipY + 'px', left: tooltipX + 'px' }"
+              :style="{
+                top: tooltipY + 'px',
+                left: tooltipX + 'px',
+                visibility: tooltipPositionReady ? 'visible' : 'hidden',
+              }"
             >
               <div
                 class="w-[280px] overflow-hidden rounded-xl border border-gray-200 bg-white"
@@ -1193,6 +1205,7 @@ export default {
       activeSchoolYear: null,
       showInstituteDropdown: false,
       showProgramDropdown: false,
+      showFilters: false,
     };
   },
 
@@ -1446,37 +1459,72 @@ export default {
 
       return branch ? branch.college_branch_name : `Branch ${branchId}`;
     },
-    showScheduleTooltip(event, item) {
-      const rect = event.currentTarget.getBoundingClientRect();
+    async showScheduleTooltip(event, item) {
+      if (!event || !item) return;
 
-      const tooltipWidth = 260;
-      const tooltipHeight = 160;
-      const padding = 10;
+      this.tooltipPositionReady = false;
+      this.tooltipItem = item;
+      this.scheduleTooltipVisible = true;
 
-      let x = rect.right + padding;
-      let y = rect.top;
+      await this.$nextTick();
+
+      // Handle Vue refs inside v-for
+      const tooltipRef = this.$refs.scheduleTooltip;
+
+      const tooltip = Array.isArray(tooltipRef)
+        ? tooltipRef.find((el) => el instanceof HTMLElement)
+        : tooltipRef;
+
+      if (!tooltip || typeof tooltip.getBoundingClientRect !== "function") {
+        return;
+      }
+
+      const rect = tooltip.getBoundingClientRect();
 
       const screenWidth = window.innerWidth;
       const screenHeight = window.innerHeight;
 
-      // Prevent overflow right
-      if (x + tooltipWidth > screenWidth) {
-        x = rect.left - tooltipWidth - padding;
+      const padding = 12;
+      const gap = 12;
+
+      const mouseX = event.clientX;
+      const mouseY = event.clientY;
+
+      const tooltipWidth = rect.width;
+      const tooltipHeight = rect.height;
+
+      // Horizontal positioning
+      let x = mouseX + 15;
+
+      if (x + tooltipWidth > screenWidth - padding) {
+        x = mouseX - tooltipWidth - 15;
       }
 
-      // Prevent overflow bottom
-      if (y + tooltipHeight > screenHeight) {
-        y = screenHeight - tooltipHeight - padding;
+      x = Math.max(padding, Math.min(x, screenWidth - tooltipWidth - padding));
+
+      // Vertical positioning
+      let y = mouseY + gap;
+
+      // Display above if insufficient space below
+      if (y + tooltipHeight > screenHeight - padding) {
+        y = mouseY - tooltipHeight - gap;
       }
+
+      // Keep tooltip inside viewport
+      y = Math.max(
+        padding,
+        Math.min(y, screenHeight - tooltipHeight - padding),
+      );
 
       this.tooltipX = x;
       this.tooltipY = y;
-      this.tooltipItem = item;
-      this.scheduleTooltipVisible = true;
+
+      this.tooltipPositionReady = true;
     },
 
     hideScheduleTooltip() {
       this.scheduleTooltipVisible = false;
+      this.tooltipPositionReady = false;
       this.tooltipItem = null;
     },
 

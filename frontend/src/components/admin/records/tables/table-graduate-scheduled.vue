@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen w-full space-y-2.5 bg-slate-50 mt-2">
+  <div class="min-h-screen w-full space-y-2.5 mt-2">
     <!-- Filters -->
 
     <div class="w-full sm:grid-cols-2 flex justify-between">

@@ -158,17 +158,23 @@
                 </div>
 
                 <!-- TABLE -->
-                <div class="max-h-[73vh] overflow-y-auto border rounded-lg">
+                <div
+                  class="max-h-[73vh] overflow-y-auto border rounded-lg relative"
+                >
                   <table
                     class="w-full table-auto border-separate border-spacing-0 text-[11px]"
                   >
-                    <thead class="sticky top-0 z-[10000] bg-gray-200">
+                    <thead class="sticky top-0 z-[10000] bg-defaultGreen">
                       <tr>
-                        <th class="px-3 py-3 border text-center w-24">Time</th>
+                        <th
+                          class="sticky top-0 z-[10001] bg-defaultGreen px-3 py-3 border text-center w-24"
+                        >
+                          Time
+                        </th>
                         <th
                           v-for="day in days"
                           :key="day"
-                          class="px-3 py-2 border text-center w-28"
+                          class="sticky top-0 z-[10001] bg-defaultGreen px-3 py-2 border text-center w-28"
                         >
                           {{ day }}
                         </th>
@@ -184,7 +190,8 @@
                       >
                         <!-- Time Column -->
                         <td
-                          class="px-2 py-5 border text-center text-[12px] w-auto whitespace-nowrap text-gray-700"
+                          class="p-0 border text-center text-[10px] leading-none whitespace-nowrap text-gray-700 align-middle"
+                          :style="{ height: timeSlotHeight + 'px' }"
                         >
                           {{ formatTime(slot.start) }} -
                           {{ formatTime(slot.end) }}
@@ -196,11 +203,31 @@
                           :key="day"
                           class="relative border p-0 overflow-visible transition-colors"
                           :class="{
-                            'bg-red-100':
-                              draggedRecord &&
-                              dragConflictMap[
-                                `${instructor}-${day}-${slot.start}`
-                              ],
+                            // Show all precomputed conflict destinations as soon
+                            // as dragging starts. The live hovered target takes
+                            // precedence over the precomputed map. Keep both red
+                            // conditions in one class key (duplicate keys overwrite).
+                            'bg-red-100 border-red-400': isDragPreviewCell(
+                              instructor,
+                              day,
+                              slot.start,
+                            )
+                              ? isDragPreviewConflictCell(
+                                  instructor,
+                                  day,
+                                  slot.start,
+                                )
+                              : isDragConflictCell(instructor, day, slot.start),
+
+                            // Valid preview cells stay green; only exact overlapping
+                            // conflict cells are red during drag.
+                            'bg-emerald-100 border-emerald-400':
+                              isDragPreviewCell(instructor, day, slot.start) &&
+                              !isDragPreviewConflictCell(
+                                instructor,
+                                day,
+                                slot.start,
+                              ),
                           }"
                           :style="{ height: timeSlotHeight + 'px' }"
                           @dragover.prevent="
@@ -270,6 +297,19 @@
                                 zIndex: 1,
                               }"
                             >
+                              <!-- NOT SAVED BADGE -->
+                              <span
+                                v-if="
+                                  item.isUnscheduledAssignment === true &&
+                                  !item.id
+                                "
+                                class="absolute bottom-1 left-1 z-20 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-[9px] font-bold tracking-wide text-amber-700 shadow-sm"
+                              >
+                                <span
+                                  class="h-1.5 w-1.5 rounded-full bg-amber-500"
+                                ></span>
+                                NOT SAVE
+                              </span>
                               <!-- Mode Badge -->
                               <span
                                 v-if="item.mode"
@@ -786,7 +826,7 @@
 
         <div
           v-if="showUnscheduledPanel"
-          class="relative z-[9999] w-[45vw] max-h-[90vh] overflow-hidden bg-white rounded-xl"
+          class="relative z-[10000] w-[45vw] max-h-[90vh] overflow-hidden bg-white rounded-xl"
         >
           <unscheduled
             :close-add-schedule-panel="closeAddSchedulePanel"
@@ -797,7 +837,7 @@
     </div>
     <div
       v-if="conflictModalVisible"
-      class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-[2px] px-4"
+      class="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 backdrop-blur-[2px] px-4"
     >
       <!-- Modal -->
       <div
@@ -1427,12 +1467,19 @@ export default {
         "Sunday",
       ],
 
-      timeSlots: Array.from({ length: 14 }, (_, i) => ({
-        start: 7 + i, // 7, 8, 9 ... 20
-        end: 8 + i, // 8, 9, 10 ... 21
+      // 30-minute intervals from 7:00 AM to 9:00 PM.
+      // timeSlotHeight remains the pixel height of one full hour.
+      timeSlots: Array.from({ length: 28 }, (_, i) => ({
+        start: 7 + i * 0.5,
+        end: 7 + (i + 1) * 0.5,
       })),
       selectedSchedule: {},
       draggedRecord: null,
+      dragPreview: {
+        instructor: null,
+        day: null,
+        start: null,
+      },
       hourHeight: 60,
       fullSchedules: [],
       conflictModalVisible: false,
@@ -1464,6 +1511,7 @@ export default {
       unjoinModalVisible: false,
       unjoinTarget: null,
 
+      // Pixel height for one full hour; each 30-minute row uses half.
       timeSlotHeight: 60,
 
       dragConflictMap: {},
@@ -1576,11 +1624,9 @@ export default {
     },
     canEditSchedule() {
       return (item) => {
-        // ✅ Newly added rows always editable
         if (item.isNew) return true;
 
-        // ✅ Program Chairperson
-        // ONLY own program editable
+        // Program Chairperson: preserve existing permission
         if (this.user.role === "Program Chairperson") {
           return (
             Number(item.institute_id) === Number(this.user.institute_id) &&
@@ -1588,18 +1634,69 @@ export default {
           );
         }
 
-        // ✅ Department Chairperson
-        // EVERYTHING editable EXCEPT own exact program
+        // Department Chairperson
         if (this.user.role === "Department Chairperson") {
-          return !(
-            Number(item.institute_id) === Number(this.user.institute_id) &&
-            Number(item.program_id) === Number(this.user.program_id)
+          const currentProgramId = Number(this.user.program_id);
+
+          const currentDepartmentId = Number(
+            this.user.department?.department_id ?? this.user.department_id,
+          );
+
+          // Get the faculty assigned to this schedule
+          const faculty = (this.rawusers || []).find(
+            (user) =>
+              Number(user.user_id ?? user.id) ===
+              Number(item.faculty_id ?? item.user_id),
+          );
+
+          const facultyProgramId = Number(
+            faculty?.program_id ?? faculty?.program?.program_id,
+          );
+
+          const facultyDepartmentId = Number(
+            faculty?.department?.department_id ?? faculty?.department_id,
+          );
+
+          // Program where the subject/class is offered
+          const classProgramId = Number(
+            item.class_program_id ??
+              item.classInfo?.program?.program_id ??
+              item.program_id,
+          );
+
+          // Allow editing only if:
+          // 1. Faculty belongs to the chairperson's department
+          // 2. Faculty belongs to the chairperson's program
+          // 3. Subject/class is offered in another program
+          return (
+            Number.isFinite(currentProgramId) &&
+            Number.isFinite(currentDepartmentId) &&
+            Number.isFinite(facultyProgramId) &&
+            Number.isFinite(facultyDepartmentId) &&
+            Number.isFinite(classProgramId) &&
+            facultyProgramId === currentProgramId &&
+            facultyDepartmentId === currentDepartmentId &&
+            classProgramId !== currentProgramId
+          );
+        }
+
+        // Coordinator
+        if (this.user.role === "Coordinator") {
+          const coordinatorBranchId = Number(this.user.college_branch_id);
+          const scheduleBranchId = Number(item.college_branch_id);
+
+          return (
+            Number.isFinite(coordinatorBranchId) &&
+            coordinatorBranchId > 0 &&
+            Number.isFinite(scheduleBranchId) &&
+            scheduleBranchId === coordinatorBranchId
           );
         }
 
         return true;
       };
     },
+
     isDraggable(record) {
       // If Join is active and class size >= 30 → not draggable
       return !(this.isJoined && Number(record.class_size) >= 30);
@@ -2083,6 +2180,68 @@ export default {
   },
 
   methods: {
+    getDragConflictCellKey(instructor, day, slotStart) {
+      return `${String(instructor).trim().toLowerCase()}|${day}|${Number(
+        slotStart,
+      )}`;
+    },
+
+    isDragConflictCell(instructor, day, slotStart) {
+      if (!this.isDragging || !this.draggedRecord) return false;
+      return Boolean(
+        this.dragConflictMap[
+          this.getDragConflictCellKey(instructor, day, slotStart)
+        ],
+      );
+    },
+
+    isDragPreviewCell(instructor, day, slotStart) {
+      if (!this.draggedRecord || this.dragPreview.start == null) {
+        return false;
+      }
+
+      const start = Number(this.dragPreview.start);
+      const duration = Number(this.draggedRecord.duration || 0);
+      const cellStart = Number(slotStart);
+
+      if (
+        !Number.isFinite(start) ||
+        !Number.isFinite(duration) ||
+        duration <= 0
+      ) {
+        return false;
+      }
+
+      return (
+        this.dragPreview.instructor === instructor &&
+        this.dragPreview.day === day &&
+        cellStart >= start &&
+        cellStart < start + duration
+      );
+    },
+
+    isDragPreviewConflictCell(instructor, day, slotStart) {
+      if (
+        !this.isDragPreviewCell(instructor, day, slotStart) ||
+        !Array.isArray(this.conflictPreview) ||
+        !this.conflictPreview.length
+      ) {
+        return false;
+      }
+
+      const cellStart = Number(slotStart);
+      const cellEnd = cellStart + 0.5;
+      return this.conflictPreview.some((conflict) => {
+        const conflictStart = Number(conflict.start_hour);
+        const conflictEnd = conflictStart + Number(conflict.duration || 0);
+        return (
+          Number.isFinite(conflictStart) &&
+          Number.isFinite(conflictEnd) &&
+          Math.max(cellStart, conflictStart) < Math.min(cellEnd, conflictEnd)
+        );
+      });
+    },
+
     // ============================================================
     // ROOM MAP
     // ============================================================
@@ -4429,33 +4588,147 @@ export default {
     },
 
     /* ------------------ 8. DRAG & DROP ---------------- */
+    getFacultyIdByName(facultyName, fallbackRecord = null) {
+      const normalizeName = (value) =>
+        String(value || "")
+          .trim()
+          .replace(/\s+/g, " ")
+          .toLowerCase();
+      const targetName = normalizeName(facultyName);
+      if (!targetName) return null;
+
+      const matchingSchedule = [
+        ...(this.localData || []),
+        ...(this.fullSchedules || []),
+      ].find(
+        (schedule) =>
+          normalizeName(schedule.faculty_name) === targetName &&
+          (schedule.faculty_id ?? schedule.user_id ?? schedule.instructor_id) !=
+            null,
+      );
+      if (matchingSchedule) {
+        return Number(
+          matchingSchedule.faculty_id ??
+            matchingSchedule.user_id ??
+            matchingSchedule.instructor_id,
+        );
+      }
+
+      const matchingUser = (this.rawusers || []).find((user) => {
+        const fullName =
+          user.full_name ||
+          user.name ||
+          `${user.first_name || ""} ${user.last_name || ""}`.trim();
+        return normalizeName(fullName) === targetName;
+      });
+      const userId =
+        matchingUser?.user_id ?? matchingUser?.faculty_id ?? matchingUser?.id;
+      if (userId != null) return Number(userId);
+
+      if (normalizeName(fallbackRecord?.faculty_name) === targetName) {
+        const fallbackId =
+          fallbackRecord?.faculty_id ??
+          fallbackRecord?.user_id ??
+          fallbackRecord?.instructor_id;
+        return fallbackId != null ? Number(fallbackId) : null;
+      }
+      return null;
+    },
+
     getConflictsForDrag(record, targetInstructor, targetDay, targetStartHour) {
       if (!record) return [];
-
+      const targetFacultyId = this.getFacultyIdByName(targetInstructor, record);
       const clonedRecord = {
         ...structuredClone(record),
-
+        faculty_id: targetFacultyId,
+        user_id: targetFacultyId,
         faculty_name: targetInstructor,
         day: targetDay,
         start_hour: Number(targetStartHour),
-
-        // KEEP ORIGINAL IDENTITY
         id: record.id ?? null,
         tempId: record.tempId ?? null,
-
         unscheduled_id:
           record.unscheduled_id ?? record.unscheduled_meeting_id ?? null,
-
         unscheduled_meeting_id:
           record.unscheduled_meeting_id ?? record.unscheduled_id ?? null,
       };
-
       return this.getConflictingRecords(clonedRecord);
     },
+
+    buildDragConflictMap(record) {
+      const map = {};
+      const duration = Number(record?.duration || 0);
+      if (!record || !Number.isFinite(duration) || duration <= 0) {
+        this.dragConflictMap = map;
+        return;
+      }
+
+      const instructors = Object.keys(this.groupedSchedule || {});
+      const slots = this.timeSlots || [];
+      const gridEnd = Number(slots[slots.length - 1]?.end);
+
+      for (const instructor of instructors) {
+        for (const day of this.days || []) {
+          for (const targetSlot of slots) {
+            const candidateStart = Number(targetSlot.start);
+            const candidateEnd = candidateStart + duration;
+            if (Number.isFinite(gridEnd) && candidateEnd > gridEnd) continue;
+
+            const conflicts = this.getConflictsForDrag(
+              record,
+              instructor,
+              day,
+              candidateStart,
+            );
+            if (!conflicts.length) continue;
+
+            // Mark only the cells where the dragged duration and a conflicting
+            // schedule actually overlap. Do not paint the entire candidate block.
+            for (const cell of slots) {
+              const cellStart = Number(cell.start);
+              const cellEnd = Number(cell.end);
+              const hasExactOverlap = conflicts.some((conflict) => {
+                const conflictStart = Number(conflict.start_hour);
+                const conflictEnd =
+                  conflictStart + Number(conflict.duration || 0);
+                const overlapStart = Math.max(
+                  candidateStart,
+                  conflictStart,
+                  cellStart,
+                );
+                const overlapEnd = Math.min(candidateEnd, conflictEnd, cellEnd);
+                return (
+                  Number.isFinite(conflictStart) &&
+                  Number.isFinite(conflictEnd) &&
+                  overlapStart < overlapEnd
+                );
+              });
+              if (hasExactOverlap) {
+                map[
+                  this.getDragConflictCellKey(instructor, day, cellStart)
+                ] = true;
+              }
+            }
+          }
+        }
+      }
+      this.dragConflictMap = map;
+    },
+
     onDragOver(event, instructor, day, slotStart) {
       event.preventDefault();
 
-      if (!this.draggedRecord) return;
+      if (!this.draggedRecord || !this.canEditSchedule(this.draggedRecord)) {
+        return;
+      }
+
+      const targetStart = Number(slotStart);
+
+      this.dragPreview = {
+        instructor,
+        day,
+        start: targetStart,
+      };
 
       this.previewX = event.clientX + 12;
       this.previewY = event.clientY + 12;
@@ -4464,54 +4737,62 @@ export default {
         this.draggedRecord,
         instructor,
         day,
-        slotStart,
+        targetStart,
       );
     },
+
     onDragStart(event, record) {
-      if (!record) return;
+      if (!record || !this.canEditSchedule(record)) {
+        event.preventDefault();
+        this.draggedRecord = null;
+        this.draggedGroup = [];
+        this.isDragging = false;
+        this.dragPreview = {
+          instructor: null,
+          day: null,
+          start: null,
+        };
+        return;
+      }
 
       this.isDragging = true;
-
       event.dataTransfer.effectAllowed = "move";
-
       this.hideScheduleTooltip();
 
       this.draggedRecord = record;
+      this.dragPreview = {
+        instructor: null,
+        day: null,
+        start: null,
+      };
 
-      this.dragConflictMap = {};
-
-      Object.keys(this.groupedSchedule).forEach((faculty) => {
-        this.days.forEach((day) => {
-          this.timeSlots.forEach((slot) => {
-            const key = `${faculty}-${day}-${slot.start}`;
-
-            const conflicts = this.getConflictsForDrag(
-              record,
-              faculty,
-              day,
-              slot.start,
-            );
-
-            this.dragConflictMap[key] = conflicts.length > 0;
-          });
-        });
-      });
+      // Precompute only genuinely conflicting drop destinations. This lets
+      // the user see red conflict zones immediately when dragging starts,
+      // while keeping the same conflict checker used by live preview and drop.
+      this.buildDragConflictMap(record);
+      this.conflictPreview = [];
     },
+
     onDragEnd() {
       this.isDragging = false;
-
       this.hideScheduleTooltip();
 
       this.draggedRecord = null;
-
       this.draggedGroup = [];
-
+      this.dragPreview = {
+        instructor: null,
+        day: null,
+        start: null,
+      };
       this.dragConflictMap = {};
-
       this.conflictPreview = [];
     },
+
     async onDrop(event, targetInstructor, targetDay, targetStartHour) {
-      if (!this.draggedRecord) return;
+      if (!this.draggedRecord || !this.canEditSchedule(this.draggedRecord)) {
+        this.onDragEnd();
+        return;
+      }
 
       const group = this.draggedGroup?.length
         ? this.draggedGroup
@@ -4546,15 +4827,24 @@ export default {
       const groupConflicts = [];
 
       for (const rec of group) {
-        const tempRecord = {
-          ...rec,
-          faculty_name: targetInstructor,
-          day: targetDay,
-          start_hour: targetStartHour,
-        };
-
-        const conflicts = this.getConflictingRecords(tempRecord).filter(
-          (c) => !group.some((g) => g.id === c.id),
+        const conflicts = this.getConflictsForDrag(
+          rec,
+          targetInstructor,
+          targetDay,
+          targetStartHour,
+        ).filter(
+          (conflict) =>
+            !group.some((groupRecord) => {
+              const sameId =
+                groupRecord.id != null &&
+                conflict.id != null &&
+                String(groupRecord.id) === String(conflict.id);
+              const sameTempId =
+                groupRecord.tempId != null &&
+                conflict.tempId != null &&
+                String(groupRecord.tempId) === String(conflict.tempId);
+              return sameId || sameTempId;
+            }),
         );
 
         groupConflicts.push(...conflicts);
@@ -4574,6 +4864,12 @@ export default {
 
         this.draggedRecord = null;
         this.draggedGroup = [];
+        this.dragPreview = {
+          instructor: null,
+          day: null,
+          start: null,
+        };
+        this.dragConflictMap = {};
         return;
       }
 
@@ -4670,6 +4966,13 @@ export default {
 
       this.draggedRecord = null;
       this.draggedGroup = [];
+      this.dragPreview = {
+        instructor: null,
+        day: null,
+        start: null,
+      };
+      this.dragConflictMap = {};
+      this.conflictPreview = [];
     },
     /* ------------------ 9. SAVING TO DATABASE  ---------------- */
     async saveEdit() {
